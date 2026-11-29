@@ -12,3 +12,11 @@ export function seoHead(policy,path,title,description){
  return '<meta name="robots" content="'+(indexable?"index,follow":"noindex,nofollow")+'"><title>'+e(title)+'</title><meta name="description" content="'+e(description)+'">'+(url?'<link rel="canonical" href="'+e(url)+'"><meta property="og:url" content="'+e(url)+'">':"")+'<meta property="og:type" content="website"><meta property="og:title" content="'+e(title)+'"><meta property="og:description" content="'+e(description)+'">';
 }
 export function sitemap(policy){if(!policy.origin)return null;return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...policy.index].sort().map(p=>'<url><loc>'+policy.origin+p+'</loc></url>').join("")+'</urlset>\n';}
+
+// Only describe visible pages. No fabricated author, ratings, or review claims.
+export function structuredData(policy,path,title,description,brand="Card Workshop"){
+ if(!policy.origin||!policy.index.has(path))return "";
+ const url=policy.origin+path,graph=[{"@type":"WebPage","@id":url+"#page",url,name:title,description,inLanguage:"en",isPartOf:{"@id":policy.origin+"/#website"}}];
+ graph.push({"@type":"WebSite","@id":policy.origin+"/#website",url:policy.origin+"/",name:brand,inLanguage:"en"});
+ return '<script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@graph":graph}).replaceAll("<","\\u003c").replaceAll(">","\\u003e").replaceAll("&","\\u0026")+'</script>';
+}
