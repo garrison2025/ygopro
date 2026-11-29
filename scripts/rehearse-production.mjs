@@ -5,7 +5,7 @@ import {join,resolve} from "node:path";
 import {spawnSync} from "node:child_process";
 import {routes} from "../src/routes.mjs";
 const temp=await mkdtemp(join(tmpdir(),"cw-release-"));
-const origin="https://example.com",allowed=["/","/deck-builder/","/decks/"],paths=["/",...routes.map(r=>r.path),"/about/","/privacy/","/sources/"];
+const origin="https://example.com",allowed=["/","/deck-builder/","/decks/"],paths=["/",...routes.map(r=>r.path),"/about/","/privacy/","/sources/","/terms/","/credits/","/contact/","/changelog/"];
 const run=(mode,cwd,overrides={})=>{const env={...process.env,RELEASE_MODE:mode};delete env.RELEASE_POLICY_FILE;Object.assign(env,overrides);return spawnSync(process.execPath,["scripts/build.mjs"],{cwd,env,encoding:"utf8"});};
 const success=(mode,cwd)=>{const x=run(mode,cwd);console.log(x.stdout);assert.equal(x.status,0,x.stderr);};
 try{
