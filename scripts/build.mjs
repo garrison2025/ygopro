@@ -3,7 +3,7 @@ import {routes} from "../src/routes.mjs";
 import {header,rail,home,pageHeading} from "../src/shell.mjs";
 import {generateStarters} from "../src/starters.mjs";
 import {pageContent,contentHTML,staticDirectory} from "../src/page-content.mjs";
-import {releasePolicy,seoHead,sitemap} from "../src/release.mjs";
+import {releasePolicy,seoHead,sitemap,structuredData} from "../src/release.mjs";
 import {formatPath,dataPaths} from "../src/data-plan.mjs";
 const e=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const brand="Card Workshop";
@@ -29,7 +29,7 @@ const stats={formats:Object.keys(formatSnapshot.formats||{}).length,cards:snapsh
 const links=rs=>rs.map(r=>'<a class="tool-link" href="'+e(r.path)+'">'+e(r.title)+'</a>').join("");
 const context={cards:snapshot.cards,byId:new Map(snapshot.cards.map(c=>[c.id,c])),starters};
 const pages=[{path:"/",title:"Build. Test. Refine.",kind:"home",scope:""},...routes,{path:"/about/",title:"About Card Workshop",kind:"about",scope:""},{path:"/privacy/",title:"Privacy",kind:"privacy",scope:""},{path:"/sources/",title:"Data sources & rights",kind:"sources",scope:""}];
-const policy=releasePolicy(JSON.parse(await readFile("release-policy.json","utf8")),pages.map(r=>r.path),process.env.RELEASE_MODE||"preview");
+const policy=releasePolicy(JSON.parse(await readFile(process.env.RELEASE_POLICY_FILE||"release-policy.json","utf8")),pages.map(r=>r.path),process.env.RELEASE_MODE||"preview");
 function body(r){
  if(r.kind==="home")return home(stats);
  if(r.kind==="about")return '<h1>About Card Workshop</h1><p>Independent fan-oriented development preview. Not endorsed by or affiliated with Konami. Tools run locally; no competitive claims.</p>';
@@ -41,7 +41,7 @@ for(const r of pages){
  const dir=out+r.path;await mkdir(dir,{recursive:true});
  const title=(meta.get(r.path)?.title||r.title+" | {Brand}").replace("{Brand}",brand);
  const description=pageContent(r,context)?.[0]||({"/":"Card Workshop: build, test and explore Yu-Gi-Oh! decks with independent browser-based tools.","/about/":"About the independent Card Workshop fan toolkit and its limitations.","/privacy/":"How Card Workshop handles local decks, collections and imported files.","/sources/":"Card Workshop data sources, historical restriction snapshots and artwork limitations."})[r.path]||r.title;
- const head=seoHead(policy,r.path,title,description);
+ const head=seoHead(policy,r.path,title,description)+structuredData(policy,r.path,title,description,brand);
  await writeFile(dir+"index.html",'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+head+'<link rel="stylesheet" href="/assets/style.css"></head><body class="page-'+e(r.kind)+'"><a class="skip" href="#main">Skip to content</a>'+header(r.path)+'<div class="site-shell">'+rail(r.path)+'<main id="main">'+body(r)+'<footer><span>Independent development preview · No affiliation</span><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/sources/">Sources</a></footer></main></div><script type="module" src="/assets/app.mjs"></script></body></html>');
 }
 const xml=sitemap(policy);if(xml)await writeFile(out+"/sitemap.xml",xml);
