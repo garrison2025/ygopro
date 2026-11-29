@@ -1,0 +1,3 @@
+import {readFile} from "node:fs/promises";import assert from "node:assert/strict";
+const data=JSON.parse(await readFile("data/cards.json","utf8"));assert.equal(data.reviewed,false);assert.ok(data.cards.length>=10000);assert.equal(new Set(data.cards.map(c=>c.id)).size,data.cards.length);assert.ok(data.cards.every(c=>Number.isSafeInteger(c.id)&&c.name&&!("desc" in c)&&!("card_images" in c)));
+console.log(JSON.stringify({cards:data.cards.length,sets:new Set(data.cards.flatMap(c=>c.sets.map(s=>s.name))).size,archetypes:new Set(data.cards.map(c=>c.archetype).filter(Boolean)).size,tcgRestrictions:data.cards.filter(c=>c.ban?.ban_tcg).length,ocgRestrictions:data.cards.filter(c=>c.ban?.ban_ocg).length,rightsReviewed:false}));
