@@ -7,6 +7,7 @@ import {pageContent,contentHTML,staticDirectory} from "../src/page-content.mjs";
 import {releasePolicy,seoHead,sitemap,structuredData,breadcrumbHTML} from "../src/release.mjs";
 import {formatPath,dataPaths} from "../src/data-plan.mjs";
 import {normalize} from "../src/engine.mjs";
+import {preferredTCGSnapshot,withTCGSnapshot} from "../src/rules.mjs";
 import {workspaceNotice} from "../src/workspace-notice.mjs";
 import {writeReleaseManifest} from "./release-manifest.mjs";
 import {pointsMarkup} from "../src/points-workspace.mjs";
@@ -47,6 +48,8 @@ try{const edison=JSON.parse(await readFile("data/edison.json","utf8"));formatSna
 try{const md=JSON.parse(await readFile("data/master-duel.json","utf8"));Object.assign(formatSnapshot.formats["Master Duel"],md);await writeFile(out+"/data/formats.json",JSON.stringify(formatSnapshot));}catch(err){if(err.code!=="ENOENT")throw err;}
 const dlRules=JSON.parse(await readFile("data/duel-links-rules.json","utf8"));Object.assign(formatSnapshot.formats["Duel Links"],dlRules);
 const mdRarity=JSON.parse(await readFile("data/master-duel-rarity.json","utf8"));formatSnapshot.formats["Master Duel"].rarities=mdRarity;
+const regional=JSON.parse(await readFile("data/regional-rules.json","utf8"));if(formatSnapshot.formats.TCG)formatSnapshot.formats.TCG=withTCGSnapshot(formatSnapshot.formats.TCG,preferredTCGSnapshot(regional.snapshots||[]));
+await writeFile(out+"/data/formats.json",JSON.stringify(formatSnapshot));
 for(const [name,data] of Object.entries(formatSnapshot.formats||{})){const path=formatPath(name);if(path)await writeFile(out+path,JSON.stringify(data));}
 await cp("data/regional-rules.json",out+"/data/regional-rules.json");
 const directoryIndex=catalogDirectory(snapshot.cards);await writeFile(out+"/data/directory-index.json",JSON.stringify(directoryIndex));
