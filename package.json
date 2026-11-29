@@ -6,7 +6,8 @@
     "build": "node scripts/build.mjs",
     "test": "node --test",
     "sync:data": "node scripts/sync.mjs",
-    "preview": "npx --yes serve dist"
+    "preview": "npx --yes serve dist",
+    "review:data": "node scripts/review-data-refresh.mjs"
   },
   "engines": {
     "node": ">=22"
