@@ -7,6 +7,7 @@ import {releasePolicy,seoHead,sitemap,structuredData} from "../src/release.mjs";
 import {formatPath,dataPaths} from "../src/data-plan.mjs";
 import {normalize} from "../src/engine.mjs";
 import {workspaceNotice} from "../src/workspace-notice.mjs";
+import {pointsMarkup} from "../src/points-workspace.mjs";
 const e=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const brand="Card Workshop";
 const plan=JSON.parse(await readFile("research/page-seo.json","utf8"));
@@ -17,7 +18,7 @@ const policy=releasePolicy(JSON.parse(await readFile("release-policy.json","utf8
 if(process.env.RELEASE_POLICY_FILE)throw Error("External release policy overrides are not supported");
 const out="dist";
 await rm(out,{recursive:true,force:true});await mkdir(out+"/assets",{recursive:true});
-for(const f of ["app.mjs","engine.mjs","routes.mjs","rules.mjs","catalog.mjs","playtest.mjs","analysis-tools.mjs","starters.mjs","event-decks.mjs","competitive-references.mjs","historical.mjs","digital-rules.mjs","collection.mjs","artwork.mjs","data-plan.mjs","versioned-data.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
+for(const f of ["app.mjs","engine.mjs","routes.mjs","rules.mjs","catalog.mjs","playtest.mjs","analysis-tools.mjs","starters.mjs","event-decks.mjs","competitive-references.mjs","historical.mjs","digital-rules.mjs","collection.mjs","artwork.mjs","data-plan.mjs","versioned-data.mjs","points-workspace.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
 // Keep the stable public entry URL; static home/trust pages never load the workspace module graph.
 await cp("src/app.mjs",out+"/assets/workspace.mjs");
 await writeFile(out+"/assets/app.mjs",'if(document.querySelector("#app"))import("./workspace.mjs").catch(e=>{document.querySelector("#app").textContent="Unable to initialize: "+e.message;});\n');
@@ -48,7 +49,7 @@ function body(r){
  if(r.kind==="privacy")return '<h1>Privacy</h1><p>Decks and imported card files are processed in your browser. Local storage persists deck settings on this device. Optional user-selected images are resized and saved in browser IndexedDB, not sent to a server; images are excluded from JSON backups. No account, advertising or analytics is enabled in this build. Hosting providers may retain standard request logs.</p>';
  if(r.kind==="sources")return '<h1>Data sources &amp; rights</h1><p>Catalog integration: <a href="https://ygoprodeck.com/api-guide/">YGOPRODeck API</a>. Edison uses a frozen community API card pool and the <a href="https://img.yugioh-card.com/en/downloads/alt_format/2010-03-01.pdf">March 2010 official Advanced restriction list</a>. Historical card effects and rulings are not verified. Dated regional TCG, OCG, Genesys and Master Duel community references: <a href="https://github.com/DawnbrandBots/yaml-yugi-limit-regulation">YAML Yugi limit regulations</a>, with identity mapping from YGOPRODeck. Duel Links Speed Duel uses shared limit groups. The October 8, 2026 community reference contains 273 records, of which 208 match the current bundled API pool; the remainder are reference only. Master Duel digital rarity data supports estimated crafting costs, not verified craftability. Other rules require independent review against <a href="https://www.yugioh-card.com/en/">official sources</a>. No original card artwork is bundled. API access is not a commercial redistribution license. Community data and source matching do not certify official legality or commercial redistribution rights.'+(policy.mode==="preview"?" This is a development preview.":"")+'</p>';
  const guidance=workspaceNotice(r.kind,r.scope);
- return pageHeading(r)+(guidance?'<div class="status" id="workspace-guidance">'+e(guidance)+'</div>':"")+'<div id="app" data-kind="'+e(r.kind)+'" data-scope="'+e(r.scope)+'" aria-live="polite"><p class="loading">Loading workspace…</p></div>'+contentHTML(r,context)+staticDirectory(r)+'<details class="related-tools"><summary>Related tools</summary><div class="tool-grid">'+links((meta.get(r.path)?.internal_links||"").split(";").map(s=>routes.find(x=>x.path===s.trim())).filter(Boolean))+'</div></details>';
+ return pageHeading(r)+(guidance?'<div class="status" id="workspace-guidance">'+e(guidance)+'</div>':"")+'<div id="app" data-kind="'+e(r.kind)+'" data-scope="'+e(r.scope)+'" aria-live="polite">'+(r.kind==="points"?pointsMarkup():'<p class="loading">Loading workspace…</p>')+'</div>'+contentHTML(r,context)+staticDirectory(r)+'<details class="related-tools"><summary>Related tools</summary><div class="tool-grid">'+links((meta.get(r.path)?.internal_links||"").split(";").map(s=>routes.find(x=>x.path===s.trim())).filter(Boolean))+'</div></details>';
 }
 for(const r of pages){
  const dir=out+r.path;await mkdir(dir,{recursive:true});
