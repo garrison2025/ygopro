@@ -15,3 +15,21 @@ This is a public web search sample, not a location-controlled US Google SERP exp
 | yugioh meta decks, genesys tier list, yugioh genesys meta | https://tcgcontender.com/yugioh/meta/genesys ; https://tcgcontender.com/yugioh/decks?format=genesys | /decks/ — dated event lists and external references, not a population-based live tier list |
 
 Release decisions: retain 75 pages; no extra landing pages for generic, competing-game or unsupported intents; do not claim that practice decks satisfy all dated competitive intent. Source search sample supplements the original US research, but independent exact US ranking and actual index performance remain unverified. Final custom-domain indexing and commercial operator review are separate release gates.
+
+## Supplementary public search samples (2026-11-29)
+These are observed public search results, not exact US-location ranks, volume updates or a 328-query Google export.
+| Core path | Actual retrieved source/competitor | Intent and implementation |
+|---|---|---|
+| /banlist/ | https://www.yugioh-card.com/en/limited/list_2026-10-19/ ; https://app.ygoprodeck.com/banlist/ | Current/datable restrictions, search and compare. Official source includes a delayed individual rule change effective Nov 11. |
+| /master-duel-banlist/ | https://www.masterduelmeta.com/articles/news/november-19-2026/master-duel-forbidden-list-update ; https://tcgcontender.com/yugioh/reference?format=master-duel&view=banlist | Separate digital list and archived references. In-game source remains authority. |
+| /goat-deck-builder/ | https://ygoretroformat.com/deckbuilder/?format=goat | Historical pool and editable lists; no automated game engine required. |
+| /edison-format/ | https://www.edisonformat.com/banlist.html ; https://edisonformat.net/rules/banlist | March 2010 list and separate historical rules; full errata/rulings not covered. |
+| /ocg-banlist/ | https://www.yugioh-card.com/asia/play/forbidden-and-limited-list/ ; https://www.yugioh-card.com/asia/play/forbidden-and-limited-card-list-ae/ ; https://duelingrealm.com/cards/banlist.ocg | Distinct JP/AE references; no interchangeable regions. |
+| /card-maker/ | https://yugiohcardmaker.co/ ; https://duelingnexus.com/wiki/Main_Page | Free custom visual editing/export; original design, not official templates. |
+| /banlist-maker/ | https://ygoforge.net/banlists | Custom list creation, not official current list. |
+| /draft-simulator/ | https://ygoprodeck.com/public-drafts/ ; https://ygoprodeck.com/master-duel/arena/draft/009c24d6-bc2e-4188-87ee-41f03a50fdff | Independent draft tools including a community Arena variant; generic simulator remains qualified, named modes conditional. |
+| /formats/ | https://www.yugioh-card.com/en/play/alternate_format_tournaments/ | Explain distinct rules and link to relevant tools; no claim all official formats supported. |
+| /archetypes/ | https://yugiohcombo.com/archetypes ; https://yugiohcardmaker.co/yugioh-archetypes | A broad archetype directory intent may expect more than the selected 40 themes. |
+| /card-sets/ | https://trakvault.app/yugioh/cards/sets ; https://www.yugioh-card.com/en/products/booster-pack/ | Set names and codes, release facts and contents. 15 selected products are not the entire history. |
+| Specific set examples | https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&pid=2000001695000&request_locale=en&rp=99999 ; https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&pid=2000001614000&request_locale=en&rp=99999 ; https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&pid=2000001657000&request_locale=en&rp=99999 | Product IDs for Beyond the Brave, Blazing Dominion, Chaos Origins confirmed in retrieved results. No copied card effect text. |
+All 20 primary page families have a public sample across the two review sections. The original 328 keyword rows and original US research remain authoritative for historical metrics; no new rank claimed. Keep conditional terms as research-only until their particular task is met; do not open more URLs.
