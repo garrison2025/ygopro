@@ -30,7 +30,7 @@ export function digitalCheck(deck,cards,format,pool,today=new Date().toISOString
  for(const [id,n] of counts([...deck.main,...deck.extra])){const s=restrictions[id],name=cards.get(id)?.name||"#"+id;if(s==="Forbidden")issues.push(name+": Forbidden.");if(format==="Master Duel"){const cap={Limited:1,"Semi-Limited":2}[s];if(cap&&n>cap)issues.push(name+": "+s+" (max "+cap+").");}else{const cap={"Limited 1":1,"Limited 2":2,"Limited 3":3}[s];if(cap)usage[cap]+=n;}}
  if(format==="Duel Links")for(const cap of [1,2,3])if(usage[cap]>cap)issues.push("Shared Limited "+cap+" group: "+usage[cap]+"/"+cap+".");
  notices.push((pool.userProvided?"User-imported":"Bundled community")+" restriction snapshot effective "+pool.effective+". Verify current in-game list; no certification.");
- if(pool.unmatched?.length)notices.push(pool.unmatched.length+" unmatched source IDs.");
+ if(pool.coverage==="partial")notices.push("Partial coverage: "+pool.matched+" / "+pool.sourceRows+" source records matched. "+pool.unmatched.length+" source cards not in the bundled Duel Links pool. Shared counts are lower-bound checks, not a full legality verdict.");else if(pool.unmatched?.length)notices.push(pool.unmatched.length+" unmatched source IDs.");
  return {issues,notices,usage,restrictionsAvailable:true};
 }
 
