@@ -41,7 +41,8 @@ for(const r of pages){
  const dir=out+r.path;await mkdir(dir,{recursive:true});
  const title=(meta.get(r.path)?.title||r.title+" | {Brand}").replace("{Brand}",brand);
  const description=pageContent(r,context)?.[0]||({"/":"Card Workshop: build, test and explore Yu-Gi-Oh! decks with independent browser-based tools.","/about/":"About the independent Card Workshop fan toolkit and its limitations.","/privacy/":"How Card Workshop handles local decks, collections and imported files.","/sources/":"Card Workshop data sources, historical restriction snapshots and artwork limitations."})[r.path]||r.title;
- const head=seoHead(policy,r.path,title,description)+structuredData(policy,r.path,title,description,brand);
+ const preloads=routes.includes(r)?dataPaths(r.kind,r.scope).map(p=>'<link rel="preload" as="fetch" crossorigin="anonymous" href="'+e(p)+'">').join(""):"";
+ const head=seoHead(policy,r.path,title,description)+structuredData(policy,r.path,title,description,brand)+preloads;
  await writeFile(dir+"index.html",'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+head+'<link rel="stylesheet" href="/assets/style.css"></head><body class="page-'+e(r.kind)+'"><a class="skip" href="#main">Skip to content</a>'+header(r.path)+'<div class="site-shell">'+rail(r.path)+'<main id="main">'+body(r)+'<footer><span>Independent development preview · No affiliation</span><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/sources/">Sources</a></footer></main></div><script type="module" src="/assets/app.mjs"></script></body></html>');
 }
 const xml=sitemap(policy);if(xml)await writeFile(out+"/sitemap.xml",xml);
