@@ -31,3 +31,7 @@ for(const phrase of ["Public data and artwork policy","https://ygoprodeck.com/ap
 assert.ok(headers.includes("img-src 'self' data: blob:")&&headers.includes("connect-src 'self'"));
 assert.ok(manifest.entries.every(x=>!/\.(png|jpe?g|webp|gif|avif|svg|bmp|ico)$/i.test(x.path)));
 console.log("Public factual catalog / artwork policy audit passed:",data.cards.length,"cards; no distributed image files; external image and network requests restricted.");
+
+const {catalogDirectory}=await import("../src/catalog.mjs");const directory=JSON.parse(await readFile("dist/data/directory-index.json","utf8"));assert.deepEqual(directory,catalogDirectory(data.cards));assert.ok(directory.archetypes.length>40&&directory.sets.length>15);
+for(const [path,n] of [["archetypes",directory.archetypes.length],["card-sets",directory.sets.length]]){const html=await readFile("dist/"+path+"/index.html","utf8");assert.ok(html.includes(n+" distinct "));}
+console.log("Full recorded directory coverage",JSON.stringify({archetypes:directory.archetypes.length,sets:directory.sets.length}));

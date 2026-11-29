@@ -107,3 +107,7 @@ export function resolveEventDeck(record,catalog){
  const errors=[...p.invalid,...check.issues,...check.unknown.map(id=>"Unknown "+id)];if(sizes.some((n,i)=>n!==record.expected[i]))errors.push("Published counts differ from resolved counts: "+sizes.join("/"));
  return {...record,deck:p.deck,ready:errors.length===0,errors,aliasesUsed};
 }
+
+export function eventKey(r){return [r.format,r.date,r.placement,r.scope].join(":");}
+export function eventLink(r){return (r.format==="Genesys"?"/genesys-deck-builder/":"/deck-builder/")+"?event="+encodeURIComponent(eventKey(r));}
+export function selectedEvent(format,key){return eventDecks.find(r=>r.format===format&&eventKey(r)===key)||null;}
