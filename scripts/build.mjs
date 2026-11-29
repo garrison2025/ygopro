@@ -9,17 +9,18 @@ const meta=new Map(plan.map(p=>[p.path,p]));
 if(meta.size!==75||routes.some(r=>!meta.has(r.path)))throw Error("V2 route mapping mismatch");
 const out="dist";
 await rm(out,{recursive:true,force:true});await mkdir(out+"/assets",{recursive:true});
-for(const f of ["app.mjs","engine.mjs","routes.mjs","rules.mjs","catalog.mjs","playtest.mjs","analysis-tools.mjs","starters.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
+for(const f of ["app.mjs","engine.mjs","routes.mjs","rules.mjs","catalog.mjs","playtest.mjs","analysis-tools.mjs","starters.mjs","historical.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
 await mkdir(out+"/data",{recursive:true});
 try{await cp("data/cards.json",out+"/data/cards.json");}catch(err){if(err.code!=="ENOENT")throw err;await writeFile(out+"/data/cards.json",JSON.stringify({source:null,reviewed:false,cards:[]}));}
 try{await cp("data/formats.json",out+"/data/formats.json");}catch(err){if(err.code!=="ENOENT")throw err;await writeFile(out+"/data/formats.json",JSON.stringify({formats:{},officialVerified:false}));}
 const snapshot=JSON.parse(await readFile(out+"/data/cards.json","utf8"));
 const formatSnapshot=JSON.parse(await readFile(out+"/data/formats.json","utf8"));
+try{const edison=JSON.parse(await readFile("data/edison.json","utf8"));formatSnapshot.formats.Edison=edison;await writeFile(out+"/data/formats.json",JSON.stringify(formatSnapshot));}catch(err){if(err.code!=="ENOENT")throw err;}
 const starters=generateStarters(snapshot.cards,formatSnapshot);
 await writeFile(out+"/data/starters.json",JSON.stringify({schema:1,starters}));
 console.log("Practice deck coverage",starters.filter(x=>x.ready).length+"/"+starters.length, "unavailable",JSON.stringify(starters.filter(x=>!x.ready).map(x=>x.scope)));
 if(snapshot.cards.length&&formatSnapshot.formats?.TCG&&starters.some(x=>!x.ready))throw Error("Practice deck generation incomplete");
-const stats={cards:snapshot.cards.length,sets:new Set(snapshot.cards.flatMap(c=>c.sets.map(s=>s.name))).size};
+const stats={formats:Object.keys(formatSnapshot.formats||{}).length,cards:snapshot.cards.length,sets:new Set(snapshot.cards.flatMap(c=>c.sets.map(s=>s.name))).size};
 const links=rs=>rs.map(r=>'<a class="tool-link" href="'+e(r.path)+'">'+e(r.title)+'</a>').join("");
 const main=routes.slice(0,20);
 const pages=[{path:"/",title:"Build. Test. Refine.",kind:"home",scope:""},...routes,{path:"/about/",title:"About Card Workshop",kind:"about",scope:""},{path:"/privacy/",title:"Privacy",kind:"privacy",scope:""},{path:"/sources/",title:"Data sources & rights",kind:"sources",scope:""}];
@@ -27,7 +28,7 @@ function body(r){
  if(r.kind==="home")return home(stats);
  if(r.kind==="about")return '<h1>About Card Workshop</h1><p>Independent fan-oriented development preview. Not endorsed by or affiliated with Konami. Tools run locally; no competitive claims.</p>';
  if(r.kind==="privacy")return '<h1>Privacy</h1><p>Decks and imported card files are processed in your browser. Local storage persists deck settings on this device. No account, advertising or analytics is enabled in this preview. Hosting providers may retain standard request logs.</p>';
- if(r.kind==="sources")return '<h1>Data sources &amp; rights</h1><p>Catalog integration: <a href="https://ygoprodeck.com/api-guide/">YGOPRODeck API</a>. Rules require independent review against <a href="https://www.yugioh-card.com/en/">official sources</a>. No original card artwork is bundled. API access is not a commercial redistribution license. This is an unverified development preview.</p>';
+ if(r.kind==="sources")return '<h1>Data sources &amp; rights</h1><p>Catalog integration: <a href="https://ygoprodeck.com/api-guide/">YGOPRODeck API</a>. Edison uses a frozen community API card pool and the <a href="https://img.yugioh-card.com/en/downloads/alt_format/2010-03-01.pdf">March 2010 official Advanced restriction list</a>. Historical card effects and rulings are not verified. Other rules require independent review against <a href="https://www.yugioh-card.com/en/">official sources</a>. No original card artwork is bundled. API access is not a commercial redistribution license. This is an unverified development preview.</p>';
  return pageHeading(r)+'<div id="app" data-kind="'+e(r.kind)+'" data-scope="'+e(r.scope)+'" aria-live="polite"><p class="loading">Loading workspace…</p></div><details class="related-tools"><summary>Related tools</summary><div class="tool-grid">'+links((meta.get(r.path)?.internal_links||"").split(";").map(s=>routes.find(x=>x.path===s.trim())).filter(Boolean))+'</div></details>';
 }
 for(const r of pages){

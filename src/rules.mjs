@@ -9,7 +9,8 @@ export function inspectDeck(deck,cards,format,data,cap=100){
  const limit={Forbidden:0,Limited:1,"Semi-Limited":2};
  const banKey={TCG:"ban_tcg",GOAT:"ban_goat"}[format];
  if(banKey){for(const [id,n] of counts(all)){const card=cards.get(id),status=card?.ban?.[banKey];if(status in limit&&n>limit[status])issues.push(card.name+": "+status+" (max "+limit[status]+").");}notices.push("API restrictions are a snapshot, not an official tournament certification.");}
- if(["Master Duel","Duel Links","Edison"].includes(format))notices.push("Complete format-specific ban/limit groups and historical rules not yet bundled.");
+ if(format==="Edison"){if(pool?.restrictions){for(const [id,n] of counts(all)){const status=pool.restrictions[id];if(status in limit&&n>limit[status])issues.push((cards.get(id)?.name||"#"+id)+": "+status+" (max "+limit[status]+", March 2010).");}notices.push("March 1, 2010 Advanced list; historical API pool. Historical rulings and errata are not validated.");}else notices.push("Historical restriction snapshot unavailable.");}
+ if(["Master Duel","Duel Links"].includes(format))notices.push("Complete format-specific ban/limit groups and historical rules not yet bundled.");
  let points=null;
  if(format==="Genesys"){
   const costs=pool?.points||{},missing=[],rows=[];let total=0;
@@ -21,4 +22,4 @@ export function inspectDeck(deck,cards,format,data,cap=100){
  }
  return {...result,issues:[...new Set(issues)],notices,points,complete:false};
 }
-export function poolCards(catalog,data,format){const p=data?.formats?.[format];if(!p)return [];const ids=new Set(p.ids);return catalog.filter(c=>ids.has(c.id));}
+export function poolCards(catalog,data,format){const p=data?.formats?.[format];if(!p)return [];const ids=new Set(p.ids);return catalog.filter(c=>ids.has(c.id)&&(format!=="Edison"||p.restrictions?.[c.id]!=="Forbidden"));}

@@ -1,0 +1,18 @@
+import {readFile,writeFile,rename} from "node:fs/promises";
+import {normalize} from "../src/engine.mjs";
+import {matchRestrictions} from "../src/historical.mjs";
+const source=JSON.parse(await readFile("data/edison-restrictions-source.json","utf8"));
+const catalog=JSON.parse(await readFile("data/cards.json","utf8")),known=new Map(catalog.cards.map(c=>[c.id,c]));
+const url="https://db.ygoprodeck.com/api/v7/cardinfo.php?format=edison";
+const res=await fetch(url,{signal:AbortSignal.timeout(90000)});if(!res.ok)throw Error("Edison API HTTP "+res.status);
+const body=await res.json();if(!Array.isArray(body.data)||body.data.length<2000||body.data.length>5000)throw Error("Unexpected Edison pool size "+body.data?.length);
+const pool=normalize(body);for(const c of pool)if(!known.has(c.id))known.set(c.id,c);
+const ids=[...new Set(pool.map(c=>c.id))].sort((a,b)=>a-b);
+if(ids.length<2000||pool.some(c=>/Pendulum|Xyz|Link Monster/i.test(c.type)))throw Error("Historical pool contains modern card mechanics or is incomplete");
+const {restrictions,unmatched,ambiguous}=matchRestrictions(source.rows,[...known.values()]);
+if(unmatched.length)throw Error("Unmatched official restriction names: "+JSON.stringify(unmatched));
+const snapshot={source:url,restrictionSource:source.source,effective:source.effective,ids,restrictions,sourceRows:source.rows.length,unmatched,ambiguous,officialPoolVerified:false};
+const merged=JSON.stringify({...catalog,cards:[...known.values()].sort((a,b)=>a.id-b.id)});
+if(Buffer.byteLength(merged)>20*1024*1024)throw Error("Catalog budget exceeded");
+await writeFile("data/cards.tmp.json",merged);await writeFile("data/edison.tmp.json",JSON.stringify(snapshot,null,2));await rename("data/cards.tmp.json","data/cards.json");await rename("data/edison.tmp.json","data/edison.json");
+console.log("Edison import",JSON.stringify({pool:ids.length,sourceRows:source.rows.length,mappedIds:Object.keys(restrictions).length,unmatched,ambiguous,counts:Object.fromEntries(["Forbidden","Limited","Semi-Limited"].map(s=>[s,source.rows.filter(x=>x.status===s).length]))}));
