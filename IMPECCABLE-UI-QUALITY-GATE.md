@@ -13,4 +13,4 @@
 - [ ] Screenshot review compares equivalent tasks and viewport sizes.
 - [ ] Browser and Lighthouse checks pass without relaxing existing thresholds.
 
-A check is complete only with a screenshot, test result or direct source evidence.
+A check is complete only with a screenshot, test result or direct source evidence.\n\n## Severity and status contract\n- P0: broken core tool, exposed local user data, materially false privacy/rights claim, unusable primary workflow — blocks release.\n- P1: serious responsive/accessibility issue, incorrect rules output, broken navigation, production SEO/consent defect — blocks affected release.\n- P2: visual inconsistency or secondary workflow friction — fix or document owner-approved deferral.\n- P3: optional aesthetic refinement — does not block release.\n- Every applicable item is PASS, FAIL, NOT RUN or N/A with a reason. A scanner score, successful build or prior commit is not a UI pass.
