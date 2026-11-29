@@ -9,13 +9,14 @@ const meta=new Map(plan.map(p=>[p.path,p]));
 if(meta.size!==75||routes.some(r=>!meta.has(r.path)))throw Error("V2 route mapping mismatch");
 const out="dist";
 await rm(out,{recursive:true,force:true});await mkdir(out+"/assets",{recursive:true});
-for(const f of ["app.mjs","engine.mjs","routes.mjs","rules.mjs","catalog.mjs","playtest.mjs","analysis-tools.mjs","starters.mjs","historical.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
+for(const f of ["app.mjs","engine.mjs","routes.mjs","rules.mjs","catalog.mjs","playtest.mjs","analysis-tools.mjs","starters.mjs","historical.mjs","digital-rules.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
 await mkdir(out+"/data",{recursive:true});
 try{await cp("data/cards.json",out+"/data/cards.json");}catch(err){if(err.code!=="ENOENT")throw err;await writeFile(out+"/data/cards.json",JSON.stringify({source:null,reviewed:false,cards:[]}));}
 try{await cp("data/formats.json",out+"/data/formats.json");}catch(err){if(err.code!=="ENOENT")throw err;await writeFile(out+"/data/formats.json",JSON.stringify({formats:{},officialVerified:false}));}
 const snapshot=JSON.parse(await readFile(out+"/data/cards.json","utf8"));
 const formatSnapshot=JSON.parse(await readFile(out+"/data/formats.json","utf8"));
 try{const edison=JSON.parse(await readFile("data/edison.json","utf8"));formatSnapshot.formats.Edison=edison;await writeFile(out+"/data/formats.json",JSON.stringify(formatSnapshot));}catch(err){if(err.code!=="ENOENT")throw err;}
+try{const md=JSON.parse(await readFile("data/master-duel.json","utf8"));Object.assign(formatSnapshot.formats["Master Duel"],md);await writeFile(out+"/data/formats.json",JSON.stringify(formatSnapshot));}catch(err){if(err.code!=="ENOENT")throw err;}
 const starters=generateStarters(snapshot.cards,formatSnapshot);
 await writeFile(out+"/data/starters.json",JSON.stringify({schema:1,starters}));
 console.log("Practice deck coverage",starters.filter(x=>x.ready).length+"/"+starters.length, "unavailable",JSON.stringify(starters.filter(x=>!x.ready).map(x=>x.scope)));
