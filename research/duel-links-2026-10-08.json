@@ -1,0 +1,1104 @@
+{
+  "format": "Duel Links",
+  "mode": "Speed Duel",
+  "effective": "2026-10-08",
+  "source": "https://yugipedia.com/wiki/October_8,_2026_Lists",
+  "sourceType": "community historical reference",
+  "announcement": "https://www.duellinksmeta.com/articles/news/balance-update/2026/september-28",
+  "retrieved": "2026-11-29",
+  "note": "Card names and status facts only; excludes removed restrictions and Rush Duel. Suffix (Duel Links) denotes wiki article disambiguation, not automatically an API name. Verify in-game for current legality.",
+  "rows": [
+    {
+      "name": "Amano-Iwato",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Anti-Aircraft Flower",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Aurora Paragon",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Catapult Turtle",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Catapult Warrior (Duel Links)",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Cyber-Stein",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Dark Eradicator Warlock",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Darklord Nurse Reficule",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Destiny HERO - Dominance",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Flame Spirit Ignis",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Knightmare Corruptor Iblee (Duel Links)",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Knightmare Mermaid",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Mind on Air",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Neko Mane King",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Phantasmal Lord Ultimitl Bishbaalkin",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Samsara Lotus",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Super Conductor Tyranno",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Unsinkable Titanica",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Ancient Gear Explosive",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Galaxy Wave",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Heat Wave",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Imitation",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Mind Wipe",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Shien's Spy",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Smoke Grenade of the Thief",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Summon Breaker",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Synch Realm (Duel Links)",
+      "status": "Forbidden"
+    },
+    {
+      "name": "That Grass Looks Greener",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Bad Reaction to Simochi",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Chthonian Blast",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Disturbance Strategy",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Jurassic Impact",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Kickfire",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Springans Blast! (Duel Links)",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Abyss Dweller",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Ancient Fairy Dragon",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Ancient Gear Cannon",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Athena",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Beatraptor (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Beatrice, Lady of the Eternal",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Blackwing Full Armor Master (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Blaze Fenix, the Burning Bombardment Bird",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Coach King Giantrainer (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Crimson Dragon",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Crystal Wing Synchro Dragon",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Destiny HERO - Dogma",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Divine Golden Shadow Dragon Dragluxion",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Dragunity Knight - Trident",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Evilswarm Ophion",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Exploderokket Dragon (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Gallant Granite",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Gem-Knight Lady Lapis Lazuli",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Gem-Knight Master Diamond",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Ghost Fairy Elfobia",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Ghostrick Fairy (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Gimmick Puppet Nightmare",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Guard Dog",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Hedge Guard (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Herald of Green Light",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Jormungardr the Nordic Serpent",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Luster Dragon #2",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Lyrilusc - Assembled Nightingale",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Lyrilusc - Independent Nightingale (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Makyura the Destructor",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Man-Thro' Tro'",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Marincess Wonder Heart",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Naturia Rosewhip",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Number 4: Stealth Kragen (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Number 6: Chronomaly Atlandis",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Number 33: Chronomaly Machu Mech",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Number 63: Shamoji Soldier",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Number 88: Gimmick Puppet of Leo",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Number C9: Chaos Dyson Sphere",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Number C39: Utopia Ray V",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Number C39: Utopia Ray Victory",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Performapal Fireflux",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Power Tool Braver Dragon (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Raidraptor - Fiend Eagle (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Raidraptor - Revolution Falcon - Air Raid (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Raidraptor - Stranger Falcon (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Resonance Insect",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Retaliating \"C\"",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Salamangreat Gazelle",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Scary Moth",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Silverrokket Dragon",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Sky Scourge Invicil",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Snapdragon",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Sonic Jammer",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Spear Cretin (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Steel Star Regulator (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Summoner of Illusions",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Superdreadnought Rail Cannon Gustav Max",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Tethys, Goddess of Light",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Teva",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Thousand-Eyes Jellyfish",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Topologic Bomber Dragon",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Traptrix Rafflesia",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Whirlwind Weasel",
+      "status": "Limited 1"
+    },
+    {
+      "name": "White Relic of Dogmatika (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Woodland Sprite",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Allure of Darkness",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Black Pendant",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Burning Land",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Cup of Ace",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Cursed Bill",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Dark Room of Nightmare",
+      "status": "Limited 1"
+    },
+    {
+      "name": "De-Synchro",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Dimensional Fissure",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Dragon's Gunfire",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Galaxy Journey (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Goblin Thief",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Golden Bamboo Sword",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Gravity Axe - Grarl",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Hinotama",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Hippo Carnival (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Magical Stone Excavation",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Metalsilver Armor (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Meteor of Destruction",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Monster Reborn",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Necrovalley",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Oracle of Zefra",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Pot of Benevolence",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Reinforcement of the Army",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Restructer Revolution",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Seventh Tachyon",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Spell Absorption",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Star Blast",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Storm",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Super Polymerization",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Supermagic Sword of Raptinus (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Swords of Burning Light (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Synchro World (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Terraforming",
+      "status": "Limited 1"
+    },
+    {
+      "name": "The Monarchs Stormforth (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "The Phantom Knights' Rank-Up-Magic Launch (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Tremendous Fire",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Vengeful Servant",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Xyz Change Tactics",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Zombie World",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Ancient Gear Duel",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Appointer of the Red Lotus",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Bamboo Scrap",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Battle Break (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Battlin’ Boxing Cross Counter (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Begone, Knave! (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Blasting the Ruins",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Champion's Vigilance",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Command Performance",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Damage Condenser",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Dimension Wall (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Divine Punishment",
+      "status": "Limited 1"
+    },
+    {
+      "name": "DNA Transplant",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Final Attack Orders (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Give and Take",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Hallowed Life Barrier",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Head Judging",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Heavy Slump",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Hieratic Seal of Reflection",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Intruder Alarm - Yellow Alert (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Jurrac Impact",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Labrynth Barrage (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Light of Judgment",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Lightforce Sword",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Majespecter Tornado (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Mask of Restrict",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Massivemorph",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Mathmech Superfactorial (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Mind Drain",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Mutually Affured Destruction",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Needlebug Nest",
+      "status": "Limited 1"
+    },
+    {
+      "name": "No Entry!!",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Pinpoint Guard (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Rainbow Life",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Red-Eyes Burn (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Resh Shaddoll Incarnation (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Respect Play",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Revival Gift",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Salamangreat Roar",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Spirit Shield (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Spiritual Fire Art - Kurenai (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Tachyon Transmigration",
+      "status": "Limited 1"
+    },
+    {
+      "name": "The Eye of Truth",
+      "status": "Limited 1"
+    },
+    {
+      "name": "The Paths of Destiny (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Treacherous Trap Hole",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Type Zero Magic Crusher",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Tyrant's Tirade",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Vaalmonica Followed Rhythm (Duel Links)",
+      "status": "Limited 1"
+    },
+    {
+      "name": "World Legacy Whispers",
+      "status": "Limited 1"
+    },
+    {
+      "name": "World Legacy's Secret",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Zero Gravity",
+      "status": "Limited 1"
+    },
+    {
+      "name": "Battlin' Boxer Chief Second (Duel Links)",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Bystial Baldrake (Duel Links)",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Bystial Druiswurm (Duel Links)",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Bystial Magnamhut (Duel Links)",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Ceruli, Guru of Dark World",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Construction Train Signal Red (Duel Links)",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Elephant Statue of Disaster",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Giant Kra-Corn (Duel Links)",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Kiteroid",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Peropero Cerperus (Duel Links)",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Photon Jumper (Duel Links)",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Predaplant Drosophyllum Hydra (Duel Links)",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Salamangreat Parro",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Snow Plow Hustle Rustle",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Star Seraph Sovereignty",
+      "status": "Limited 2"
+    },
+    {
+      "name": "The Golden Swordsoul (Duel Links)",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Concentrating Current",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Euler's Circuit (Duel Links)",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Hey, Trunade!",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Megaroid City",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Predaprime Fusion",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Void Vanishment (Duel Links)",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Mirror Force",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Morphtronic Bind",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Scrap-Iron Scarecrow",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Shinobird Salvation (Duel Links)",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Tachyon Spiral Galaxy (Duel Links)",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Void Feast (Duel Links)",
+      "status": "Limited 2"
+    },
+    {
+      "name": "Aromaseraphy Jasmine (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Battlin' Boxer Veil",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Black-Winged Assault Dragon (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Blackwing - Boreastorm the Wicked Wind (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Broww, Huntsman of Dark World",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Bystial Saronir (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Dark Magician of Destruction (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Dimonno Vaalmonica (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Duamutef, Blessing of Horus (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Galaxy-Eyes Tachyon Primal (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Ghostrick Jackfrost",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Ghostrick Lantern (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Masquerade the Blazing Dragon (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Mirrorjade the Iceblade Dragon",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Necro Gardna",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Number 38: Hope Harbinger Dragon Titanic Galaxy (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Number 43: Manipulator of Souls (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Red-Eyes Dark Dragoon",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Satellite Warrior",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Shooting Quasar Dragon",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Snake-Eye Ash (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Snake-Eye Oak (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Speedroid Tri-Eyed Dice",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Stardust Synchron",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Therion \"Empress\" Alasia (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Therion \"King\" Regulus (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Wandering Gryphon Rider (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Advance Draw",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Book of Eclipse (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Branded Fusion",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Cards from the Sky",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Cards of Consonance",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Celestial Observatory (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Draw Muscle (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Enemy Controller",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Fusion Destiny",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Into the Void",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Moray of Avarice (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Pot of Avarice",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Pot of Extravagance (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Sacred Sword of Seven Stars",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Sky Striker Mobilize - Engage!",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Sylvan Charity (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "The Gaze of Timaeus (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Tuning",
+      "status": "Limited 3"
+    },
+    {
+      "name": "White Elephant's Gift",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Wonder Wand",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Xyz Gift",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Ghostrick Scare",
+      "status": "Limited 3"
+    },
+    {
+      "name": "High Rate Draw (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Marincess Wave (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Performapal Pinch Helper (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Performapal Show Down (Duel Links)",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Shaddoll Schism",
+      "status": "Limited 3"
+    },
+    {
+      "name": "Trick Box (Duel Links)",
+      "status": "Limited 3"
+    }
+  ]
+}
