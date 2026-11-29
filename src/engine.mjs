@@ -14,11 +14,11 @@ export const exportYDK=d=>"#created by Card Workshop\n#main\n"+d.main.join("\n")
 export function counts(ids){const m=new Map();for(const id of ids)m.set(id,(m.get(id)||0)+1);return m;}
 export const isExtra=c=>/Fusion|Synchro|Xyz|Link/i.test(c.type||"");
 export function structuralCheck(d,cards,format="TCG"){
- const issues=[],unknown=[];const min=format==="Duel Links"?20:40,max=format==="Duel Links"?30:60;
- if(d.main.length<min||d.main.length>max)issues.push("Main Deck size outside "+min+"–"+max+".");
- if(d.extra.length>15||d.side.length>15)issues.push("Extra/Side Deck exceeds 15 (generic check only).");
+ const issues=[],unknown=[];const goat=format==="GOAT",min=format==="Duel Links"?20:40,max=goat?Infinity:format==="Duel Links"?30:60;
+ if(d.main.length<min||d.main.length>max)issues.push(goat?"Main Deck requires at least 40 cards.":"Main Deck size outside "+min+"–"+max+".");
+ if(goat){if(d.side.length!==0&&d.side.length!==15)issues.push("GOAT Side Deck must be empty or exactly 15 cards.");}else if(d.extra.length>15||d.side.length>15)issues.push("Extra/Side Deck exceeds 15 (generic check only).");
  for(const [id,n] of counts(zones.flatMap(z=>d[z]))){const c=cards.get(id);if(n>3)issues.push("More than three copies of #"+id+".");if(!c)unknown.push(id);if(format==="Genesys"&&c&&/Link|Pendulum/i.test(c.type))issues.push(c.name+" is excluded by the baseline Genesys rules; verify current rules.");}
- for(const z of ["main","extra"])for(const id of d[z]){const c=cards.get(id);if(c&&isExtra(c)!==(z==="extra"))issues.push(c.name+" is in the wrong deck section.");}
+ for(const z of ["main","extra"])for(const id of d[z]){const c=cards.get(id);if(c&&(isExtra(c)!==(z==="extra")||(goat&&z==="extra"&&!/Fusion/i.test(c.type))))issues.push(c.name+" is in the wrong deck section.");}
  return {issues:[...new Set(issues)],unknown,complete:false};
 }
 export function atLeast(N,K,n,k=1){
