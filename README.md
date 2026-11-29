@@ -22,3 +22,6 @@ Master Duel snapshot: YAML Yugi limit-regulation API, effective 2026-11-24; 213 
 
 ## SEO/GEO release foundation
 Run `npm run build && node scripts/check-dist.mjs` to verify initial HTML, unique metadata, links and preview safeguards. See `research/release-evidence.md`. Production indexation is deliberately blocked by the default release policy until the custom origin and approved index routes are confirmed. Do not change Cloudflare environment variables to production before release review.
+
+## Set checklist and local artwork
+Set pages expose actual printing codes, rarity labels, distinct-card ownership progress, CSV export and preselected pack simulator links. Optional user-provided images are converted to compact WebP and stored in local IndexedDB (100-image limit). No official card images are redistributed, and local images are not in JSON backups. Browser regression uses a generated valid PNG plus invalid-file rejection and checks all 75 planned desktop routes and 20 core mobile routes. Results must be read from the latest CI run, not inferred from this description.
