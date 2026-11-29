@@ -21,12 +21,13 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/sync-formats.mjs
+      - run: node scripts/check-catalog.mjs && node scripts/check-coverage.mjs
       - run: npm test && npm run build && node scripts/check-dist.mjs && node --check src/app.mjs
       - name: Save API format snapshot for development
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/formats.json
+          git add data/formats.json data/cards.json reports/catalog-coverage.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Import API format pools and explicit Genesys points"
           git push origin HEAD:build/v2-workbench
