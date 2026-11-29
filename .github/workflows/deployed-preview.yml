@@ -1,0 +1,28 @@
+name: Deployed Pages preview audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/verify-preview.mjs'
+      - 'tests/verify-preview.test.mjs'
+      - '.github/workflows/deployed-preview.yml'
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: 'Exact deployed main commit SHA'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  deployed-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Probe publicly deployed preview (not the PR build)
+        env:
+          EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || inputs.expected_sha }}
+        run: node scripts/verify-preview.mjs https://ygopro.pages.dev "$EXPECTED_SHA"
