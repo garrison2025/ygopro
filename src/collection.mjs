@@ -9,8 +9,14 @@ export function checklistCSV(rows,cards,owned={}){
 }
 export function selectPrints(card,key=""){return card.sets.filter(s=>!key||setKey(s.name)===key);}
 
- // North American official product pages; pack shape is not a probability table.
+ // North American and European official product pages; pack shape is not a probability table.
 const products=Object.freeze({
+ "battles-of-legend-glorious-gallery":{kind:"booster",size:5,slots:"ultra4secret1",shape:"4 Ultra Rare cards and 1 Secret Rare card",region:"European",source:"https://www.yugioh-card.com/eu/product/battles-of-legend-glorious-gallery/"},
+ "maze-of-muertos":{kind:"booster",size:7,slots:"rare6foil1",shape:"6 Rare cards and 1 foil card",region:"European",source:"https://www.yugioh-card.com/eu/product/maze-of-muertos/"},
+ "retro-pack-2":{kind:"booster",size:9,setSize:101,shape:"2025 re-release: 9 cards per pack, 4 packs per box; foil rate doubled relative to 2009, absolute odds unpublished",source:"https://www.yugioh-card.com/en/products/rp02_2025/"},
+ "burst-protocol":{kind:"booster",setSize:100,source:"https://www.yugioh-card.com/en/products/bpro/"},
+ "chaos-origins":{kind:"booster",setSize:100,source:"https://www.yugioh-card.com/en/products/cori/"},
+ "beyond-the-brave":{kind:"booster",setSize:100,source:"https://www.yugioh-card.com/en/products/betb/"},
  "alliance-insight":{kind:"booster",setSize:101,source:"https://www.yugioh-card.com/en/products/alin/"},
  "duelists-advance":{kind:"booster",setSize:100,source:"https://www.yugioh-card.com/en/products/duad/"},
  "doom-of-dimensions":{kind:"booster",setSize:100,source:"https://www.yugioh-card.com/en/products/dood/"},
