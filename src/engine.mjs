@@ -45,3 +45,7 @@ export function parseNamedDeck(text,catalog){
  if(!zone||!ids||ids.size!==1||n>3||deck[zone].length+n>500){invalid.push("Line "+(index+1)+": "+s.slice(0,160));continue;}deck[zone].push(...Array(n).fill([...ids][0]));
  }return {deck,invalid};
 }
+
+// Only for user-imported data; the public build does not bundle card effect text.
+export function localCardText(raw){const arr=Array.isArray(raw)?raw:raw?.data;if(!Array.isArray(arr))return new Map();const out=new Map();for(const c of arr){const id=Number(c?.id),v=c?.desc??c?.effectText;if(Number.isSafeInteger(id)&&id>0&&typeof v==="string"&&v.trim()&&v.length<=12000&&!out.has(id))out.set(id,v.trim());}return out;}
+export function officialCardURL(card){const u=new URL("https://www.db.yugioh-card.com/yugiohdb/card_search.action");u.searchParams.set("request_locale","en");u.searchParams.set("ope","1");u.searchParams.set("stype","1");u.searchParams.set("keyword",card.name);return u.href;}
