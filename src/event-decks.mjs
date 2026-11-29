@@ -109,5 +109,40 @@ export function resolveEventDeck(record,catalog){
 }
 
 export function eventKey(r){return [r.format,r.date,r.placement,r.scope].join(":");}
-export function eventLink(r){return (r.format==="Genesys"?"/genesys-deck-builder/":"/deck-builder/")+"?event="+encodeURIComponent(eventKey(r));}
-export function selectedEvent(format,key){return eventDecks.find(r=>r.format===format&&eventKey(r)===key)||null;}
+export function eventLink(r){return ({Genesys:"/genesys-deck-builder/",GOAT:"/goat-deck-builder/",Edison:"/edison-format/"}[r.format]||"/deck-builder/")+"?event="+encodeURIComponent(eventKey(r));}
+export function selectedEvent(format,key){return [...eventDecks,...historicalDecks].find(r=>r.format===format&&eventKey(r)===key)||null;}
+
+// Separate source-attributed historical references; original modern tournament list remains unchanged.
+export const historicalDecks=[
+  {
+    "scope": "chaos-turbo",
+    "format": "GOAT",
+    "event": "LCQ 2026.3 — Joker88",
+    "date": "2026-10-11",
+    "placement": 1,
+    "source": "https://beta.goatformat.com/decks/a7cbd3d5-2c1f-4103-b343-084fb8acbb83",
+    "sourceLabel": "Goat Format tournament record",
+    "expected": [
+      40,
+      15,
+      15
+    ],
+    "list": "Main Deck:\n1 Black Luster Soldier - Envoy of the Beginning\n1 Breaker the Magical Warrior\n2 Chaos Sorcerer\n2 Dekoichi the Battlechanted Locomotive\n3 Gravekeeper's Spy\n2 Magician of Faith\n2 Night Assailant\n1 Sangan\n1 Sinister Serpent\n3 Thunder Dragon\n1 Tribe-Infecting Virus\n1 Tsukuyomi\n1 Book of Moon\n1 Card Destruction\n1 Delinquent Duo\n1 Graceful Charity\n1 Heavy Storm\n1 Mystical Space Typhoon\n2 Nobleman of Crossout\n1 Pot of Greed\n1 Snatch Steal\n3 Jar of Greed\n1 Mirror Force\n2 Raigeki Break\n1 Ring of Destruction\n1 Torrential Tribute\n2 Trap Dustshoot\nExtra Deck:\n2 Dark Balter the Terrible\n1 Dark Blade the Dragon Knight\n1 Dark Flare Knight\n1 Dragoness the Wicked Knight\n1 Fiend Skull Dragon\n1 King Dragun\n1 Ojama King\n1 Reaper on the Nightmare\n2 Ryu Senshi\n1 The Last Warrior from Another Planet\n3 Thousand-Eyes Restrict\nSide Deck:\n1 Tsukuyomi\n1 Zombyra the Dark\n2 Metamorphosis\n2 Mind Control\n2 Mystik Wok\n2 Scapegoat\n1 Raigeki Break\n2 Sakuretsu Armor\n2 Solemn Judgment"
+  },
+  {
+    "scope": "quickdraw-dandywarrior",
+    "format": "Edison",
+    "event": "SJC Edison 2010 — Jeff Jones (community transcription)",
+    "date": "2010-04-25",
+    "placement": 1,
+    "source": "https://yugioh.fandom.com/wiki/Shonen_Jump_Championship_Edison_2010",
+    "sourceLabel": "Community decklist transcription",
+    "sourceNote": "This particular community transcription has three Ryko and a 40/15/15 list; other records differ. Original registration has not been independently verified.",
+    "expected": [
+      40,
+      15,
+      15
+    ],
+    "list": "Main Deck:\n2 Caius the Shadow Monarch\n1 Card Trooper\n2 Dandylion\n1 Light and Darkness Dragon\n2 Lonefire Blossom\n1 Morphing Jar\n1 Night Assailant\n3 Ryko, Lightsworn Hunter\n1 Sangan\n2 Super-Nimble Mega Hamster\n1 Tytannial, Princess of Camellias\n2 Debris Dragon\n2 Quickdraw Synchron\n2 Book of Moon\n1 Brain Control\n1 Foolish Burial\n1 Heavy Storm\n1 Mystical Space Typhoon\n3 Pot of Avarice\n1 Bottomless Trap Hole\n1 Call of the Haunted\n2 Dimensional Prison\n2 Dust Tornado\n1 Mirror Force\n1 Solemn Judgment\n1 Starlight Road\n1 Torrential Tribute\nExtra Deck:\n1 Ally of Justice Catastor\n1 Ancient Fairy Dragon\n1 Black Rose Dragon\n1 Brionac, Dragon of the Ice Barrier\n2 Drill Warrior\n2 Iron Chain Dragon\n1 Junk Archer\n1 Nitro Warrior\n1 Red Dragon Archfiend\n3 Stardust Dragon\n1 Turbo Warrior\nSide Deck:\n2 Consecrated Light\n2 D.D. Crow\n2 Gottoms' Emergency Call\n2 My Body as a Shield\n2 Pulling the Rug\n2 Swallow Flip\n2 System Down\n1 Trap Hole"
+  }
+];
