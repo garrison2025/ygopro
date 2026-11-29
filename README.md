@@ -16,3 +16,6 @@ GitHub Actions run [46213418603](https://github.com/garrison2025/ygopro/actions/
 
 ## Edison historical snapshot
 The separate `data/edison.json` snapshot was imported successfully: 3,662 pool IDs, 135 official restriction entries matched to 135 unique IDs (45 Forbidden, 70 Limited, 20 Semi-Limited), no unmatched or ambiguous names. The build integrates this frozen snapshot without modifying modern TCG restrictions. Source: YGOPRODeck Edison API and Konami March 1, 2010 Advanced list. This is not a verification of historical errata or rulings. The historical import ran 34 tests successfully; full browser regression on the frozen snapshot is required before merge.
+
+## Digital formats (2026-11-29)
+Master Duel snapshot: YAML Yugi limit-regulation API, effective 2026-11-24; 213 records, 112 forbidden, 77 limited, 24 semi-limited. Konami database IDs mapped to passcodes through YGOPRODeck misc fields, zero unmatched or ambiguous IDs. Community snapshot, not official real-time certification. Duel Links Speed Duel has shared Limited 1/2/3 group totals, 20–30 main and at most 9 extra slots, no standard ranked Side Deck; dated user-supplied JSON list is supported for a session. No full current Duel Links restriction list, Skills, account unlocks or Rush Duel legality validated. The import ran 39 tests and a static build successfully.

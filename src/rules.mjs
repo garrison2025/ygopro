@@ -1,4 +1,5 @@
 import {counts,zones,structuralCheck} from "./engine.mjs";
+import {digitalCheck} from "./digital-rules.mjs";
 export const apiFormats={"TCG":"tcg","Genesys":"genesys","GOAT":"goat","Master Duel":"master duel","Duel Links":"duel links"};
 export function inspectDeck(deck,cards,format,data,cap=100){
  const result=structuralCheck(deck,cards,format), issues=[...result.issues], notices=[];
@@ -10,7 +11,7 @@ export function inspectDeck(deck,cards,format,data,cap=100){
  const banKey={TCG:"ban_tcg",GOAT:"ban_goat"}[format];
  if(banKey){for(const [id,n] of counts(all)){const card=cards.get(id),status=card?.ban?.[banKey];if(status in limit&&n>limit[status])issues.push(card.name+": "+status+" (max "+limit[status]+").");}notices.push("API restrictions are a snapshot, not an official tournament certification.");}
  if(format==="Edison"){if(pool?.restrictions){for(const [id,n] of counts(all)){const status=pool.restrictions[id];if(status in limit&&n>limit[status])issues.push((cards.get(id)?.name||"#"+id)+": "+status+" (max "+limit[status]+", March 2010).");}notices.push("March 1, 2010 Advanced list; historical API pool. Historical rulings and errata are not validated.");}else notices.push("Historical restriction snapshot unavailable.");}
- if(["Master Duel","Duel Links"].includes(format))notices.push("Complete format-specific ban/limit groups and historical rules not yet bundled.");
+ let digital=null;if(["Master Duel","Duel Links"].includes(format)){digital=digitalCheck(deck,cards,format,pool);issues.push(...digital.issues);notices.push(...digital.notices);}
  let points=null;
  if(format==="Genesys"){
   const costs=pool?.points||{},missing=[],rows=[];let total=0;
@@ -20,6 +21,6 @@ export function inspectDeck(deck,cards,format,data,cap=100){
   if(missing.length)notices.push(missing.length+" unique cards have unknown points; no zero-cost assumption.");
   notices.push("Genesys uses its own points system, not the TCG banlist.");
  }
- return {...result,issues:[...new Set(issues)],notices,points,complete:false};
+ return {...result,issues:[...new Set(issues)],notices,points,digital,complete:false};
 }
-export function poolCards(catalog,data,format){const p=data?.formats?.[format];if(!p)return [];const ids=new Set(p.ids);return catalog.filter(c=>ids.has(c.id)&&(format!=="Edison"||p.restrictions?.[c.id]!=="Forbidden"));}
+export function poolCards(catalog,data,format){const p=data?.formats?.[format];if(!p)return [];const ids=new Set(p.ids);return catalog.filter(c=>ids.has(c.id)&&(!["Edison","Master Duel","Duel Links"].includes(format)||p.restrictions?.[c.id]!=="Forbidden"));}
