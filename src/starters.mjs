@@ -1,5 +1,5 @@
 import {matchesTheme} from "./catalog.mjs";
-import {counts,isExtra,exportYDK,rng,shuffled} from "./engine.mjs";
+import {counts,isExtra,exportYDK,rng,shuffled,constructionKey} from "./engine.mjs";
 import {inspectDeck} from "./rules.mjs";
 import {routes} from "./routes.mjs";
 const supportNames=["Ash Blossom & Joyous Spring","Effect Veiler","Ghost Belle & Haunted Mansion","Ghost Ogre & Snow Rabbit","Droll & Lock Bird","Nibiru, the Primal Being","D.D. Crow","Skull Meister","Battle Fader","Swift Scarecrow","Book of Moon","Mystical Space Typhoon","Cosmic Cyclone","Twin Twisters","Raigeki","Dark Hole","Harpie's Feather Duster","Monster Reborn","Foolish Burial","Upstart Goblin","Enemy Controller","Forbidden Chalice","Forbidden Droplet","Infinite Impermanence","Solemn Judgment","Solemn Strike","Torrential Tribute","Compulsory Evacuation Device","Bottomless Trap Hole","Lost Wind","Breakthrough Skill","Threatening Roar","Mirror Force","Dimensional Prison"];
@@ -16,8 +16,8 @@ export function starterFor(scope,catalog,formatData,seed=null,options={}){
  const mainTheme=order(theme.filter(c=>!isExtra(c))),extraTheme=order(theme.filter(isExtra));
  const byName=new Map(cards.map(c=>[c.name,c]));
  const support=order(supportNames.map(n=>byName.get(n)).filter(c=>c&&!isExtra(c)&&!matchesTheme(c,scope)));
- const deck={main:[],extra:[],side:[]},used=new Map();
- function add(c,z){if(!c||used.get(c.id)>=cap(c)||deck[z].length>=(z==="main"?size:15))return false;deck[z].push(c.id);used.set(c.id,(used.get(c.id)||0)+1);return true;}
+ const deck={main:[],extra:[],side:[]},used=new Map(),usedNames=new Map();
+ function add(c,z){if(!c||used.get(c.id)>=cap(c)||deck[z].length>=(z==="main"?size:15))return false;const key=constructionKey(c,c.id);if((usedNames.get(key)||0)>=3)return false;deck[z].push(c.id);usedNames.set(key,(usedNames.get(key)||0)+1);used.set(c.id,(used.get(c.id)||0)+1);return true;}
  // Diverse theme core, up to two copies each initially; do not invent synergy.
  for(let round=0;round<2;round++)for(const c of mainTheme)if(deck.main.length<target)add(c,"main");
  for(const c of support)if(deck.main.length<size)add(c,"main");
