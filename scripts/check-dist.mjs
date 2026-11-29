@@ -8,7 +8,7 @@ for(const m of h.matchAll(/href="(\/[^"#?]*)(?:[#?][^"]*)?"/g)){const link=m[1];
 const robots=await readFile("dist/robots.txt","utf8"),headers=await readFile("dist/_headers","utf8");
 if(policy.mode==="preview"){assert.ok(robots.includes("Disallow: /"));assert.ok(headers.includes("X-Robots-Tag: noindex, nofollow"));await assert.rejects(stat("dist/sitemap.xml"),{code:"ENOENT"});}else{assert.ok(robots.includes("Sitemap: "+policy.origin+"/sitemap.xml"));assert.ok(!headers.includes("X-Robots-Tag"));const xml=await readFile("dist/sitemap.xml","utf8");assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),[...policy.index].map(p=>policy.origin+p).sort());}
 for(const f of ["assets/app.mjs","assets/catalog-worker.mjs","assets/engine.mjs","assets/routes.mjs","assets/style.css","data/cards.json","404.html","build-info.json"])assert.ok((await stat("dist/"+f)).isFile());
-console.log("SEO HTML audit passed:",paths.length,"unique titles/descriptions/H1; 75 tool routes plus static trust pages; internal links and +policy.mode+" indexing contract.");
+console.log("SEO HTML audit passed:",paths.length,"unique titles/descriptions/H1; 75 tool routes plus static trust pages; internal links and "+policy.mode+" indexing contract.");
 
 const {verifyReleaseManifest}=await import("./release-manifest.mjs");const manifest=await verifyReleaseManifest("dist");assert.ok(manifest.files+1<=15000);assert.ok(manifest.maxFileBytes<=20*1024*1024);console.log("Release hash manifest verified",manifest.files,"files plus manifest");
 
@@ -46,7 +46,7 @@ console.log("Breadcrumb, executable-script and release schema checks passed for"
 const trustChecks={
  "/terms/":["Terms of Use","Permitted use","Accuracy and availability","No warranty"],
  "/credits/":["Credits &amp; Attributions","YGOPRODeck API documentation","Original work"],
- "/contact/":["Contact &amp; Corrections","GitHub issue tracker","Formal production contact is not yet configured"],
+ "/contact/":["Contact &amp; Corrections","GitHub issue tracker",policy.contact?"mailto:"+policy.contact:"Formal production contact is not yet configured"],
  "/changelog/":["Changelog","2026-11-30","Historical formats and release readiness"]
 };
 for(const [path,phrases] of Object.entries(trustChecks)){const h=await readFile("dist"+path+"index.html","utf8");for(const phrase of phrases)assert.ok(h.includes(phrase),path+" missing "+phrase);assert.ok(!h.includes('src="/assets/app.mjs"'),path+" must remain static");}
