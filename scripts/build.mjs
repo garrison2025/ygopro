@@ -6,6 +6,7 @@ import {pageContent,contentHTML,staticDirectory} from "../src/page-content.mjs";
 import {releasePolicy,seoHead,sitemap,structuredData} from "../src/release.mjs";
 import {formatPath,dataPaths} from "../src/data-plan.mjs";
 import {normalize} from "../src/engine.mjs";
+import {workspaceNotice} from "../src/workspace-notice.mjs";
 const e=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const brand="Card Workshop";
 const plan=JSON.parse(await readFile("research/page-seo.json","utf8"));
@@ -41,7 +42,8 @@ function body(r){
  if(r.kind==="about")return '<h1>About Card Workshop</h1><p>Independent fan-oriented development preview. Not endorsed by or affiliated with Konami. Tools run locally; no competitive claims.</p>';
  if(r.kind==="privacy")return '<h1>Privacy</h1><p>Decks and imported card files are processed in your browser. Local storage persists deck settings on this device. Optional user-selected images are resized and saved in browser IndexedDB, not sent to a server; images are excluded from JSON backups. No account, advertising or analytics is enabled in this preview. Hosting providers may retain standard request logs.</p>';
  if(r.kind==="sources")return '<h1>Data sources &amp; rights</h1><p>Catalog integration: <a href="https://ygoprodeck.com/api-guide/">YGOPRODeck API</a>. Edison uses a frozen community API card pool and the <a href="https://img.yugioh-card.com/en/downloads/alt_format/2010-03-01.pdf">March 2010 official Advanced restriction list</a>. Historical card effects and rulings are not verified. Master Duel restriction snapshot: <a href="https://github.com/DawnbrandBots/yaml-yugi-limit-regulation">YAML Yugi limit regulations</a>, with identity mapping from YGOPRODeck. Duel Links uses shared limit groups and requires a dated imported list. Other rules require independent review against <a href="https://www.yugioh-card.com/en/">official sources</a>. No original card artwork is bundled. API access is not a commercial redistribution license. This is an unverified development preview.</p>';
- return pageHeading(r)+'<div id="app" data-kind="'+e(r.kind)+'" data-scope="'+e(r.scope)+'" aria-live="polite"><p class="loading">Loading workspace…</p></div>'+contentHTML(r,context)+staticDirectory(r)+'<details class="related-tools"><summary>Related tools</summary><div class="tool-grid">'+links((meta.get(r.path)?.internal_links||"").split(";").map(s=>routes.find(x=>x.path===s.trim())).filter(Boolean))+'</div></details>';
+ const guidance=workspaceNotice(r.kind,r.scope);
+ return pageHeading(r)+(guidance?'<div class="status" id="workspace-guidance">'+e(guidance)+'</div>':"")+'<div id="app" data-kind="'+e(r.kind)+'" data-scope="'+e(r.scope)+'" aria-live="polite"><p class="loading">Loading workspace…</p></div>'+contentHTML(r,context)+staticDirectory(r)+'<details class="related-tools"><summary>Related tools</summary><div class="tool-grid">'+links((meta.get(r.path)?.internal_links||"").split(";").map(s=>routes.find(x=>x.path===s.trim())).filter(Boolean))+'</div></details>';
 }
 for(const r of pages){
  const dir=out+r.path;await mkdir(dir,{recursive:true});
