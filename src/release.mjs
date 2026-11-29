@@ -16,10 +16,22 @@ export function seoHead(policy,path,title,description){
 }
 export function sitemap(policy){if(!policy.origin)return null;return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...policy.index].sort().map(p=>'<url><loc>'+policy.origin+p+'</loc></url>').join("")+'</urlset>\n';}
 
+export function breadcrumbTrail(route){
+ if(!route||route.path==="/")return [];
+ const parents=route.kind==="theme"?[{path:"/decks/",name:"Deck Lists"}]:route.kind==="set"?[{path:"/card-sets/",name:"Card Sets"}]:[];
+ return [{path:"/",name:"Home"},...parents,{path:route.path,name:route.title}];
+}
+export function breadcrumbHTML(route){
+ const trail=breadcrumbTrail(route),e=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+ if(!trail.length)return "";
+ return '<nav class="breadcrumb" aria-label="Breadcrumb"><ol>'+trail.map((x,i)=>'<li>'+(i===trail.length-1?'<span aria-current="page">'+e(x.name)+'</span>':'<a href="'+e(x.path)+'">'+e(x.name)+'</a>')+'</li>').join("")+'</ol></nav>';
+}
 // Only describe visible pages. No fabricated author, ratings, or review claims.
-export function structuredData(policy,path,title,description,brand="Card Workshop"){
+export function structuredData(policy,path,title,description,brand="Card Workshop",route=null){
  if(!policy.origin||!policy.index.has(path))return "";
  const url=policy.origin+path,graph=[{"@type":"WebPage","@id":url+"#page",url,name:title,description,inLanguage:"en",isPartOf:{"@id":policy.origin+"/#website"}}];
  graph.push({"@type":"WebSite","@id":policy.origin+"/#website",url:policy.origin+"/",name:brand,inLanguage:"en"});
+ const trail=breadcrumbTrail(route);if(trail.length&&route.path===path&&trail.every(x=>policy.index.has(x.path))){const id=url+"#breadcrumb";graph[0].breadcrumb={"@id":id};graph.push({"@type":"BreadcrumbList","@id":id,itemListElement:trail.map((x,i)=>({"@type":"ListItem",position:i+1,name:x.name,item:policy.origin+x.path}))});}
+ if(route?.path===path&&["builder","tester","pack","draft","maker","banmaker","database","points","ban"].includes(route.kind)){const id=url+"#app";graph[0].mainEntity={"@id":id};graph.push({"@type":"WebApplication","@id":id,name:route.title,url,description,applicationCategory:"GameApplication",operatingSystem:"Any",browserRequirements:"Requires JavaScript",isAccessibleForFree:true,offers:{"@type":"Offer",price:0,priceCurrency:"USD"},inLanguage:"en"});}
  return '<script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@graph":graph}).replaceAll("<","\\u003c").replaceAll(">","\\u003e").replaceAll("&","\\u0026")+'</script>';
 }

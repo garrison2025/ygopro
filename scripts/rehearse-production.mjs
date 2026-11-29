@@ -5,7 +5,7 @@ import {join,resolve} from "node:path";
 import {spawnSync} from "node:child_process";
 import {routes} from "../src/routes.mjs";
 const temp=await mkdtemp(join(tmpdir(),"cw-release-"));
-const origin="https://example.com",allowed=["/","/deck-builder/","/decks/"],paths=["/",...routes.map(r=>r.path),"/about/","/privacy/","/sources/"];
+const origin="https://example.com",allowed=["/","/deck-builder/","/decks/"],paths=["/",...routes.map(r=>r.path),"/about/","/privacy/","/sources/","/terms/","/credits/","/contact/","/changelog/"];
 const run=(mode,cwd,overrides={})=>{const env={...process.env,RELEASE_MODE:mode};delete env.RELEASE_POLICY_FILE;Object.assign(env,overrides);return spawnSync(process.execPath,["scripts/build.mjs"],{cwd,env,encoding:"utf8"});};
 const success=(mode,cwd)=>{const x=run(mode,cwd);console.log(x.stdout);assert.equal(x.status,0,x.stderr);};
 try{
@@ -22,7 +22,7 @@ try{
  const xml=await readFile(join(dist,"sitemap.xml"),"utf8");assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]).sort(),allowed.map(x=>origin+x).sort());
  const robots=await readFile(join(dist,"robots.txt"),"utf8");assert.ok(robots.includes("Sitemap: "+origin+"/sitemap.xml"));assert.doesNotMatch(await readFile(join(dist,"_headers"),"utf8"),/X-Robots-Tag: noindex/);
  for(const path of paths){const html=await readFile(join(dist,path,"index.html"),"utf8");assert.ok(html.includes('<link rel="canonical" href="'+origin+path+'">'),path);assert.ok(html.includes('<meta name="robots" content="'+(allowed.includes(path)?"index,follow":"noindex,nofollow")+'">'),path);assert.ok(html.includes("Independent fan toolkit"),path);assert.doesNotMatch(html,/Independent development preview|enabled in this preview/);const json=html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);assert.equal(Boolean(json),allowed.includes(path),path);if(json)assert.equal(JSON.parse(json[1])["@graph"][0].url,origin+path);}
- for(const p of ["/about/","/privacy/","/sources/"])assert.ok((await readFile(join(dist,p,"index.html"),"utf8")).includes('mailto:contact@example.com'),p);
+ for(const p of ["/about/","/privacy/","/sources/","/terms/","/credits/","/contact/"])assert.ok((await readFile(join(dist,p,"index.html"),"utf8")).includes('mailto:contact@example.com'),p);
  console.log("Isolated production fixture:",paths.length,"HTML pages;",allowed.length,"approved index routes; blocked unapproved production and external policy override.");
 }finally{await rm(temp,{recursive:true,force:true});}
 success("preview",process.cwd());const info=JSON.parse(await readFile("dist/build-info.json","utf8"));assert.equal(info.mode,"preview");assert.equal(info.indexable,0);await assert.rejects(stat("dist/sitemap.xml"),{code:"ENOENT"});assert.ok((await readFile("dist/_headers","utf8")).includes("X-Robots-Tag: noindex"));assert.doesNotMatch(await readFile("dist/index.html","utf8"),/example\.com|application\/ld\+json|rel="canonical"/);console.log("Normal output remains preview; production fixture never entered project dist.");

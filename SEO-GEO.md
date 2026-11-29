@@ -1,0 +1,3 @@
+# SEO / GEO policy summary
+
+Preserve the approved 328-term map and 75 tool routes. Use one primary intent per canonical URL. Keep preview noindex. Publish truthful, useful, source-backed task content and examples in static HTML. Structured data must match visible content. Do not fabricate metrics, authors, reviews, AI citations or rankings. GEO readiness, AI citation, referral visits and conversions are separate states. Search Console and GA4 require production domain verification and owner approval. See `SEO-GEO-PROJECT-BRIEF.md`, `SEO-GEO-QUALITY-GATE.md`, `GEO-GROWTH-STANDARD.md` and `SEO-GEO-RELEASE-EVIDENCE.md`.

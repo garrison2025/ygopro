@@ -1,5 +1,5 @@
 import {readFile,stat} from "node:fs/promises";import {routes} from "../src/routes.mjs";import {releasePolicy} from "../src/release.mjs";import assert from "node:assert/strict";import {dataPaths} from "../src/data-plan.mjs";import {workspaceNotice} from "../src/workspace-notice.mjs";
-const paths=["/",...routes.map(r=>r.path),"/about/","/privacy/","/sources/"];
+const paths=["/",...routes.map(r=>r.path),"/about/","/privacy/","/sources/","/terms/","/credits/","/contact/","/changelog/"];
 const policy=releasePolicy(JSON.parse(await readFile("release-policy.json","utf8")),paths,process.env.RELEASE_MODE||"preview");
 const titles=new Set(),descriptions=new Set();
 for(const path of paths){const h=await readFile("dist"+path+"index.html","utf8");assert.ok(h.includes('name="robots" content="'+(policy.index.has(path)?"index,follow":"noindex,nofollow")+'"'),path);const title=h.match(/<title>(.*?)<\/title>/)?.[1],description=h.match(/<meta name="description" content="([^"]+)"/)?.[1];assert.ok(title&&description,path);assert.ok(!titles.has(title),"Duplicate title "+path);assert.ok(!descriptions.has(description),"Duplicate description "+path);titles.add(title);descriptions.add(description);assert.equal((h.match(/<h1(?:\s|>)/g)||[]).length,1,path);const r=routes.find(x=>x.path===path);if(r){const guidance=workspaceNotice(r.kind,r.scope);if(guidance){assert.ok(h.includes('id="workspace-guidance"'),path);assert.ok(h.indexOf('id="workspace-guidance"')<h.indexOf('id="app"'),path);}assert.ok(h.includes('id="app"')&&h.includes('data-kind="'+r.kind+'"'),path);assert.ok(h.includes('class="task-answer"')&&h.includes("Example and method")&&h.includes("Limitations and source"),path);}if(policy.origin)assert.ok(h.includes('rel="canonical" href="'+policy.origin+path+'"'),path);else assert.ok(!h.includes('rel="canonical"'),path);
@@ -7,8 +7,8 @@ const preload=[...h.matchAll(/<link rel="preload" as="fetch" crossorigin="anonym
 for(const m of h.matchAll(/href="(\/[^"#?]*)(?:[#?][^"]*)?"/g)){const link=m[1];if(link.startsWith("/assets/")){assert.ok((await stat("dist"+link)).isFile(),link);continue;}if(preload.includes(link)){assert.ok(!new RegExp('<a\\b[^>]*href="'+link.replaceAll(".","\\.")+'"').test(h),"Data file used as navigation "+path);continue;}assert.ok(paths.includes(link),"Unknown internal link "+link+" in "+path);}}
 const robots=await readFile("dist/robots.txt","utf8"),headers=await readFile("dist/_headers","utf8");
 if(policy.mode==="preview"){assert.ok(robots.includes("Disallow: /"));assert.ok(headers.includes("X-Robots-Tag: noindex, nofollow"));await assert.rejects(stat("dist/sitemap.xml"),{code:"ENOENT"});}else{assert.ok(robots.includes("Sitemap: "+policy.origin+"/sitemap.xml"));assert.ok(!headers.includes("X-Robots-Tag"));const xml=await readFile("dist/sitemap.xml","utf8");assert.deepEqual([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),[...policy.index].map(p=>policy.origin+p).sort());}
-for(const f of ["assets/app.mjs","assets/engine.mjs","assets/routes.mjs","assets/style.css","data/cards.json","404.html","build-info.json"])assert.ok((await stat("dist/"+f)).isFile());
-console.log("SEO HTML audit passed:",paths.length,"unique titles/descriptions/H1; 75 static tool contexts; internal links and "+policy.mode+" indexing contract.");
+for(const f of ["assets/app.mjs","assets/catalog-worker.mjs","assets/engine.mjs","assets/routes.mjs","assets/style.css","data/cards.json","404.html","build-info.json"])assert.ok((await stat("dist/"+f)).isFile());
+console.log("SEO HTML audit passed:",paths.length,"unique titles/descriptions/H1; 75 tool routes plus static trust pages; internal links and "+policy.mode+" indexing contract.");
 
 const {verifyReleaseManifest}=await import("./release-manifest.mjs");const manifest=await verifyReleaseManifest("dist");assert.ok(manifest.files+1<=15000);assert.ok(manifest.maxFileBytes<=20*1024*1024);console.log("Release hash manifest verified",manifest.files,"files plus manifest");
 
@@ -40,3 +40,16 @@ const pointCards=JSON.parse(await readFile("dist/data/point-cards.json","utf8"))
 assert.deepEqual(pointCards,{normalizedSchema:1,cards:data.cards.map(({id,name,type})=>({id,name,type}))});
 assert.ok((await stat("dist/data/point-cards.json")).size<(await stat("dist/data/cards.json")).size/4,"Point-card shard must remain below 25% of full catalog");
 console.log("Genesys identity shard verified",pointCards.cards.length,"cards;",(await stat("dist/data/point-cards.json")).size,"bytes versus",(await stat("dist/data/cards.json")).size,"bytes");
+
+for(const path of paths){const h=await readFile("dist"+path+"index.html","utf8"),route=routes.find(r=>r.path===path);assert.equal(h.includes('src="/assets/app.mjs"'),Boolean(route),path+" static page script policy");assert.equal(h.includes('aria-label="Breadcrumb"'),path!=="/",path+" breadcrumb");const found=h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);assert.equal(Boolean(found),Boolean(policy.origin&&policy.index.has(path)),path+" schema index gate");if(found){const g=JSON.parse(found[1])["@graph"];assert.ok(g.some(x=>x["@type"]==="WebPage"));const b=g.find(x=>x["@type"]==="BreadcrumbList");if(b)for(const item of b.itemListElement.slice(0,-1))assert.ok(h.includes('href="'+new URL(item.item).pathname+'"'),path+" visible breadcrumb link");assert.doesNotMatch(found[1],/AggregateRating|Review/);}}
+console.log("Breadcrumb, executable-script and release schema checks passed for",paths.length,"pages");
+const trustChecks={
+ "/terms/":["Terms of Use","Permitted use","Accuracy and availability","No warranty"],
+ "/credits/":["Credits &amp; Attributions","YGOPRODeck API documentation","Original work"],
+ "/contact/":["Contact &amp; Corrections","GitHub issue tracker",policy.contact?"mailto:"+policy.contact:"Formal production contact is not yet configured"],
+ "/changelog/":["Changelog","2026-11-30","Historical formats and release readiness"]
+};
+for(const [path,phrases] of Object.entries(trustChecks)){const h=await readFile("dist"+path+"index.html","utf8");for(const phrase of phrases)assert.ok(h.includes(phrase),path+" missing "+phrase);assert.ok(!h.includes('src="/assets/app.mjs"'),path+" must remain static");}
+assert.ok((await stat("dist/assets/catalog-worker.mjs")).isFile());
+console.log("Public trust pages and off-main-thread catalog worker checks passed:",Object.keys(trustChecks).length,"trust pages; 75 tool routes.");
+

@@ -47,3 +47,6 @@ main#main{max-width:none;margin:0;min-width:0;padding:18px clamp(14px,2.2vw,30px
 .points-panel{margin:0;min-inline-size:0;width:100%}.points-panel:disabled{opacity:1}.points-panel #status{min-height:2.8em}
 
 .generated-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto;font:11px/1.5 system-ui,sans-serif}#draft-history{max-height:320px;overflow:auto}#deck-assessment select{width:100%}
+
+/* Keep the hero decorative but static; avoid continuous work on low-end devices. */
+.page-home .visual-card.card-front{animation:none}.breadcrumb{font-size:11px;color:var(--muted);margin:0 0 7px}.breadcrumb ol{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:0;margin:0}.breadcrumb li+li:before{content:"/";margin-right:5px;color:var(--muted)}.breadcrumb a{color:var(--accent)}.breadcrumb [aria-current=page]{overflow-wrap:anywhere}

@@ -1,0 +1,36 @@
+# Production release checklist
+
+## Owner inputs required
+- Purchased custom domain (exact hostname, e.g. `www.example.com` or apex).
+- Public contact email that the owner explicitly authorizes for publication.
+- Explicit approval of the source reuse review and initial index allowlist.
+- Separate approval for GA4 and advertising; neither is enabled by default.
+
+## Cloudflare Pages
+- Project: `ygopro`; production branch: `main`.
+- Build command: `npm run build`; output directory: `dist`; Node 22.
+- Keep `RELEASE_MODE=preview` on branch previews.
+- Add and verify the custom domain in Cloudflare Pages > Custom domains.
+- Configure the canonical hostname and redirect alternate hosts only after DNS/HTTPS is active.
+
+## Production policy
+Update `release-policy.json` only after the owner decisions above:
+- `mode`: `production`
+- `productionOrigin`: exact verified HTTPS origin
+- `contactEmail`: approved public email
+- `sourceReview`: `operator-reviewed` only after actual source review
+- `approvalNote`: concise record of the decision and scope
+- `approvedIndexPaths`: explicit list of pages that passed SEO/content/rights gates
+
+The initial allowlist should be reviewed individually. Keep all other routes noindex until they qualify.
+
+## Post-deploy verification
+- Fetch `/build-info.json` and compare the commit with the expected merge SHA.
+- Verify the release manifest, robots.txt, sitemap.xml, canonicals, redirects, CSP and contact details.
+- Run `node scripts/verify-preview.mjs https://ygopro.pages.dev EXPECTED_SHA` for the preview. For production, use the exact production origin and an equivalent explicit production verifier.
+- Submit the sitemap in Search Console only after the property is verified.
+- Check GA4 only after a measurement ID and consent/privacy implementation are approved.
+- Ads remain off until provider review, publisher ID, ads.txt, CMP and ad isolation are approved.
+
+## Rollback
+Restore the entire known-good Pages deployment and its matching static data manifest. Never mix JS and data files from different builds.
