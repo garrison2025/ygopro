@@ -13,3 +13,6 @@ No new pages or fixed-cost dependencies. Automated ingestion is not yet active; 
 
 ## Commercial use clarification
 TopDeck developer terms https://topdeck.gg/developer-terms restrict commercialization and advertising uses of API data; free access alone is insufficient for this ad-supported project. No TopDeck API calls or automated scraping, storage or republication until intended use is confirmed permitted. Use official published factual lists and source links first. Keep full competitive archives on directory/theme pages, not the compact general builder.
+
+## Card identity reconciliation
+Official names Arrow of Regulus (Konami cid 22322) and Empire of Endymion (cid 22321) correspond to YGOPRODeck legacy names Regulus' Arrow and Endymion Empire. Source URLs are recorded in eventNameAliases. Keep the published input immutable; apply only explicit aliases if the exact official name is absent, then run the same exact-name/structure/count tests. No generic approximate matching.
