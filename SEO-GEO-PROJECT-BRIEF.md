@@ -22,3 +22,10 @@
 - Search Console is required after domain verification for queries, clicks, indexing and cannibalization.
 - GA4 is optional and disabled until the owner supplies a measurement ID and approves a privacy/consent implementation.
 - AI referral/citation measurement is not currently available in project evidence; do not classify Direct traffic as AI traffic.
+
+## GEO growth and distribution plan
+- Priority task prompts are hypotheses mapped to existing canonical routes, not new keyword targets.
+- First-party proof assets: probability formula/golden example, YDK import/export, dated source/limitations tables, and exact CI/browser reports.
+- Each proof item must state source/method, input assumptions, date/version, limitations and reproducibility. Do not expose user decks or private collection data.
+- P2 distribution: answer relevant community questions with useful, disclosed links only where community rules allow. No mass posting or fake endorsements.
+- Measurement: Search Console query/page data and GA4 only after owner-approved production setup; AI citations and identifiable referrals are tracked separately. No current AI citation or referral claim.
