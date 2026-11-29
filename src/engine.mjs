@@ -19,10 +19,10 @@ const constructionNames=new Map([
 ]);
 export function constructionKey(card,id){const name=typeof card?.name==="string"?card.name.trim().toLowerCase():"";return name?"name:"+(constructionNames.get(name)||name):"id:"+id;}
 export function constructionCounts(ids,cards){const m=new Map();for(const id of ids){const key=constructionKey(cards.get(id),id);m.set(key,(m.get(key)||0)+1);}return m;}
+const groupIndexes=new WeakMap();
 export function constructionGroups(ids,cards){
- const used=constructionCounts(ids,cards),members=new Map();
- if(used.size)for(const [id,c] of cards){const key=constructionKey(c,id);if(used.has(key)){const a=members.get(key)||[];a.push([id,c]);members.set(key,a);}}
- return [...used].map(([key,n])=>({key,n,members:members.get(key)||[],name:key.startsWith("name:")?key.slice(5):"#"+key.slice(3)}));
+ let members=groupIndexes.get(cards);if(!members){members=new Map();for(const [id,c] of cards){const key=constructionKey(c,id),a=members.get(key)||[];a.push([id,c]);members.set(key,a);}groupIndexes.set(cards,members);}
+ return [...constructionCounts(ids,cards)].map(([key,n])=>({key,n,members:members.get(key)||[],name:key.startsWith("name:")?key.slice(5):"#"+key.slice(3)}));
 }
 export const isExtra=c=>/Fusion|Synchro|Xyz|Link/i.test(c.type||"");
 export function structuralCheck(d,cards,format="TCG"){
