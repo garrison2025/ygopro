@@ -10,3 +10,10 @@ test("compact catalog directory deduplicates printings, preserves exact labels a
  assert.deepEqual(catalogDirectory(cards),{schema:1,archetypes:[{name:"Alpha",count:2},{name:"Alpha Plus",count:1}],sets:[{name:"Set One",count:2},{name:"Set One Plus",count:1}]});
  assert.equal(matchesAdvanced(cards[2],{archetype:"=Alpha"}),false);assert.equal(matchesAdvanced(cards[0],{archetype:"=Alpha"}),true);assert.equal(matchesAdvanced(cards[0],{printing:"=Set One"}),true);
 });
+
+test("exact catalog links preserve case and distinguish printing names from codes",()=>{
+ const cards=[{id:1,archetype:"roid",sets:[{name:"Set One",code:"ABC"}]},{id:2,archetype:"Roid",sets:[{name:"Set Two",code:"Set One"}]},{id:3,archetype:"Roid",sets:[{name:"Set One",code:"XYZ"}]}];
+ for(const row of catalogDirectory(cards).archetypes)assert.equal(cards.filter(c=>matchesAdvanced(c,{archetype:"="+row.name})).length,row.count);
+ for(const row of catalogDirectory(cards).sets)assert.equal(cards.filter(c=>matchesAdvanced(c,{printing:"="+row.name})).length,row.count);
+ assert.equal(cards.filter(c=>matchesAdvanced(c,{archetype:"roid"})).length,3);
+});
