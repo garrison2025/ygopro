@@ -26,7 +26,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
+      # This audit checks the deployed base on PRs, not the unmerged candidate.
+      # Use the verifier from that exact commit; the new verifier runs after merge.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event_name == 'push' && github.sha || inputs.expected_sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
