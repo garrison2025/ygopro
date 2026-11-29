@@ -70,3 +70,5 @@ main#main{max-width:none;margin:0;min-width:0;padding:18px clamp(14px,2.2vw,30px
 :root:has(#light-theme:checked) :is(.visual-glyph,.card-front>span){color:#a5efcc}
 :root:has(#light-theme:checked) :is(button:not(:disabled),.feature-tile,.tool-link):hover{background:#e0ebe9;color:#173b32}
 @media(max-width:600px){.theme-switch{gap:3px;font-size:10px}.theme-switch span{display:inline}.site-header{gap:5px}}
+
+@media(max-width:420px){.site-header .header-action{display:none}.site-header .brand{margin-right:auto}.site-header .theme-switch,.site-header .mobile-nav{flex:none}}
