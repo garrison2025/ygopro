@@ -15,3 +15,10 @@ test("local card text stays separate from public catalog and lookup encodes exac
 
 import {poolCards} from "../src/rules.mjs";
 test("missing and future digital rules do not hide cards or report known zero usage",()=>{const deck={main:[1],extra:[],side:[]},catalog=[{id:1,name:"A"}],today="2026-11-29",future={ids:[1],effective:"2026-12-01",restrictions:{1:"Forbidden"}};assert.equal(activeDigitalRestrictions(future,today),null);assert.equal(digitalCheck(deck,cards,"Duel Links",future,today).restrictionsAvailable,false);assert.equal(digitalCheck(deck,cards,"Duel Links",{},today).restrictionsAvailable,false);assert.equal(poolCards(catalog,{formats:{"Duel Links":future}},"Duel Links",today).length,1);assert.equal(poolCards(catalog,{formats:{"Duel Links":future}},"Duel Links","2026-12-01").length,0);assert.equal(digitalCheck(deck,cards,"Duel Links",future,"2026-12-01").restrictionsAvailable,true);assert.throws(()=>mapMasterDuel({date:"2026-02-30",regulation:{}},[]));});
+
+import {skillCheck,skillProfiles} from "../src/digital-rules.mjs";
+test("skill profiles check composition and distinguish missing metadata from failure",()=>{
+ const map=new Map([[1,{type:"Effect Monster",attribute:"LIGHT",race:"Warrior",name:"Magic Hand"}],[2,{type:"Spell Card"}],[3,{type:"Trap Card"}],[4,{type:"Fusion Monster",name:"Fusion"}]]);
+ const six=id=>Array(6).fill(id),d={main:[...six(1),...six(2),...six(3)],extra:[],side:[]};
+ assert.equal(skillProfiles.length,3);assert.equal(skillCheck(d,map,"balance").status,"met");assert.equal(skillCheck({...d,main:[...six(1),...six(2),3]},map,"balance").status,"not-met");assert.equal(skillCheck({...d,main:[...six(1),...six(2),...six(999)]},map,"balance").status,"unknown");assert.equal(skillCheck({...d,main:Array(10).fill(1)},map,"gathering").status,"met");assert.ok(skillCheck({...d,extra:[4]},map,"starter-hand").issues.some(x=>x.includes("Xyz")));assert.equal(skillCheck(d,map,"").status,"not-selected");
+});
