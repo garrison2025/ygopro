@@ -9,7 +9,8 @@ export function inspectDeck(deck,cards,format,data,cap=100){
  else notices.push("Format pool not verified or available.");
  const limit={Forbidden:0,Limited:1,"Semi-Limited":2};
  const banKey={TCG:"ban_tcg",GOAT:"ban_goat"}[format];
- if(banKey){for(const [id,n] of counts(all)){const card=cards.get(id),status=card?.ban?.[banKey];if(status in limit&&n>limit[status])issues.push(card.name+": "+status+" (max "+limit[status]+").");}notices.push("API restrictions are a snapshot, not an official tournament certification.");}
+ const local=pool?.localRestrictions;
+ if(banKey){for(const [id,n] of counts(all)){const card=cards.get(id),status=local?local[id]:card?.ban?.[banKey];if(status in limit&&n>limit[status])issues.push(card.name+": "+status+" (max "+limit[status]+").");}notices.push(local?"User-selected local restriction version "+pool.ruleRegion+" · "+pool.ruleEffective+". Missing entries unknown; not official certification.":"API restrictions are a snapshot, not an official tournament certification.");}
  if(format==="Edison"){if(pool?.restrictions){for(const [id,n] of counts(all)){const status=pool.restrictions[id];if(status in limit&&n>limit[status])issues.push((cards.get(id)?.name||"#"+id)+": "+status+" (max "+limit[status]+", March 2010).");}notices.push("March 1, 2010 Advanced list; historical API pool. Historical rulings and errata are not validated.");}else notices.push("Historical restriction snapshot unavailable.");}
  let digital=null;if(["Master Duel","Duel Links"].includes(format)){digital=digitalCheck(deck,cards,format,pool);issues.push(...digital.issues);notices.push(...digital.notices);}
  let points=null;
@@ -23,4 +24,4 @@ export function inspectDeck(deck,cards,format,data,cap=100){
  }
  return {...result,issues:[...new Set(issues)],notices,points,digital,complete:false};
 }
-export function poolCards(catalog,data,format,today=new Date().toISOString().slice(0,10)){const p=data?.formats?.[format];if(!p)return [];const ids=new Set(p.ids);const restrictions=format==="Edison"?p.restrictions:["Master Duel","Duel Links"].includes(format)?activeDigitalRestrictions(p,today):null;return catalog.filter(c=>ids.has(c.id)&&restrictions?.[c.id]!=="Forbidden");}
+export function poolCards(catalog,data,format,today=new Date().toISOString().slice(0,10)){const p=data?.formats?.[format];if(!p)return [];const ids=new Set(p.ids);const restrictions=format==="Edison"?p.restrictions:["Master Duel","Duel Links"].includes(format)?activeDigitalRestrictions(p,today):null;return catalog.filter(c=>ids.has(c.id)&&restrictions?.[c.id]!=="Forbidden"&&p.localRestrictions?.[c.id]!=="Forbidden");}
