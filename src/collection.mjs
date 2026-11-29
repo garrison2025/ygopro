@@ -238,3 +238,22 @@ const releases=Object.freeze({
   ]
 });
 export const productReleases=scope=>releases[scope]||[];
+
+ // Physical product facts; bonuses and tokens are not tournament deck cards.
+const l26dSource="https://yugioh.fandom.com/wiki/Set_Card_Lists:Legendary_Modern_Decks_2026_(TCG-EN)";
+export const productRecipes=Object.freeze([
+ {id:"l26d-mitsurugi",name:"Mitsurugi",source:l26dSource,expected:[40,15],token:0,main:[
+ [1,"Manju of the Ten Thousand Hands"],[3,"Ash Blossom & Joyous Spring"],[1,"Night Sword Serpent"],[1,"Mitsurugi no Mikoto, Kusanagi"],[3,"Mitsurugi no Mikoto, Saji"],[3,"Mitsurugi no Mikoto, Aramasa"],[1,"Mitsurugi no Miko, Wousu"],[3,"Ame no Murakumo no Mitsurugi"],[1,"Futsu no Mitama no Mitsurugi"],[1,"Ame no Habakiri no Mitsurugi"],[3,"Pre-Preparation of Rites"],[3,"Pot of Extravagance"],[3,"Forbidden Droplet"],[3,"Mitsurugi Prayers"],[2,"Mitsurugi Ritual"],[1,"Mitsurugi Mirror"],[1,"Mitsurugi Magatama"],[1,"Mitsurugi Sacred Boundary"],[3,"Infinite Impermanence"],[1,"Mitsurugi Great Purification"],[1,"Mitsurugi Tempest"]],extra:[[1,"Evilswarm Exciton Knight"],[1,"Tornado Dragon"],[1,"Number 41: Bagooska the Terribly Tired Tapir"],[1,"Number 90: Galaxy-Eyes Photon Lord"],[1,"Number 60: Dugares the Timeless"],[1,"Light Dragon @Ignister"],[1,"Super Starslayer TY-PHON - Sky Crisis"],[2,"I:P Masquerena"],[2,"Dharc the Dark Charmer, Gloomy"],[2,"Dyna Mondo"],[2,"S:P Little Knight"]]},
+ {id:"l26d-sky-striker",name:"Sky Striker",source:"https://www.db.yugioh-card.com/yugiohdb/member_deck.action?cgid=e84d2958bafe8b6a3e9bbf33bdfb86a1&dno=310&request_locale=en",expected:[40,14],token:1,main:[
+ [3,"Sky Striker Ace - Raye"],[2,"Sky Striker Ace - Roze"],[1,"Sky Striker Mecha - Adil Saber"],[2,"Nibiru, the Primal Being"],[3,"Raigeki"],[1,"Harpie's Feather Duster"],[3,"Upstart Goblin"],[1,"Reinforcement of the Army"],[1,"Called by the Grave"],[1,"Sky Striker Maneuver - Jamming Waves!"],[3,"Sky Striker Mobilize - Engage!"],[2,"Sky Striker Maneuver - Afterburners!"],[1,"Sky Striker Mecha - Hornet Drones"],[3,"Sky Striker Mecha - Widow Anchor"],[1,"Sky Striker Mecha - Eagle Booster"],[1,"Sky Striker Mecha - Shark Cannon"],[1,"Sky Striker Mecharmory - Hercules Base"],[1,"Sky Striker Mecha Modules - Multirole"],[1,"Sky Striker Airspace - Area Zero"],[2,"Lightning Storm"],[1,"Triple Tactics Talent"],[1,"Triple Tactics Thrust"],[3,"Sky Striker Mobilize - Linkage!"],[1,"Sky Striker Special Maneuver - Lemnisgate!"]],extra:[[2,"Sky Striker Ace - Kagari"],[2,"Sky Striker Ace - Shizuku"],[2,"Sky Striker Ace - Hayate"],[1,"Sky Striker Ace - Kaina"],[1,"Sky Striker Ace - Zeke"],[1,"Sky Striker Ace - Azalea"],[1,"Sky Striker Ace - Camellia"],[1,"Surgical Striker - S.P.E.C.T.R.A."],[1,"Combined Maneuver - Engage Zero!"],[1,"Sky Striker Ace = Zero"],[1,"Prototype Sky Striker Ace - Amatsu"]]}
+]);
+export function resolveProductRecipe(record,cards){
+ const deck={main:[],extra:[],side:[]},errors=[],seen=new Set();if(!record)return {ready:false,deck,errors:["Unknown product recipe"]};
+ const names=new Map();for(const c of cards){const v=names.get(c.name)||[];v.push(c);names.set(c.name,v);}
+ for(const [i,z] of ["main","extra"].entries()){for(const [n,name] of record[z]){
+  const found=names.get(name)||[];if(!Number.isInteger(n)||n<1||n>3||found.length!==1||seen.has(found[0]?.id)){errors.push(name+" (missing, ambiguous or repeated)");continue;}
+  const c=found[0];if(/Token|Skill Card/i.test(c.type)||/Fusion|Synchro|Xyz|Link/i.test(c.type)!==(z==="extra")){errors.push(name+" (wrong card zone)");continue;}seen.add(c.id);deck[z].push(...Array(n).fill(c.id));
+ }if(deck[z].length!==record.expected[i])errors.push(z+" expected "+record.expected[i]+", matched "+deck[z].length);}
+ if(record.expected[0]+record.expected[1]+record.token!==55)errors.push("Base product count mismatch");
+ return {...record,ready:!errors.length,deck,errors};
+}
