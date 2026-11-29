@@ -8,6 +8,7 @@ import {starterFor,namedDeck} from "./starters.mjs";
 import {parseDigitalList} from "./digital-rules.mjs";
 import {setSummary,checklistCSV,selectPrints} from "./collection.mjs";
 import {readArtwork,saveArtwork,removeArtwork} from "./artwork.mjs";
+import {dataPlan,formatPath} from "./data-plan.mjs";
 const artworkURLs=new Map();
 function setArtworkURL(id,blob){const old=artworkURLs.get(id);if(old)URL.revokeObjectURL(old);if(blob)artworkURLs.set(id,URL.createObjectURL(blob));else artworkURLs.delete(id);}
 
@@ -172,11 +173,13 @@ function directory(kind){
 }
 async function init(){
  if(!root)return;
- try{for(const [id,blob] of await readArtwork())setArtworkURL(id,blob);}catch{}
- try{const response=await fetch("/data/cards.json");if(!response.ok)throw Error("Catalog unavailable");const data=await response.json();selectCatalog(data,data.cards?.length?"Bundled API snapshot (unreviewed)":"No catalog bundled — import or run data sync");}catch{source="Catalog unavailable — import local data";}
- try{const r=await fetch("/data/formats.json");if(r.ok)formatData=await r.json();}catch{}
- const {kind,scope}=root.dataset;
- if(kind==="decks"||kind==="archetypes"){try{const response=await fetch("/data/starters.json");if(response.ok)starterData=(await response.json()).starters||[];}catch{}}
+ const {kind,scope}=root.dataset,plan=dataPlan(kind,scope);
+ const tasks=[];
+ if(plan.cards)tasks.push((async()=>{try{const response=await fetch("/data/cards.json");if(!response.ok)throw Error("Catalog unavailable");const data=await response.json();selectCatalog(data,data.cards?.length?"Bundled API snapshot (unreviewed)":"No catalog bundled — import or run data sync");}catch{source="Catalog unavailable — import local data";}})());
+ if(plan.format)tasks.push((async()=>{try{const response=await fetch(formatPath(plan.format));if(!response.ok)throw Error("Format unavailable");const data=await response.json();if(data&&Array.isArray(data.ids))formatData.formats[plan.format]=data;}catch{}})());
+ if(plan.starters)tasks.push((async()=>{try{const response=await fetch("/data/starters.json");if(response.ok)starterData=(await response.json()).starters||[];}catch{}})());
+ if(plan.art)tasks.push((async()=>{try{let timeout;const rows=await Promise.race([readArtwork(),new Promise(resolve=>{timeout=setTimeout(()=>resolve([]),1500)})]);clearTimeout(timeout);for(const [id,blob] of rows)setArtworkURL(id,blob);}catch{}})());
+ await Promise.all(tasks);
  if(kind==="builder")builder(scope);else if(kind==="theme")builder("TCG",scope);else if(kind==="tester")tester();else if(kind==="pack")packTool(new URLSearchParams(location.search).get("set")||"");else if(kind==="draft")packTool("",true);else if(kind==="database")database();else if(kind==="set")database(scope,"set");else if(kind==="ban")banTool(scope);else if(kind==="banmaker")banTool("",true);else if(kind==="points")points();else if(kind==="maker")maker();else directory(kind);
 }
 function enhanceWorkspace(){
