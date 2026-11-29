@@ -5,6 +5,7 @@ import {generateStarters} from "../src/starters.mjs";
 import {pageContent,contentHTML,staticDirectory} from "../src/page-content.mjs";
 import {releasePolicy,seoHead,sitemap,structuredData} from "../src/release.mjs";
 import {formatPath,dataPaths} from "../src/data-plan.mjs";
+import {normalize} from "../src/engine.mjs";
 const e=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const brand="Card Workshop";
 const plan=JSON.parse(await readFile("research/page-seo.json","utf8"));
@@ -13,10 +14,15 @@ if(meta.size!==75||routes.some(r=>!meta.has(r.path)))throw Error("V2 route mappi
 const out="dist";
 await rm(out,{recursive:true,force:true});await mkdir(out+"/assets",{recursive:true});
 for(const f of ["app.mjs","engine.mjs","routes.mjs","rules.mjs","catalog.mjs","playtest.mjs","analysis-tools.mjs","starters.mjs","event-decks.mjs","competitive-references.mjs","historical.mjs","digital-rules.mjs","collection.mjs","artwork.mjs","data-plan.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
+// Keep the stable public entry URL; static home/trust pages never load the workspace module graph.
+await cp("src/app.mjs",out+"/assets/workspace.mjs");
+await writeFile(out+"/assets/app.mjs",'if(document.querySelector("#app"))import("./workspace.mjs").catch(e=>{document.querySelector("#app").textContent="Unable to initialize: "+e.message;});\n');
 await mkdir(out+"/data",{recursive:true});
 try{await cp("data/cards.json",out+"/data/cards.json");}catch(err){if(err.code!=="ENOENT")throw err;await writeFile(out+"/data/cards.json",JSON.stringify({source:null,reviewed:false,cards:[]}));}
 try{await cp("data/formats.json",out+"/data/formats.json");}catch(err){if(err.code!=="ENOENT")throw err;await writeFile(out+"/data/formats.json",JSON.stringify({formats:{},officialVerified:false}));}
 const snapshot=JSON.parse(await readFile(out+"/data/cards.json","utf8"));
+// The bundled snapshot is normalized once at build time; local user imports still use runtime normalization.
+snapshot.cards=normalize(snapshot.cards);snapshot.normalizedSchema=1;await writeFile(out+"/data/cards.json",JSON.stringify(snapshot));
 const formatSnapshot=JSON.parse(await readFile(out+"/data/formats.json","utf8"));
 try{const edison=JSON.parse(await readFile("data/edison.json","utf8"));formatSnapshot.formats.Edison=edison;await writeFile(out+"/data/formats.json",JSON.stringify(formatSnapshot));}catch(err){if(err.code!=="ENOENT")throw err;}
 try{const md=JSON.parse(await readFile("data/master-duel.json","utf8"));Object.assign(formatSnapshot.formats["Master Duel"],md);await writeFile(out+"/data/formats.json",JSON.stringify(formatSnapshot));}catch(err){if(err.code!=="ENOENT")throw err;}
@@ -41,7 +47,7 @@ for(const r of pages){
  const dir=out+r.path;await mkdir(dir,{recursive:true});
  const title=(meta.get(r.path)?.title||r.title+" | {Brand}").replace("{Brand}",brand);
  const description=pageContent(r,context)?.[0]||({"/":"Card Workshop: build, test and explore Yu-Gi-Oh! decks with independent browser-based tools.","/about/":"About the independent Card Workshop fan toolkit and its limitations.","/privacy/":"How Card Workshop handles local decks, collections and imported files.","/sources/":"Card Workshop data sources, historical restriction snapshots and artwork limitations."})[r.path]||r.title;
- const preloads=routes.includes(r)?dataPaths(r.kind,r.scope).map(p=>'<link rel="preload" as="fetch" crossorigin="anonymous" href="'+e(p)+'">').join(""):"";
+ const preloads=routes.includes(r)?'<link rel="modulepreload" href="/assets/workspace.mjs">'+dataPaths(r.kind,r.scope).map(p=>'<link rel="preload" as="fetch" crossorigin="anonymous" href="'+e(p)+'">').join(""):"";
  const head=seoHead(policy,r.path,title,description)+structuredData(policy,r.path,title,description,brand)+preloads;
  await writeFile(dir+"index.html",'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+head+'<link rel="stylesheet" href="/assets/style.css"></head><body class="page-'+e(r.kind)+'"><a class="skip" href="#main">Skip to content</a>'+header(r.path)+'<div class="site-shell">'+rail(r.path)+'<main id="main">'+body(r)+'<footer><span>Independent development preview · No affiliation</span><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/sources/">Sources</a></footer></main></div><script type="module" src="/assets/app.mjs"></script></body></html>');
 }
