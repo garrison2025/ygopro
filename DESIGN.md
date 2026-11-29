@@ -3,7 +3,7 @@
 ## Product feel
 Professional, compact card-workshop interface. The UI is original and must not imitate official game branding, official card frames or competitors' protected visual assets.
 
-## Implemented visual tokens
+## Design read and references\n- Design read: a dense, desktop-first card-game utility workspace for English-speaking players; professional, restrained, dark technical surfaces; prioritize card search, deck manipulation, visible rules feedback and mobile operability.\n- Visitor modes: Operate for all tool workspaces; Read for trust/reference pages; Experience for the optional pack reveal and fan-card preview; Persuade is intentionally minimal.\n- Proposed controls: DESIGN_VARIANCE 4/10, MOTION_INTENSITY 3/10, VISUAL_DENSITY 8/10. These describe the task-first design, not quality scores.\n- References: YGOPRODeck (search/filter density and deck workflow); YGO Prog (lightweight task path); Master Duel Meta (test workflow); Cardcluster (reference and set navigation). Learn task organization only; do not copy logos, art, exact layouts or proprietary data.\n\n## Implemented visual tokens
 - Dark-first palette: background `#0b101c`, panel `#141e2d`, line `#29384d`, muted text `#a5b4c8`, accent `#73e2c2`, gold `#e7b86d`, main text `#f2f6fb`.
 - System font stack; fluid page headings; 8–14px panel radii; compact form controls.
 - Original category emblems replace official card art. Optional user-supplied artwork stays in browser IndexedDB.
