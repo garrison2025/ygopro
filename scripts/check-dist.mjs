@@ -16,3 +16,18 @@ const {setSummary,productInfo}=await import("../src/collection.mjs");const {deck
 for(const r of routes.filter(r=>r.kind==="theme")){const row=starters.find(x=>x.scope===r.scope),html=await readFile("dist"+r.path+"index.html","utf8");assert.ok(row?.ready,r.path);const f=deckFacts(row.deck,map,r.scope);assert.equal(f.main,40);assert.ok(f.themeMain>0);assert.ok(html.includes("Practice deck composition and consistency"),r.path);assert.ok(html.includes((100*f.themeOpening).toFixed(2)+"%"),r.path);themeCoverage.push({scope:r.scope,themeMain:f.themeMain,unique:f.unique,opening:f.themeOpening});}
 for(const r of routes.filter(r=>r.kind==="set")){const x=setSummary(data.cards,r.scope),html=await readFile("dist"+r.path+"index.html","utf8");assert.ok(x.cards>0&&html.includes("Recorded card names, printing codes and rarities"),r.path);assert.ok(html.includes(x.cards+" distinct catalog cards and "+x.printings+" printing records"),r.path);setCoverage.push({scope:r.scope,cards:x.cards,printings:x.printings,publishedSize:productInfo(r.scope)?.setSize??null,unverifiedRegionalCoverage:true});}
 const keywords=JSON.parse(await readFile("research/keyword-content-audit.json","utf8"));assert.equal(keywords.rows.length,328);assert.ok(keywords.rows.every(x=>x.optimization&&paths.includes(x.path)));console.log("FINAL_CONTENT_DEPTH",JSON.stringify({themes:themeCoverage.length,sets:setCoverage.length,keywords:keywords.rows.length,themeCoverage,setCoverage}));
+
+const publicKeys=["archetype","atk","attribute","ban","def","id","level","name","race","sets","type"].sort();
+for(const card of data.cards){
+ assert.deepEqual(Object.keys(card).sort(),publicKeys);
+ for(const s of card.sets)assert.deepEqual(Object.keys(s).sort(),["code","name","rarity"]);
+ for(const [key,status] of Object.entries(card.ban)){
+  assert.match(key,/^ban_(tcg|ocg|goat)$/);
+  assert.ok(["Forbidden","Limited","Semi-Limited","Unrestricted"].includes(status));
+ }
+}
+const sourceHTML=await readFile("dist/sources/index.html","utf8");
+for(const phrase of ["Public data and artwork policy","https://ygoprodeck.com/api-guide/","https://www.konami.com/yugioh/information/22081","not a legal opinion or a grant of commercial rights"])assert.ok(sourceHTML.includes(phrase));
+assert.ok(headers.includes("img-src 'self' data: blob:")&&headers.includes("connect-src 'self'"));
+assert.ok(manifest.entries.every(x=>!/\.(png|jpe?g|webp|gif|avif|svg|bmp|ico)$/i.test(x.path)));
+console.log("Public factual catalog / artwork policy audit passed:",data.cards.length,"cards; no distributed image files; external image and network requests restricted.");
