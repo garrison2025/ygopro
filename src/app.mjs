@@ -39,7 +39,25 @@ function undo(){if(history.length){future.push(structuredClone(deck));deck=histo
 function redo(){if(future.length){history.push(structuredClone(deck));deck=future.pop();save()}}
 function ownedCount(v){return v===true?1:Number.isSafeInteger(v)&&v>0?Math.min(v,999):0;}
 function cardName(id){return byId.get(id)?.name||"Unknown #"+id}
-let localTexts=new Map(),cardAliases=new Map(),nameOrder=new Map();function selectCatalog(raw,origin){catalog=origin!=="User-provided catalog"&&raw.normalizedSchema===1&&Array.isArray(raw.cards)?raw.cards:normalize(raw.cards||raw);nameOrder=null;localTexts=origin==="User-provided catalog"?localCardText(raw.cards||raw):new Map();byId=new Map(catalog.map(c=>[c.id,c]));cardAliases=null;source=origin;}
+let localTexts=new Map(),cardAliases=new Map(),nameOrder=new Map();function selectCatalog(raw,origin,index=null){catalog=origin!=="User-provided catalog"&&raw.normalizedSchema===1&&Array.isArray(raw.cards)?raw.cards:normalize(raw.cards||raw);nameOrder=null;localTexts=origin==="User-provided catalog"?localCardText(raw.cards||raw):new Map();byId=index instanceof Map?index:new Map(catalog.map(c=>[c.id,c]));cardAliases=null;source=origin;}
+async function loadCatalog(path,origin){
+ if(typeof Worker==="function"){
+  let worker;
+  try{
+   worker=new Worker(new URL("./catalog-worker.mjs",import.meta.url),{type:"module",name:"card-workshop-catalog"});
+   const result=await new Promise((resolve,reject)=>{
+    worker.onmessage=event=>resolve(event.data);
+    worker.onerror=event=>reject(new Error(event.message||"Catalog worker failed."));
+    worker.postMessage({url:path});
+   });
+   if(!result?.ok||!Array.isArray(result.cards)||!(result.byId instanceof Map))throw Error(result?.error||"Invalid worker catalog response.");
+   selectCatalog({normalizedSchema:1,cards:result.cards},origin,result.byId);
+   return;
+  }catch(error){console.warn("Worker catalog load unavailable; using safe main-thread fallback:",error.message);}
+  finally{worker?.terminate();}
+ }
+ const response=await fetch(path);if(!response.ok)throw Error("Catalog unavailable");selectCatalog(await response.json(),origin);
+}
 function cardCategory(c){const t=c?.type||"";if(/Spell/i.test(t)&&!/Monster/i.test(t))return "spell";if(/Trap/i.test(t)&&!/Monster/i.test(t))return "trap";if(/Fusion/i.test(t))return "fusion";if(/Synchro/i.test(t))return "synchro";if(/Xyz/i.test(t))return "xyz";if(/Link/i.test(t))return "link";if(/Ritual/i.test(t))return "ritual";return "monster";}
 const glyphs={spell:"✦",trap:"◇",fusion:"◈",synchro:"✧",xyz:"✺",link:"⌘",ritual:"◉",monster:"◆"};
 function cardVisual(c){const cat=cardCategory(c),url=artworkURLs.get(c?.id);if(url)return '<span class="card-emblem local-artwork cat-'+cat+'"><img src="'+esc(url)+'" alt="" loading="lazy" decoding="async" width="320" height="448"></span>';return '<span class="card-emblem cat-'+cat+'" aria-hidden="true"><span class="emblem-ring"></span><span class="emblem-glyph">'+glyphs[cat]+'</span><span class="emblem-attr">'+esc(c?.attribute||cat.toUpperCase())+'</span></span>';}
@@ -246,7 +264,7 @@ async function init(){
  if(!root)return;
  const {kind,scope}=root.dataset,plan=dataPlan(kind,scope);
  const tasks=[];
- if(plan.cards)tasks.push((async()=>{try{const response=await fetch(plan.cardPath);if(!response.ok)throw Error("Catalog unavailable");const data=await response.json();selectCatalog(data,data.cards?.length?"Bundled API snapshot (unreviewed)":"No catalog bundled — import or run data sync");}catch{source="Catalog unavailable — import local data";}})());
+ if(plan.cards)tasks.push((async()=>{try{await loadCatalog(plan.cardPath,"Bundled API snapshot (unreviewed)");if(!catalog.length)source="No catalog bundled — import or run data sync";}catch{source="Catalog unavailable — import local data";}})());
  if(plan.format)tasks.push((async()=>{try{const response=await fetch(formatPath(plan.format));if(!response.ok)throw Error("Format unavailable");const data=await response.json();if(data&&Array.isArray(data.ids))formatData.formats[plan.format]=data;}catch{}})());
  if(plan.ruleArchive)tasks.push((async()=>{try{const response=await fetch("/data/regional-rules.json");if(response.ok){const x=await response.json();if(x.schema===1&&Array.isArray(x.snapshots))regionalRules=x.snapshots.filter(s=>s.ready&&s.referenceOnly&&s.rows?.length===s.sourceRows);}}catch{}})());
  if(plan.directoryIndex)tasks.push((async()=>{try{const response=await fetch("/data/directory-index.json");if(response.ok){const data=await response.json();if(data.schema===1&&Array.isArray(data.archetypes)&&Array.isArray(data.sets))directoryIndex=data;}}catch{}})());
