@@ -16,3 +16,6 @@ TopDeck developer terms https://topdeck.gg/developer-terms restrict commercializ
 
 ## Card identity reconciliation
 Official names Arrow of Regulus (Konami cid 22322) and Empire of Endymion (cid 22321) correspond to YGOPRODeck legacy names Regulus' Arrow and Endymion Empire. Source URLs are recorded in eventNameAliases. Keep the published input immutable; apply only explicit aliases if the exact official name is absent, then run the same exact-name/structure/count tests. No generic approximate matching.
+
+## Additional event lists (November 29)
+North America Genesys Championship, official July 12, 2026 published lists: HERO position 14 (40/15/15), Chimera Hecahands position 15 (41/15/15). Cross-reference: https://ygoprodeck.com/tournament/north-america-wcq-genesys-2026-4749 . Branded mixed ritual build, YCS Houston Advanced, official October 18 published list position 21 (41/15/15). Preserve original event counts and label mixed builds; do not claim pure archetype builds. The July Branded source excerpt did not show a clean full list, so it was not imported. All new records must pass catalog matching, structural checks and browser loading/export before merge. The current local snapshot has seven candidate lists; not a complete tournament database or live feed.
