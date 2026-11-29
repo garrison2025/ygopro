@@ -1,3 +1,4 @@
+import {routes} from './routes.mjs';
 // Dated public evidence references, not copied decklists or a complete tournament sample.
 export const competitiveReferences=Object.freeze([
  {scope:"radiant-typhoon",format:"TCG",title:"Radiant Typhoon",date:"2026-11-07",event:"YCS Orlando",result:"Top 8",url:"https://ygoprodeck.com/deck/743582",local:true},
@@ -29,6 +30,7 @@ export const competitionArchives=Object.freeze([
 export function referenceRows(scope="",format=""){return competitiveReferences.filter(x=>(!scope||x.scope===scope)&&(!format||x.format===format)).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||a.title.localeCompare(b.title));}
 const e=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 export function competitionMarkup(scope="",format=""){
+ if(scope&&!routes.some(r=>r.kind==="theme"&&r.scope===scope))return "";
  const rows=referenceRows(scope,format),archives=competitionArchives.filter(x=>!format||x.format===format);
  
  return '<details class="task-guide"><summary>Competitive references and tournament archives</summary><p>Selected published results, not a complete sample, tier list or win-rate estimate. Formats are independent. External references link to the original list or event; they are not automatically importable. Local official event lists, when available, are separate from these references.</p>'+rows.map(x=>'<div class="deckrow"><span><a href="'+e(x.url)+'" target="_blank" rel="noopener noreferrer">'+e(x.title)+'</a><small> · '+e(x.format+" · "+x.event+(x.date?" · "+x.date:" · date not confirmed"))+'</small></span><strong>'+e(x.result)+'</strong></div>').join("")+'<h3>Format-specific archives</h3><ul>'+archives.map(x=>'<li><a href="'+e(x.url)+'" target="_blank" rel="noopener noreferrer">'+e(x.format+" · "+x.title)+'</a></li>').join("")+'</ul></details>';
