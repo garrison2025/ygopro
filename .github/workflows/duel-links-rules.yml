@@ -1,0 +1,26 @@
+name: Duel Links restriction reconciliation
+on:
+  pull_request:
+    paths:
+      - 'research/duel-links-2026-10-08.json'
+      - 'scripts/reconcile-duel-links-rules.mjs'
+      - '.github/workflows/duel-links-rules.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/reconcile-duel-links-rules.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: duel-links-rule-candidate
+          path: reports/duel-links-rule-candidate.json
+          if-no-files-found: ignore
