@@ -22,7 +22,7 @@ function cardName(id){return byId.get(id)?.name||"Unknown #"+id}
 function selectCatalog(raw,origin){catalog=normalize(raw.cards||raw);byId=new Map(catalog.map(c=>[c.id,c]));source=origin;}
 function tiles(cards,action="add"){return cards.map(c=>'<button class="card reveal" '+(action==="add"?'draggable="true" ':'')+'data-'+action+'="'+c.id+'"><strong>'+esc(c.name)+'</strong><small>'+esc(c.type)+' · #'+c.id+'</small><small>'+esc([c.attribute,c.race,c.atk===null?"":("ATK "+c.atk)].filter(Boolean).join(" · "))+'</small></button>').join("");}
 function notice(msg){return '<div class="status">'+esc(msg)+'</div>';}
-function catalogControl(){return '<div class="toolbar"><span id="catalog-status">'+esc(source)+' · '+catalog.length.toLocaleString()+' cards</span><label>Import local catalog JSON <input id="catalog-file" type="file" accept=".json,application/json"></label></div><p>Catalog fields are a development snapshot, not a certified tournament database. No official artwork is included.</p>'}
+function catalogControl(){return '<details class="catalog-details"><summary><span id="catalog-status">'+esc(source)+' · '+catalog.length.toLocaleString()+' cards</span><span class="disclosure-caption">Data &amp; import</span></summary><div class="toolbar"><label>Import local catalog JSON <input id="catalog-file" type="file" accept=".json,application/json"></label></div><p>Catalog fields are a development snapshot, not a certified tournament database. No official artwork is included.</p></details>'}
 function attachCatalog(refresh){$("#catalog-file")?.addEventListener("change",async ev=>{try{const f=ev.target.files[0];if(!f)return;if(f.size>30*1024*1024)throw Error("File too large");selectCatalog(JSON.parse(await f.text()),"User-provided catalog");refresh()}catch(e){$("#catalog-status").textContent=e.message}});}
 function makeSearch(base,action,click){const q=$("#query"),t=$("#type"),g=$("#results");let page=0;const prev=$("#prev"),next=$("#next");function render(reset=false){if(reset)page=0;const needle=q.value.trim().toLowerCase();const filtered=base().filter(c=>(!needle||[c.name,c.id,c.archetype,c.type].some(v=>String(v).toLowerCase().includes(needle)))&&(!t.value||c.type.includes(t.value)));const n=Math.ceil(filtered.length/48);page=Math.min(page,Math.max(0,n-1));g.innerHTML=tiles(filtered.slice(page*48,page*48+48),action)||"<p>No matching cards. Import or sync a catalog.</p>";$("#found").textContent=filtered.length+" matches · page "+(page+1)+"/"+Math.max(1,n);prev.disabled=page===0;next.disabled=page+1>=n;}
 q.addEventListener("input",()=>render(true));t.addEventListener("change",()=>render(true));prev.onclick=()=>{page--;render()};next.onclick=()=>{page++;render()};g.addEventListener("click",ev=>{const a=ev.target.closest("[data-"+action+"]");if(a)click(+a.dataset[action])});render();return render;}
@@ -37,7 +37,7 @@ function bindDrag(render){
  panel.addEventListener("dragleave",ev=>{const z=ev.target.closest("[data-zone]");if(z&&!z.contains(ev.relatedTarget))z.classList.remove("drop-ready");});
  panel.addEventListener("drop",ev=>{const z=ev.target.closest("[data-zone]");if(!z)return;ev.preventDefault();z.classList.remove("drop-ready");const [from,raw]=ev.dataTransfer.getData("text/plain").split(":");const id=Number(raw),to=z.dataset.zone;if(!Number.isSafeInteger(id)||id<=0)return;if(from==="pool"){if(byId.has(id))mutate(to,id,1);}else{const d=moveCopy(deck,from,to,id);if(d)setDeck(d);}render();});
 }
-function libraryMarkup(){return '<section class="panel library"><h2>Local deck library</h2><label>Deck name<input id="deck-name" maxlength="60" placeholder="My deck"></label><div class="toolbar"><button id="save-slot">Save copy</button><button id="load-slot">Load</button><button id="compare-slot">Compare</button><button id="delete-slot">Delete</button></div><label>Saved decks<select id="saved-slots"></select></label><p id="library-msg" role="status"></p><div id="comparison"></div></section>';}
+function libraryMarkup(){return '<details class="panel library"><summary>Local deck library</summary><label>Deck name<input id="deck-name" maxlength="60" placeholder="My deck"></label><div class="toolbar"><button id="save-slot">Save copy</button><button id="load-slot">Load</button><button id="compare-slot">Compare</button><button id="delete-slot">Delete</button></div><label>Saved decks<select id="saved-slots"></select></label><p id="library-msg" role="status"></p><div id="comparison"></div></details>';}
 function bindLibrary(render){
  let slots=get("slots",[]);if(!Array.isArray(slots))slots=[];slots=slots.filter(s=>typeof s.name==="string"&&validDeck(s.deck)).slice(0,50);
  const selected=()=>slots[Number($("#saved-slots").value)];
@@ -119,4 +119,17 @@ async function init(){
  const {kind,scope}=root.dataset;
  if(kind==="builder")builder(scope);else if(kind==="theme")builder("TCG",scope);else if(kind==="tester")tester();else if(kind==="pack")packTool();else if(kind==="draft")packTool("",true);else if(kind==="database")database();else if(kind==="set")database(scope,"set");else if(kind==="ban")banTool(scope);else if(kind==="banmaker")banTool("",true);else if(kind==="points")points();else if(kind==="maker")maker();else directory(kind);
 }
-init().catch(e=>{if(root)root.textContent="Unable to initialize: "+e.message});
+function enhanceWorkspace(){
+ if(!root)return;
+ const work=root.querySelector(":scope > .workspace");
+ if(!work||root.querySelector(":scope > .workspace-tabs"))return;
+ const panels=[...work.children].filter(x=>x.classList.contains("panel"));if(panels.length<2)return;
+ const names=({builder:["Card pool","Deck","Checks & export"],theme:["Card pool","Deck","Checks & export"],tester:["Test board","Probability","Deck settings"],database:["Search","Card details","Collection"],set:["Set cards","Card details","Collection"],maker:["Editor","Preview","Export"]})[root.dataset.kind]||panels.map((_,i)=>"Panel "+(i+1));
+ const tabs=document.createElement("div");tabs.className="workspace-tabs";tabs.setAttribute("aria-label","Workspace panels");
+ function select(i,focus=false){panels.forEach((panel,j)=>{panel.classList.toggle("mobile-selected",i===j);const btn=tabs.children[j];btn.setAttribute("aria-pressed",String(i===j));if(focus&&i===j)btn.focus();});}
+ panels.forEach((panel,i)=>{panel.id="workspace-panel-"+i;const b=document.createElement("button");b.type="button";b.textContent=names[i]||"Panel "+(i+1);b.setAttribute("aria-controls",panel.id);b.addEventListener("click",()=>select(i));tabs.append(b);});
+ work.before(tabs);select(0);
+ if(["database","set"].includes(root.dataset.kind))root.querySelector("#results")?.addEventListener("click",ev=>{if(ev.target.closest("[data-view]")&&matchMedia("(max-width:760px)").matches)select(1);});
+}
+if(root)new MutationObserver(enhanceWorkspace).observe(root,{childList:true});
+init().then(enhanceWorkspace).catch(e=>{if(root)root.textContent="Unable to initialize: "+e.message});
