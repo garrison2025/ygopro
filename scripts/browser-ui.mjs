@@ -18,7 +18,7 @@ try{
  await page.locator("#results [data-add]").first().click();assert.ok(await page.locator("#deck [data-inc]").count()>0,"add card failed");await page.locator("#undo").click();assert.equal(await page.locator("#deck [data-inc]").count(),0,"undo failed");await page.locator("#redo").click();
  await page.locator(".library summary").click();await page.locator("#deck-name").fill("UI smoke deck");await page.locator("#save-slot").click();assert.ok(await page.locator("#saved-slots option").count()>0);await page.locator(".library summary").click();
  await page.screenshot({path:"reports/ui/builder-desktop.png",fullPage:true});
- await go("/deck-tester/");await page.locator("#calculate").waitFor();await page.locator("#calculate").click();assert.ok((await page.locator("#prob").textContent()).includes("%"));
+ await go("/deck-tester/");await page.locator("#calculate").waitFor();await page.locator("#calculate").click();assert.ok((await page.locator("#prob").textContent()).includes("%"));await page.locator("#n").fill("1");await page.locator("#calculate").click();assert.ok(!(await page.locator("#prob").textContent()).includes("%"),"invalid draw parameters should not show probability");await page.locator("#n").fill("40");await page.locator("#calculate").click();assert.ok((await page.locator("#prob").textContent()).includes("%"));
  await go("/pack-simulator/");await page.locator("#open").waitFor();await page.locator("#open").click();assert.equal(await page.locator("#opened .card").count(),9);
  await go("/card-maker/");await page.locator("#canvas").waitFor();assert.ok(await page.locator("#canvas").evaluate(c=>c.getContext("2d").getImageData(20,20,1,1).data[3]>0));
  await go("/genesys-points-list/");await page.locator("#rows .deckrow").first().waitFor();
