@@ -4,6 +4,7 @@ import {header,rail,home,pageHeading} from "../src/shell.mjs";
 import {generateStarters} from "../src/starters.mjs";
 import {pageContent,contentHTML,staticDirectory} from "../src/page-content.mjs";
 import {releasePolicy,seoHead,sitemap} from "../src/release.mjs";
+import {formatPath,dataPaths} from "../src/data-plan.mjs";
 const e=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const brand="Card Workshop";
 const plan=JSON.parse(await readFile("research/page-seo.json","utf8"));
@@ -11,7 +12,7 @@ const meta=new Map(plan.map(p=>[p.path,p]));
 if(meta.size!==75||routes.some(r=>!meta.has(r.path)))throw Error("V2 route mapping mismatch");
 const out="dist";
 await rm(out,{recursive:true,force:true});await mkdir(out+"/assets",{recursive:true});
-for(const f of ["app.mjs","engine.mjs","routes.mjs","rules.mjs","catalog.mjs","playtest.mjs","analysis-tools.mjs","starters.mjs","historical.mjs","digital-rules.mjs","collection.mjs","artwork.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
+for(const f of ["app.mjs","engine.mjs","routes.mjs","rules.mjs","catalog.mjs","playtest.mjs","analysis-tools.mjs","starters.mjs","historical.mjs","digital-rules.mjs","collection.mjs","artwork.mjs","data-plan.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
 await mkdir(out+"/data",{recursive:true});
 try{await cp("data/cards.json",out+"/data/cards.json");}catch(err){if(err.code!=="ENOENT")throw err;await writeFile(out+"/data/cards.json",JSON.stringify({source:null,reviewed:false,cards:[]}));}
 try{await cp("data/formats.json",out+"/data/formats.json");}catch(err){if(err.code!=="ENOENT")throw err;await writeFile(out+"/data/formats.json",JSON.stringify({formats:{},officialVerified:false}));}
@@ -19,6 +20,7 @@ const snapshot=JSON.parse(await readFile(out+"/data/cards.json","utf8"));
 const formatSnapshot=JSON.parse(await readFile(out+"/data/formats.json","utf8"));
 try{const edison=JSON.parse(await readFile("data/edison.json","utf8"));formatSnapshot.formats.Edison=edison;await writeFile(out+"/data/formats.json",JSON.stringify(formatSnapshot));}catch(err){if(err.code!=="ENOENT")throw err;}
 try{const md=JSON.parse(await readFile("data/master-duel.json","utf8"));Object.assign(formatSnapshot.formats["Master Duel"],md);await writeFile(out+"/data/formats.json",JSON.stringify(formatSnapshot));}catch(err){if(err.code!=="ENOENT")throw err;}
+for(const [name,data] of Object.entries(formatSnapshot.formats||{})){const path=formatPath(name);if(path)await writeFile(out+path,JSON.stringify(data));}
 const starters=generateStarters(snapshot.cards,formatSnapshot);
 await writeFile(out+"/data/starters.json",JSON.stringify({schema:1,starters}));
 console.log("Practice deck coverage",starters.filter(x=>x.ready).length+"/"+starters.length, "unavailable",JSON.stringify(starters.filter(x=>!x.ready).map(x=>x.scope)));
@@ -48,4 +50,6 @@ const sha=process.env.CF_PAGES_COMMIT_SHA||process.env.GITHUB_SHA||null;
 await writeFile(out+"/build-info.json",JSON.stringify({commit:sha,mode:policy.mode,routes:routes.length,indexable:policy.index.size},null,2));
 await writeFile(out+"/_headers","/*\n"+(policy.mode==="preview"?"  X-Robots-Tag: noindex, nofollow\n":"")+"  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'\n");
 await writeFile(out+"/404.html",'<!doctype html><html lang="en"><title>Not found</title><h1>Page not found</h1><a href="/">Home</a></html>');
-let files=0;async function walk(dir){for(const f of await readdir(dir)){const p=dir+"/"+f,s=await stat(p);if(s.isDirectory())await walk(p);else{files++;if(s.size>20*1024*1024)throw Error("File budget exceeded: "+p);}}}await walk(out);if(files>15000)throw Error("File count budget exceeded");console.log(routes.length+" planned routes; "+files+" built files; "+policy.mode+"; "+policy.index.size+" indexable routes.");
+let files=0;async function walk(dir){for(const f of await readdir(dir)){const p=dir+"/"+f,s=await stat(p);if(s.isDirectory())await walk(p);else{files++;if(s.size>20*1024*1024)throw Error("File budget exceeded: "+p);}}}await walk(out);if(files>15000)throw Error("File count budget exceeded");const sizes=Object.fromEntries(await Promise.all(["/data/cards.json","/data/formats.json","/data/starters.json",...Object.keys(formatSnapshot.formats||{}).map(formatPath).filter(Boolean)].map(async p=>[p,(await stat(out+p)).size])));
+const loadReport=routes.map(r=>{const paths=dataPaths(r.kind,r.scope);const previous=sizes["/data/cards.json"]+sizes["/data/formats.json"]+(["decks","archetypes"].includes(r.kind)?sizes["/data/starters.json"]:0);return {path:r.path,files:paths,previousRawBytes:previous,rawBytes:paths.reduce((n,p)=>n+(sizes[p]||0),0)};});await mkdir("reports",{recursive:true});await writeFile("reports/data-loading.json",JSON.stringify({sizes,routes:loadReport},null,2));console.log("Route data budget",JSON.stringify({sizes,examples:loadReport.filter(r=>["/card-maker/","/formats/","/decks/","/deck-builder/","/pack-simulator/"].includes(r.path))}));
+console.log(routes.length+" planned routes; "+files+" built files; "+policy.mode+"; "+policy.index.size+" indexable routes.");

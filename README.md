@@ -25,3 +25,6 @@ Run `npm run build && node scripts/check-dist.mjs` to verify initial HTML, uniqu
 
 ## Set checklist and local artwork
 Set pages expose actual printing codes, rarity labels, distinct-card ownership progress, CSV export and preselected pack simulator links. Optional user-provided images are converted to compact WebP and stored in local IndexedDB (100-image limit). No official card images are redistributed, and local images are not in JSON backups. Browser regression uses a generated valid PNG plus invalid-file rejection and checks all 75 planned desktop routes and 20 core mobile routes. Results must be read from the latest CI run, not inferred from this description.
+
+## Route-specific data loading
+Catalog-dependent pages load only their required snapshot. Deck builders and points tools load one format shard; pack, database and tester pages skip unrelated format pools; card maker and plain directories load neither. Theme directories load only the practice list index. Data requests run concurrently; optional image loading cannot block initialization indefinitely. `reports/data-loading.json` records uncompressed payload sizes by route, not measured network transfer or Core Web Vitals. The existing aggregate format file is retained for verification compatibility. Browser tests assert exact request sets for all 95 page/viewport cases.
