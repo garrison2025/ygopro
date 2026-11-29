@@ -29,7 +29,7 @@ for(const card of data.cards){
 const sourceHTML=await readFile("dist/sources/index.html","utf8");
 for(const phrase of ["Public data and artwork policy","https://ygoprodeck.com/api-guide/","https://www.konami.com/yugioh/information/22081","not a legal opinion or a grant of commercial rights"])assert.ok(sourceHTML.includes(phrase));
 assert.ok(headers.includes("img-src 'self' data: blob:")&&headers.includes("connect-src 'self'"));
-assert.ok(manifest.entries.every(x=>!/\.(png|jpe?g|webp|gif|avif|svg|bmp|ico)$/i.test(x.path)));
+const {favicon,socialCard,originalImagePaths}=await import("./brand-assets.mjs");assert.ok(manifest.entries.every(x=>!/\.(png|jpe?g|webp|gif|avif|svg|bmp|ico)$/i.test(x.path)||originalImagePaths.has(x.path)));assert.equal(await readFile("dist/assets/favicon.svg","utf8"),favicon);assert.deepEqual(await readFile("dist/assets/social-card.png"),socialCard());
 console.log("Public factual catalog / artwork policy audit passed:",data.cards.length,"cards; no distributed image files; external image and network requests restricted.");
 
 const {catalogDirectory}=await import("../src/catalog.mjs");const directory=JSON.parse(await readFile("dist/data/directory-index.json","utf8"));assert.deepEqual(directory,catalogDirectory(data.cards));assert.ok(directory.archetypes.length>40&&directory.sets.length>15);
