@@ -5,7 +5,7 @@ export const competitiveReferences=Object.freeze([
  {scope:"artmage",format:"TCG",title:"Artmage",date:"2026-11-07",event:"YCS Orlando",result:"Top 32",url:"https://ygoprodeck.com/tournament/ycs-orlando-5264/"},
  {scope:"doomz",format:"TCG",title:"Ars Magna DoomZ",date:"2026-11-07",event:"YCS Orlando",result:"Top 32",url:"https://ygoprodeck.com/deck/743625"},
  {scope:"doomz",format:"Genesys",title:"DoomZ",date:"2026-11-07",event:"Genesys YCS Orlando",result:"Top 32",url:"https://ygoprodeck.com/deck/743829"},
- {scope:"darklord",format:"Genesys",title:"Darklord",date:"2026-11-07",event:"Genesys YCS Orlando",result:"Top 16",url:"https://ygoprodeck.com/deck/743770"},
+ {scope:"darklord",format:"Genesys",title:"Darklord",date:"2026-11-07",event:"Genesys YCS Orlando",result:"Top 16",url:"https://ygoprodeck.com/deck/743770",local:true},
  {scope:"blue-eyes",format:"TCG",title:"Primite Blue-Eyes",date:"2026-11-14",event:"Spanish Fork WCQ Regional",result:"Top 4",url:"https://ygoprodeck.com/deck/primite-blue-eyes-745513/"},
  {scope:"toon",format:"TCG",title:"Tri-Brigade Toon",date:"2026-11-15",event:"Duluth WCQ Regional",result:"Runner-up",url:"https://ygoprodeck.com/deck/745062"},
  {scope:"branded",format:"TCG",title:"Despia Branded",date:"2026-11-08",event:"Carcassonne WCQ Regional",result:"Published tournament list",url:"https://ygoprodeck.com/deck/despia-branded-744492"},
