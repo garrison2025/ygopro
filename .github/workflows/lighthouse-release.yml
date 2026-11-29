@@ -2,6 +2,10 @@ name: Lighthouse release audit
 on:
   pull_request:
     paths:
+      - 'src/**'
+      - 'data/**'
+      - 'scripts/build.mjs'
+      - 'release-policy.json'
       - 'scripts/lighthouse-release.mjs'
       - '.github/workflows/lighthouse-release.yml'
   workflow_dispatch:
@@ -10,7 +14,7 @@ permissions:
 jobs:
   lighthouse:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
