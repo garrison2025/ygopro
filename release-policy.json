@@ -2,5 +2,7 @@
   "mode": "preview",
   "productionOrigin": null,
   "approvedIndexPaths": [],
-  "approvalNote": "Production domain, content review and source-rights gate not yet confirmed."
+  "approvalNote": "Independent factual-data launch strategy prepared; real domain, public contact and source reuse decision pending. No ads until provider configuration and consent review.",
+  "contactEmail": null,
+  "sourceReview": "pending"
 }
