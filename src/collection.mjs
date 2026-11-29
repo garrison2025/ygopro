@@ -29,3 +29,212 @@ const products=Object.freeze({
 });
 export function productInfo(key){return Object.hasOwn(products,key)?products[key]:null;}
 export function canSimulateProduct(key){return productInfo(key)?.kind!=="preconstructed";}
+
+// Official published dates; English database date is not a claim for every region.
+const releases=Object.freeze({
+  "alliance-insight": [
+    {
+      "region": "TCG English database",
+      "edition": "Base product",
+      "date": "2025-05-02",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en&pid=2000001460000"
+    },
+    {
+      "region": "European TCG product page",
+      "edition": "Base product",
+      "date": "2025-05-01",
+      "source": "https://www.yugioh-card.com/eu/product/alliance-insight"
+    }
+  ],
+  "battles-of-legend-glorious-gallery": [
+    {
+      "region": "TCG English database",
+      "edition": "Base product",
+      "date": "2026-06-05",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en&pid=2000001637000"
+    },
+    {
+      "region": "European TCG product page",
+      "edition": "Base product",
+      "date": "2026-06-04",
+      "source": "https://www.yugioh-card.com/eu/product/battles-of-legend-glorious-gallery"
+    }
+  ],
+  "beyond-the-brave": [
+    {
+      "region": "TCG English database",
+      "edition": "Base product",
+      "date": "2026-10-09",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en&pid=2000001695000"
+    },
+    {
+      "region": "European TCG product page",
+      "edition": "Base product",
+      "date": "2026-10-08",
+      "source": "https://www.yugioh-card.com/eu/product/beyond-the-brave"
+    }
+  ],
+  "blazing-dominion": [
+    {
+      "region": "TCG English database",
+      "edition": "Base product",
+      "date": "2026-05-08",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en&pid=2000001614000"
+    },
+    {
+      "region": "European TCG product page",
+      "edition": "Base product",
+      "date": "2026-05-07",
+      "source": "https://www.yugioh-card.com/eu/product/blazing-dominion"
+    }
+  ],
+  "burst-protocol": [
+    {
+      "region": "TCG English database",
+      "edition": "Base product",
+      "date": "2026-02-06",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en&pid=2000001574000"
+    },
+    {
+      "region": "European TCG product page",
+      "edition": "Base product",
+      "date": "2026-02-05",
+      "source": "https://www.yugioh-card.com/eu/product/burst-protocol"
+    }
+  ],
+  "chaos-origins": [
+    {
+      "region": "TCG English database",
+      "edition": "Base product",
+      "date": "2026-07-03",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en&pid=2000001657000"
+    },
+    {
+      "region": "European TCG product page",
+      "edition": "Base product",
+      "date": "2026-07-02",
+      "source": "https://www.yugioh-card.com/eu/product/chaos-origins"
+    }
+  ],
+  "doom-of-dimensions": [
+    {
+      "region": "TCG English database",
+      "edition": "Base product",
+      "date": "2025-09-26",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en&pid=2000001528000"
+    },
+    {
+      "region": "European TCG product page",
+      "edition": "Base product",
+      "date": "2025-09-25",
+      "source": "https://www.yugioh-card.com/eu/product/doom-of-dimensions"
+    }
+  ],
+  "duelists-advance": [
+    {
+      "region": "TCG English database",
+      "edition": "Base product",
+      "date": "2025-07-04",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en&pid=2000001497000"
+    }
+  ],
+  "justice-hunters": [
+    {
+      "region": "TCG English database",
+      "edition": "Base product",
+      "date": "2025-08-01",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en&pid=2000001512000"
+    },
+    {
+      "region": "European TCG product page",
+      "edition": "Base product",
+      "date": "2025-07-31",
+      "source": "https://www.yugioh-card.com/eu/product/justice-hunters"
+    }
+  ],
+  "legendary-arc-v-decks": [
+    {
+      "region": "TCG English database",
+      "edition": "Base product",
+      "date": "2026-08-07",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en&pid=2000001679000"
+    },
+    {
+      "region": "European TCG product page",
+      "edition": "Base product",
+      "date": "2026-08-06",
+      "source": "https://www.yugioh-card.com/eu/product/legendary-arc-v-decks"
+    }
+  ],
+  "legendary-modern-decks-2026": [
+    {
+      "region": "TCG English database",
+      "edition": "Base product",
+      "date": "2026-03-13",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en&pid=2000001598000"
+    },
+    {
+      "region": "European TCG product page",
+      "edition": "Base product",
+      "date": "2026-04-23",
+      "source": "https://www.yugioh-card.com/eu/product/sky-strikers-x-sabers-mitsurugi"
+    }
+  ],
+  "maze-of-muertos": [
+    {
+      "region": "TCG English database",
+      "edition": "Base product",
+      "date": "2026-02-20",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en&pid=2000001596000"
+    },
+    {
+      "region": "European TCG product page",
+      "edition": "Base product",
+      "date": "2026-02-19",
+      "source": "https://www.yugioh-card.com/eu/product/maze-of-muertos"
+    }
+  ],
+  "phantom-revenge": [
+    {
+      "region": "TCG English database",
+      "edition": "Base product",
+      "date": "2025-12-05",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en&pid=2000001557000"
+    },
+    {
+      "region": "European TCG product page",
+      "edition": "Base product",
+      "date": "2025-12-04",
+      "source": "https://www.yugioh-card.com/eu/product/phantom-revenge"
+    }
+  ],
+  "retro-pack-2": [
+    {
+      "region": "TCG English database",
+      "edition": "2009 original",
+      "date": "2009-07-28",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en&pid=11108002"
+    },
+    {
+      "region": "European TCG product page",
+      "edition": "2025 re-release",
+      "date": "2025-11-27",
+      "source": "https://www.yugioh-card.com/eu/product/retro-pack-2"
+    }
+  ],
+  "the-chronicles-deck-spirit-charmers-all-foil-edition": [
+    {
+      "region": "TCG English database",
+      "edition": "Base product",
+      "date": "2026-01-23",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&request_locale=en&pid=2000001588000"
+    },
+    {
+      "region": "European TCG product page",
+      "edition": "Base product",
+      "date": "2026-01-22",
+      "source": "https://www.yugioh-card.com/eu/product/the-chronicles-deck-spirit-charmers-all-foil-edition"
+    }
+  ]
+});
+export const productReleases=scope=>releases[scope]||[];
