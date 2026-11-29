@@ -43,3 +43,5 @@ main#main{max-width:none;margin:0;min-width:0;padding:18px clamp(14px,2.2vw,30px
 /* Reserve the data-dependent lookup workspace before its asynchronous controls arrive. Keep mobile results scrollable within the existing list. */
 @media(max-width:760px){.page-points #app,.page-ban #app,.page-banmaker #app{min-height:100svh}.page-points #app:has(>.loading),.page-ban #app:has(>.loading),.page-banmaker #app:has(>.loading){background:var(--panel);border-radius:10px;border:1px solid var(--line)}.page-points #rows,.page-ban #banrows,.page-banmaker #banrows{max-height:clamp(220px,45svh,430px);overflow:auto;scrollbar-width:thin}}
 @media(min-width:761px){.page-points #app,.page-ban #app,.page-banmaker #app{min-height:clamp(440px,calc(100dvh - 190px),750px)}}
+
+.points-panel{margin:0;min-inline-size:0;width:100%}.points-panel:disabled{opacity:1}.points-panel #status{min-height:2.8em}
