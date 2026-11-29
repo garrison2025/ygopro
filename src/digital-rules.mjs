@@ -7,19 +7,21 @@ export function mapMasterDuel(vector,rawCards){
  for(const [cid,value] of Object.entries(vector.regulation)){if(!/^[1-9]\d*$/.test(cid)||![0,1,2].includes(value))throw Error("Unexpected regulation entry "+cid);const ids=[...(lookup.get(+cid)||[])];if(!ids.length){unmatched.push(cid);continue;}if(ids.length>1)ambiguous.push({cid,ids});for(const id of ids){const status=["Forbidden","Limited","Semi-Limited"][value];if(restrictions[id]&&restrictions[id]!==status)throw Error("Conflicting status");restrictions[id]=status;}}
  return {effective:vector.date,restrictions,sourceRows:Object.keys(vector.regulation).length,unmatched,ambiguous};
 }
+export function validEffectiveDate(s){if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const n=Date.parse(s+"T00:00:00Z");return Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===s;}
 export function parseDigitalList(input,format){
- if(!input||input.format!==format||!/^\d{4}-\d{2}-\d{2}$/.test(input.effective||""))throw Error("Expected matching format and effective date YYYY-MM-DD");
+ if(!input||input.format!==format||!validEffectiveDate(input.effective))throw Error("Expected matching format and effective date YYYY-MM-DD");
  if(!Array.isArray(input.rows)||input.rows.length<1||input.rows.length>2000)throw Error("Invalid list size");
  const statuses=format==="Duel Links"?["Forbidden","Limited 1","Limited 2","Limited 3"]:["Forbidden","Limited","Semi-Limited"];
  const restrictions={};
  for(const row of input.rows){if(!Number.isSafeInteger(row.id)||row.id<=0||!statuses.includes(row.status)||Object.hasOwn(restrictions,row.id))throw Error("Invalid or duplicate restriction");restrictions[row.id]=row.status;}
  return {effective:input.effective,restrictions,source:"User-provided list",userProvided:true};
 }
-export function digitalCheck(deck,cards,format,pool){
+export function digitalCheck(deck,cards,format,pool,today=new Date().toISOString().slice(0,10)){
  const issues=[],notices=[],usage={1:0,2:0,3:0};const restrictions=pool?.restrictions;
  if(deck.side.length)issues.push("Side Deck is not used in standard in-game ranked play.");
  if(format==="Duel Links"&&deck.extra.length>9)issues.push("Extra Deck exceeds the nine unlocked Speed Duel slots.");
  if(format==="Duel Links")notices.push("Speed Duel baseline only; account unlocks, Skills and Rush Duel are not evaluated.");
+ if(restrictions&&(!validEffectiveDate(pool.effective)||pool.effective>today)){notices.push("Restriction snapshot is invalid or not yet effective; current restrictions cannot be checked.");return {issues,notices,usage};}
  if(!restrictions){notices.push("No independent restriction list loaded; legality cannot be checked.");return {issues,notices,usage};}
  for(const [id,n] of counts([...deck.main,...deck.extra])){const s=restrictions[id],name=cards.get(id)?.name||"#"+id;if(s==="Forbidden")issues.push(name+": Forbidden.");if(format==="Master Duel"){const cap={Limited:1,"Semi-Limited":2}[s];if(cap&&n>cap)issues.push(name+": "+s+" (max "+cap+").");}else{const cap={"Limited 1":1,"Limited 2":2,"Limited 3":3}[s];if(cap)usage[cap]+=n;}}
  if(format==="Duel Links")for(const cap of [1,2,3])if(usage[cap]>cap)issues.push("Shared Limited "+cap+" group: "+usage[cap]+"/"+cap+".");
