@@ -1,0 +1,1974 @@
+{
+  "source": "V2.0 section 3 and 4.3, US snapshot 2026-11-29",
+  "note": "Research-only exact keyword inventory; not a keyword stuffing list or proof of current SERP positions. Gate is an editorial mapping assessment, not a ranking or per-keyword acceptance verdict.",
+  "rows": [
+    {
+      "path": "/deck-builder/",
+      "keyword": "yugioh deck builder",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "deck construction yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "yugioh cards deck builder",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "yugioh deck maker",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "build deck yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "yu gi oh deck builder",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "building a deck yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "yugioh deck creator",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "build yugioh decks",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "yugioh deck build",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "yugioh deck generator",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "build yugioh deck",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "deck builder yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "create yugioh deck",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "ygo deck builder",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "yugioh deck building",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "yu-gi-oh deck building",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "yu gi oh deck build",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "yu-gi-oh deck builder",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "build yugioh deck online",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "yugioh deckbuilder",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "yugioh online deck builder",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "create yugioh deck online",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "deck builder yugioh online",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "yu gi oh deck builder online",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "yu gi oh deck creator online",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "yugioh deck creator online",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "yugioh deck maker online",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-builder/",
+      "keyword": "deck maker yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/pack-simulator/",
+      "keyword": "yugioh pack simulator",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/pack-simulator/",
+      "keyword": "pack opening simulator",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/pack-simulator/",
+      "keyword": "yugioh pack opener",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/pack-simulator/",
+      "keyword": "pack simulator yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/pack-simulator/",
+      "keyword": "pack simulator",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/pack-simulator/",
+      "keyword": "yugioh card pack simulator",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/pack-simulator/",
+      "keyword": "card pack opening simulator",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/pack-simulator/",
+      "keyword": "yugioh pack opening simulator",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/pack-simulator/",
+      "keyword": "yugioh pack sim",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/pack-simulator/",
+      "keyword": "card opener simulator",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/pack-simulator/",
+      "keyword": "yu-gi-oh pack simulator",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/pack-simulator/",
+      "keyword": "yugioh card pack opening",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/pack-simulator/",
+      "keyword": "yugioh pack opener simulator",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/pack-simulator/",
+      "keyword": "pack opening game",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/pack-simulator/",
+      "keyword": "tcg pack opening simulator",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/pack-simulator/",
+      "keyword": "yu gi oh pack opener",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/pack-simulator/",
+      "keyword": "yugioh booster pack simulator",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-tester/",
+      "keyword": "yugioh deck tester",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/deck-tester/",
+      "keyword": "deck rater",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/deck-tester/",
+      "keyword": "test deck yugioh",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/deck-tester/",
+      "keyword": "yugioh deck simulator",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/genesys-deck-builder/",
+      "keyword": "yugioh genesys deck builder",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/genesys-deck-builder/",
+      "keyword": "genesys format deck builder",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/genesys-points-list/",
+      "keyword": "yugioh genesys point list",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/genesys-points-list/",
+      "keyword": "genesys points",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/genesys-points-list/",
+      "keyword": "genesys points list",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/banlist/",
+      "keyword": "yugioh banlist",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/banlist/",
+      "keyword": "yugioh tcg banlist",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/banlist/",
+      "keyword": "tcg banlist yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/banlist/",
+      "keyword": "yugioh ban list",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/banlist/",
+      "keyword": "banlist yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/banlist/",
+      "keyword": "tcg yugioh banlist",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/banlist/",
+      "keyword": "yugioh card ban list",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/banlist/",
+      "keyword": "ygo banned list",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/banlist/",
+      "keyword": "ban cards yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/banlist/",
+      "keyword": "banned list yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/banlist/",
+      "keyword": "banned yugioh cards",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/master-duel-deck-builder/",
+      "keyword": "yugioh master duel deck builder",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/master-duel-deck-builder/",
+      "keyword": "master duel deck builder",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/master-duel-deck-builder/",
+      "keyword": "yugioh master duel deck building",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/master-duel-banlist/",
+      "keyword": "master duel banlist",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/master-duel-banlist/",
+      "keyword": "master duel ban list",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/master-duel-banlist/",
+      "keyword": "masterduel banlist",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/master-duel-banlist/",
+      "keyword": "yugioh master duel banlist",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/master-duel-banlist/",
+      "keyword": "md banlist",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/master-duel-banlist/",
+      "keyword": "yugioh master duel banned list",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/goat-deck-builder/",
+      "keyword": "goat format yugioh deck builder",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/goat-deck-builder/",
+      "keyword": "goat format decks",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/edison-format/",
+      "keyword": "edison banlist",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/edison-format/",
+      "keyword": "edison decks",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/edison-format/",
+      "keyword": "edison deck",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/edison-format/",
+      "keyword": "yu gi oh edison format decks",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/edison-format/",
+      "keyword": "yugioh edison format decks",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/duel-links-deck-builder/",
+      "keyword": "duel links deck builder",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/duel-links-deck-builder/",
+      "keyword": "deck builder yugioh duel links",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/ocg-banlist/",
+      "keyword": "ocg banlist",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/ocg-banlist/",
+      "keyword": "ocg banlist yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/ocg-banlist/",
+      "keyword": "ocg yugioh ban list",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-maker/",
+      "keyword": "yugioh card maker",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-maker/",
+      "keyword": "yugioh card maker game",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-maker/",
+      "keyword": "uh gi oh card maker",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-maker/",
+      "keyword": "yugioh card creator",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-maker/",
+      "keyword": "yu gi card maker",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-maker/",
+      "keyword": "yugioh card generator",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-maker/",
+      "keyword": "yugioh trading card maker",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-maker/",
+      "keyword": "card maker yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-maker/",
+      "keyword": "yugioh card designer",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-maker/",
+      "keyword": "yugioh token maker",
+      "role": "support",
+      "gate": "Token controls pending"
+    },
+    {
+      "path": "/card-maker/",
+      "keyword": "create yugioh cards",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-maker/",
+      "keyword": "yu gi oh cardmaker",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-maker/",
+      "keyword": "yugioh card template",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-maker/",
+      "keyword": "ygo card maker",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-maker/",
+      "keyword": "yugioh custom card maker",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/banlist-maker/",
+      "keyword": "yugioh banlist maker",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/draft-simulator/",
+      "keyword": "yugioh draft simulator",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/draft-simulator/",
+      "keyword": "duelist kingdom draft",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/draft-simulator/",
+      "keyword": "yugioh draft",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/draft-simulator/",
+      "keyword": "master duel arena",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/draft-simulator/",
+      "keyword": "master duel arena draft",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/draft-simulator/",
+      "keyword": "draft yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/draft-simulator/",
+      "keyword": "master duel draft",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/card-database/",
+      "keyword": "yugioh card database",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-database/",
+      "keyword": "yugioh database",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-database/",
+      "keyword": "db yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-database/",
+      "keyword": "yugioh card search",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-database/",
+      "keyword": "yugioh db",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-database/",
+      "keyword": "yugioh cards database",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-database/",
+      "keyword": "yugioh card finder",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-database/",
+      "keyword": "card database yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-database/",
+      "keyword": "ygo card database",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-database/",
+      "keyword": "all cards in yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-database/",
+      "keyword": "every yugioh card",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-database/",
+      "keyword": "all yugioh cards",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/formats/",
+      "keyword": "yugioh formats",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/formats/",
+      "keyword": "yugioh genesys",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/formats/",
+      "keyword": "yu gi oh genesys format",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/formats/",
+      "keyword": "genesys yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/formats/",
+      "keyword": "yu gi oh genesys",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/formats/",
+      "keyword": "genesys format",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/formats/",
+      "keyword": "yugioh format library",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/formats/",
+      "keyword": "yugioh format",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/formats/",
+      "keyword": "yu gi oh formats",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/archetypes/",
+      "keyword": "yugioh archetypes",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/archetypes/",
+      "keyword": "archetype yugioh",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/archetypes/",
+      "keyword": "yugioh anime archetypes",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/archetypes/",
+      "keyword": "best yugioh archetypes",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/decks/",
+      "keyword": "yugioh decks",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/",
+      "keyword": "yugioh deck deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/",
+      "keyword": "yu gi oh decks",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/",
+      "keyword": "yugioh deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/",
+      "keyword": "yugioh meta decks",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/decks/",
+      "keyword": "yugioh top decks",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/decks/",
+      "keyword": "genesys decks",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/",
+      "keyword": "yugioh genesys decks",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/",
+      "keyword": "yu-gi-oh decks",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/",
+      "keyword": "yugioh genesys deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/",
+      "keyword": "genesys tier list",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/decks/",
+      "keyword": "yugioh genesys format deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/",
+      "keyword": "yugioh decks meta",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/decks/",
+      "keyword": "genesys yugioh decks",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/",
+      "keyword": "yugioh deck lists",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/",
+      "keyword": "yugioh genesys meta",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/decks/",
+      "keyword": "yugioh genesys format decks",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/card-sets/",
+      "keyword": "yugioh set list",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/",
+      "keyword": "latest yugioh set",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/card-sets/",
+      "keyword": "new yugioh set",
+      "role": "support",
+      "gate": "conditional or mixed intent"
+    },
+    {
+      "path": "/card-sets/",
+      "keyword": "yugioh booster set",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/alliance-insight/",
+      "keyword": "alliance insight card list",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/battles-of-legend-glorious-gallery/",
+      "keyword": "battles of legend glorious gallery card list",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/beyond-the-brave/",
+      "keyword": "beyond the brave yugioh card list",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/beyond-the-brave/",
+      "keyword": "yugioh beyond the brave card list",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/blazing-dominion/",
+      "keyword": "blazing dominion card list",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/blazing-dominion/",
+      "keyword": "blazing dominion yugioh card list",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/blazing-dominion/",
+      "keyword": "yugioh blazing dominion card list",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/burst-protocol/",
+      "keyword": "burst protocol card list",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/burst-protocol/",
+      "keyword": "yugioh burst protocol card list",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/chaos-origins/",
+      "keyword": "chaos origins yugioh card list",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/chaos-origins/",
+      "keyword": "yugioh chaos origins card list",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/doom-of-dimensions/",
+      "keyword": "doom of dimensions card list",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/duelists-advance/",
+      "keyword": "duelist advance card list",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/justice-hunters/",
+      "keyword": "justice hunters card list",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/justice-hunters/",
+      "keyword": "yugioh justice hunters card list",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/legendary-arc-v-decks/",
+      "keyword": "legendary arc v decks card list",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/legendary-modern-decks-2026/",
+      "keyword": "legendary modern decks 2026 decklist",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/legendary-modern-decks-2026/",
+      "keyword": "legendary modern decks 2026 card list",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/maze-of-muertos/",
+      "keyword": "maze of muertos card list",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/phantom-revenge/",
+      "keyword": "phantom revenge card list",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/phantom-revenge/",
+      "keyword": "yugioh phantom revenge card list",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/retro-pack-2/",
+      "keyword": "yugioh retro pack 2 card list",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/retro-pack-2/",
+      "keyword": "yugioh retro pack 2",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/retro-pack-2/",
+      "keyword": "retro pack 2",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/retro-pack-2/",
+      "keyword": "retro pack 2 card list",
+      "role": "support",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/card-sets/the-chronicles-deck-spirit-charmers-all-foil-edition/",
+      "keyword": "the chronicles deck: spirit charmers card list",
+      "role": "primary",
+      "gate": "task mapped; individual content and SERP verification pending"
+    },
+    {
+      "path": "/decks/ancient-gear/",
+      "keyword": "ancient gear deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/ancient-gear/",
+      "keyword": "yugioh ancient gear deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/artmage/",
+      "keyword": "artmage decklist",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/artmage/",
+      "keyword": "artmage deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/blue-eyes/",
+      "keyword": "blue eyes deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/blue-eyes/",
+      "keyword": "blue eyes white dragon deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/blue-eyes/",
+      "keyword": "blue eyes white dragon decks",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/blue-eyes/",
+      "keyword": "yugioh blue eyes white dragon deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/blue-eyes/",
+      "keyword": "yugioh blue eyes deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/blue-eyes/",
+      "keyword": "deck blue eyes",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/blue-eyes/",
+      "keyword": "blue-eyes white dragon deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/blue-eyes/",
+      "keyword": "yu gi oh deck blue eyes",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/blue-eyes/",
+      "keyword": "blue-eyes deck 2026",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/blue-eyes/",
+      "keyword": "yu gi oh blue eyes deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/blue-eyes/",
+      "keyword": "blue eyes deck 2026",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/blue-eyes/",
+      "keyword": "blue-eyes deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/blue-eyes/",
+      "keyword": "white dragon blue eyes deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/branded/",
+      "keyword": "branded deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/branded/",
+      "keyword": "yugioh branded deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/branded/",
+      "keyword": "branded yugioh deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/branded/",
+      "keyword": "branded deck yugioh",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/branded/",
+      "keyword": "yugioh branded decks",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/branded/",
+      "keyword": "branded deck 2026",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/buster-blader/",
+      "keyword": "buster blader deck 2026",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/buster-blader/",
+      "keyword": "yu gi oh buster blader deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/buster-blader/",
+      "keyword": "yugioh buster blader deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/buster-blader/",
+      "keyword": "buster blader deck yugioh",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/chaos/",
+      "keyword": "chaos deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/chaos/",
+      "keyword": "deck chaos yugioh",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/chaos/",
+      "keyword": "yugioh chaos deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/chaos/",
+      "keyword": "chaos deck yugioh",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/crystal-beast/",
+      "keyword": "crystal beast deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/crystal-beast/",
+      "keyword": "yugioh crystal beast deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/crystal-beast/",
+      "keyword": "yugioh deck crystal beast",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/crystal-beast/",
+      "keyword": "crystal beast decklist",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/cyber-dragon/",
+      "keyword": "cyber dragon deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/cyber-dragon/",
+      "keyword": "yugioh cyber dragon deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/cyber-dragon/",
+      "keyword": "yugioh deck cyber dragon",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/cyber-dragon/",
+      "keyword": "cyber dragon deck yugioh",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/cyber-dragon/",
+      "keyword": "yu gi oh cyber dragon deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/d-d-d/",
+      "keyword": "d/d/d deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/d-d-d/",
+      "keyword": "deck ddd yugioh",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/d-d-d/",
+      "keyword": "yugioh deck ddd",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/d-d-d/",
+      "keyword": "deck ddd",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/d-d-d/",
+      "keyword": "deck d/d/d",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/dark-magician/",
+      "keyword": "dark magician deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/dark-magician/",
+      "keyword": "yugioh dark magician deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/dark-magician/",
+      "keyword": "dark magician deck yugioh",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/dark-magician/",
+      "keyword": "dark magician deck 2026",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/dark-magician/",
+      "keyword": "dark magician yugioh deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/dark-magician/",
+      "keyword": "dark magician deck 2025",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/dark-magician/",
+      "keyword": "deck dark magician",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/darklord/",
+      "keyword": "darklord deck 2026",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/darklord/",
+      "keyword": "yugioh darklord deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/darklord/",
+      "keyword": "darklord deck yugioh",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/darklord/",
+      "keyword": "darklord deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/doomz/",
+      "keyword": "doomz deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/dracotail/",
+      "keyword": "dracotail deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/dracotail/",
+      "keyword": "yugioh dracotail deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/dracotail/",
+      "keyword": "dracotail decks",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/dragonmaid/",
+      "keyword": "dragonmaid deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/dragonmaid/",
+      "keyword": "yugioh dragonmaid deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/dragonmaid/",
+      "keyword": "dragonmaid yugioh deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/enneacraft/",
+      "keyword": "enneacraft deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/exodia/",
+      "keyword": "exodia deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/exodia/",
+      "keyword": "deck exodia yu gi oh",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/exodia/",
+      "keyword": "yugioh exodia deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/exodia/",
+      "keyword": "deck yu gi oh exodia",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/exodia/",
+      "keyword": "exodia deck yugioh",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/exosister/",
+      "keyword": "exosister deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/gagaga/",
+      "keyword": "gagaga deck 2026",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/gladiator-beast/",
+      "keyword": "gladiator beast deck 2026",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/gladiator-beast/",
+      "keyword": "gladiator beast deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/gladiator-beast/",
+      "keyword": "deck gladiator beast",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/gladiator-beast/",
+      "keyword": "gladiator beast decklist",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/hecahands/",
+      "keyword": "hecahands deck 2026",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/hecahands/",
+      "keyword": "hecahands deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/hero/",
+      "keyword": "yu gi oh deck hero",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/hero/",
+      "keyword": "yugioh hero deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/hero/",
+      "keyword": "hero deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/hero/",
+      "keyword": "hero deck yu gi oh",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/hero/",
+      "keyword": "hero decklist",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/hero/",
+      "keyword": "yu gi oh hero deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/hero/",
+      "keyword": "deck hero",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/infernity/",
+      "keyword": "infernity deck 2026",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/kewl-tune/",
+      "keyword": "kewl tune deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/kewl-tune/",
+      "keyword": "kewl tune decklist",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/kewl-tune/",
+      "keyword": "yugioh kewl tune deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/lightsworn/",
+      "keyword": "lightsworn deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/lightsworn/",
+      "keyword": "yugioh lightsworn deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/lightsworn/",
+      "keyword": "lightsworn deck 2026",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/lightsworn/",
+      "keyword": "lightsworn deck 2025",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/lunalight/",
+      "keyword": "lunalight deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/lunalight/",
+      "keyword": "deck lunalight",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/magnet-warrior/",
+      "keyword": "magnet warrior deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/magnet-warrior/",
+      "keyword": "yugioh magnet warrior deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/mitsurugi/",
+      "keyword": "mitsurugi deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/mitsurugi/",
+      "keyword": "mitsurugi yugioh deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/mitsurugi/",
+      "keyword": "mitsurugi decks",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/predaplant/",
+      "keyword": "predaplant deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/predaplant/",
+      "keyword": "yugioh predaplant deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/predaplant/",
+      "keyword": "predaplant deck yugioh",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/predaplant/",
+      "keyword": "predaplant yugioh deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/purrely/",
+      "keyword": "purrely deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/radiant-typhoon/",
+      "keyword": "radiant typhoon deck list",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/radiant-typhoon/",
+      "keyword": "radiant typhoon deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/radiant-typhoon/",
+      "keyword": "yugioh radiant typhoon deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/raidraptor/",
+      "keyword": "raidraptor deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/raidraptor/",
+      "keyword": "raidraptor yugioh deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/shining-sarcophagus/",
+      "keyword": "shining sarcophagus deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/shining-sarcophagus/",
+      "keyword": "yugioh shining sarcophagus deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/six-samurai/",
+      "keyword": "six samurai deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/six-samurai/",
+      "keyword": "deck six samurai",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/six-samurai/",
+      "keyword": "yugioh six samurai deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/six-samurai/",
+      "keyword": "yu gi oh deck six samurai",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/six-samurai/",
+      "keyword": "six samurai yugioh deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/six-samurai/",
+      "keyword": "yugioh deck six samurai",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/six-samurai/",
+      "keyword": "six samurai deck yugioh",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/six-samurai/",
+      "keyword": "six samurai deck 2025",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/sky-striker/",
+      "keyword": "sky striker deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/sky-striker/",
+      "keyword": "yugioh sky striker deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/sky-striker/",
+      "keyword": "sky striker deck 2026",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/sky-striker/",
+      "keyword": "sky striker yugioh deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/toon/",
+      "keyword": "yugioh toon deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/toon/",
+      "keyword": "toon deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/toon/",
+      "keyword": "deck toon",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/toon/",
+      "keyword": "toon decks",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/traptrix/",
+      "keyword": "traptrix deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/traptrix/",
+      "keyword": "yugioh deck traptrix",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/witchcrafter/",
+      "keyword": "witchcraft deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/witchcrafter/",
+      "keyword": "witchcrafter deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/yubel/",
+      "keyword": "yubel deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/yubel/",
+      "keyword": "yubel deck yugioh",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/yubel/",
+      "keyword": "yugioh deck yubel",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/yubel/",
+      "keyword": "yugioh yubel deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/yummy/",
+      "keyword": "yummy deck",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/yummy/",
+      "keyword": "yugioh yummy deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/yummy/",
+      "keyword": "yummy deck yugioh",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/yummy/",
+      "keyword": "yummy yu gi oh deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/yummy/",
+      "keyword": "yummy yugioh deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/yummy/",
+      "keyword": "pure yummy deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/zombie/",
+      "keyword": "deck zombie yugioh",
+      "role": "primary",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/zombie/",
+      "keyword": "yugioh zombie deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/zombie/",
+      "keyword": "zombie deck yugioh",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/zombie/",
+      "keyword": "zombie deck",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    },
+    {
+      "path": "/decks/zombie/",
+      "keyword": "deck zombie",
+      "role": "support",
+      "gate": "practice only; competitive or dated intent not certified"
+    }
+  ]
+}
