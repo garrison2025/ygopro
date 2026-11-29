@@ -34,3 +34,14 @@ export function rng(seed){let a=Number(seed)>>>0;return ()=>{a=(Math.imul(a,1664
 export function shuffled(ids,random=Math.random){const a=[...ids];for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 export function packs(pool,size,number,seed){if(!pool.length||!Number.isInteger(size)||size<1||size>20||!Number.isInteger(number)||number<1||number>100)throw Error("Choose a nonempty pool, 1–20 cards and 1–100 packs.");const random=rng(seed);return Array.from({length:number},()=>Array.from({length:size},()=>pool[Math.floor(random()*pool.length)]));}
 export function normalize(raw){const arr=Array.isArray(raw)?raw:raw.data;if(!Array.isArray(arr))throw Error("Expected a card array.");const seen=new Set();return arr.filter(c=>Number.isSafeInteger(+c.id)&&+c.id>0&&typeof c.name==="string"&&!seen.has(+c.id)&&(seen.add(+c.id),true)).map(c=>({id:+c.id,name:c.name,type:String(c.type||""),race:String(c.race||""),attribute:String(c.attribute||""),atk:Number.isFinite(c.atk)?c.atk:null,def:Number.isFinite(c.def)?c.def:null,level:Number.isFinite(c.level)?c.level:null,archetype:String(c.archetype||""),sets:(Array.isArray(c.card_sets)?c.card_sets:Array.isArray(c.sets)?c.sets:[]).filter(s=>s&&typeof(s.set_name||s.name)==="string").map(s=>({name:s.set_name||s.name,code:String(s.set_code||s.code||""),rarity:String(s.set_rarity||s.rarity||"")})),ban:c.banlist_info||c.ban||{}}));}
+
+// Exact-name imports only: never silently choose a near match or discard rows.
+export function parseNamedDeck(text,catalog){
+ const deck=emptyDeck(),invalid=[],byName=new Map(),key=s=>String(s).normalize("NFKC").trim().replaceAll("’","'").replace(/\s+/g," ").toLowerCase();
+ for(const c of catalog){const k=key(c.name),ids=byName.get(k)||new Set();ids.add(c.id);byName.set(k,ids);}
+ let zone=null;const input=String(text);if(input.length>100000)return {deck,invalid:["Input too long"]};
+ for(const [index,line] of input.split(/\r?\n/).entries()){const s=line.trim();if(!s)continue;const h=s.match(/^(?:[# !]*)(main|extra|side)(?:\s+deck)?(?:\s*[:–-]?\s*\(?\d+\)?)?\s*:?$/i);if(h){zone=h[1].toLowerCase();continue;}
+ const m=s.match(/^([1-9]\d?)\s*(?:[x×]\s*)?\s+(.+)$/i)||s.match(/^([1-9]\d?)[x×]\s*(.+)$/i);const ids=m?byName.get(key(m[2])):null,n=m?Number(m[1]):0;
+ if(!zone||!ids||ids.size!==1||n>3||deck[zone].length+n>500){invalid.push("Line "+(index+1)+": "+s.slice(0,160));continue;}deck[zone].push(...Array(n).fill([...ids][0]));
+ }return {deck,invalid};
+}
