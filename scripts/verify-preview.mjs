@@ -9,8 +9,17 @@ export async function auditPreview(origin,expected,request=fetch){
  await check("/build-info.json",(r,s)=>{require(r.status===200,"HTTP "+r.status);const j=JSON.parse(s);require(j.commit===expected,"commit mismatch: "+String(j.commit)+" expected "+expected);require(j.mode==="preview"&&j.routes===routes.length&&j.indexable===0,"unexpected release policy");});
  await check("/robots.txt",(r,s)=>{require(r.status===200,"HTTP "+r.status);require(/^Disallow:\s*\/\s*$/mi.test(s),"missing preview robots block");});
  await check("/sitemap.xml",(r,s)=>{require(r.status===404||r.status===410||(r.status===200&&!/<(?:urlset|sitemapindex)\b/i.test(s)),"preview exposes XML sitemap");});
- const paths=["/",...routes.map(x=>x.path)];
- for(let i=0;i<paths.length;i+=6)await Promise.all(paths.slice(i,i+6).map(path=>check(path,(r,s)=>{require(r.status===200,"HTTP "+r.status);require(/text\/html/i.test(r.headers.get("content-type")||""),"not HTML");require(/noindex/i.test(r.headers.get("x-robots-tag")||""),"missing noindex header");require(/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(s),"missing noindex meta");require(/<h1\b/i.test(s),"missing H1");require(!/<link\s+rel=["']canonical["']/i.test(s),"unexpected preview canonical");require(/frame-ancestors\s+'none'/i.test(r.headers.get("content-security-policy")||""),"missing frame protection");})));
+ const escape=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+ const pages=[{path:"/",heading:"All your card tools.<br><em>One workspace.</em>"},...routes.map(r=>({path:r.path,heading:escape(r.title)})),{path:"/about/",heading:"About Card Workshop"},{path:"/privacy/",heading:"Privacy"},{path:"/sources/",heading:"Data sources &amp; rights"}];
+ for(let i=0;i<pages.length;i+=6)await Promise.all(pages.slice(i,i+6).map(({path,heading})=>check(path,(r,s)=>{
+ require(r.status===200,"HTTP "+r.status);require(/text\/html/i.test(r.headers.get("content-type")||""),"not HTML");
+ require(/noindex/i.test(r.headers.get("x-robots-tag")||""),"missing noindex header");require(/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(s),"missing noindex meta");
+ require(s.includes("<h1>"+heading+"</h1>"),"wrong page identity or fallback");require(!/<link\s+rel=["']canonical["']/i.test(s),"unexpected preview canonical");
+ const csp=Object.fromEntries((r.headers.get("content-security-policy")||"").split(";").map(v=>v.trim()).filter(Boolean).map(v=>{const [k,...values]=v.split(/\s+/);return [k,values.join(" ")];}));
+ for(const [k,v] of Object.entries({"default-src":"'self'","script-src":"'self'","connect-src":"'self'","style-src":"'self'","object-src":"'none'","base-uri":"'none'","frame-ancestors":"'none'","form-action":"'none'"}))require(csp[k]===v,"unsafe or missing CSP "+k);
+ require((r.headers.get("x-content-type-options")||"").toLowerCase()==="nosniff","missing nosniff");require(r.headers.get("referrer-policy")==="strict-origin-when-cross-origin","unexpected referrer policy");
+ const scripts=[...s.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)].map(x=>x[0]);require(scripts.length===1&&scripts[0]==='<script type="module" src="/assets/app.mjs"></script>',"unexpected script in preview");
+ })));
  return {origin,expected,passed:results.filter(x=>x.ok).length,total:results.length,results};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){try{const result=await auditPreview(process.argv[2],process.argv[3]);console.log(JSON.stringify(result,null,2));if(result.passed!==result.total)process.exitCode=1;}catch(e){console.error(e.message);process.exitCode=1;}}
