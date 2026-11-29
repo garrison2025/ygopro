@@ -27,6 +27,7 @@ snapshot.cards=normalize(snapshot.cards);snapshot.normalizedSchema=1;await write
 const formatSnapshot=JSON.parse(await readFile(out+"/data/formats.json","utf8"));
 try{const edison=JSON.parse(await readFile("data/edison.json","utf8"));formatSnapshot.formats.Edison=edison;await writeFile(out+"/data/formats.json",JSON.stringify(formatSnapshot));}catch(err){if(err.code!=="ENOENT")throw err;}
 try{const md=JSON.parse(await readFile("data/master-duel.json","utf8"));Object.assign(formatSnapshot.formats["Master Duel"],md);await writeFile(out+"/data/formats.json",JSON.stringify(formatSnapshot));}catch(err){if(err.code!=="ENOENT")throw err;}
+const dlRules=JSON.parse(await readFile("data/duel-links-rules.json","utf8"));Object.assign(formatSnapshot.formats["Duel Links"],dlRules);
 const mdRarity=JSON.parse(await readFile("data/master-duel-rarity.json","utf8"));formatSnapshot.formats["Master Duel"].rarities=mdRarity;
 for(const [name,data] of Object.entries(formatSnapshot.formats||{})){const path=formatPath(name);if(path)await writeFile(out+path,JSON.stringify(data));}
 await cp("data/regional-rules.json",out+"/data/regional-rules.json");
