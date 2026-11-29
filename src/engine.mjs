@@ -12,12 +12,25 @@ export function parseYDK(text){
 }
 export const exportYDK=d=>"#created by Card Workshop\n#main\n"+d.main.join("\n")+"\n#extra\n"+d.extra.join("\n")+"\n!side\n"+d.side.join("\n")+"\n";
 export function counts(ids){const m=new Map();for(const id of ids)m.set(id,(m.get(id)||0)+1);return m;}
+// Construction identities only: conditional name-changing effects do not merge identities.
+const constructionNames=new Map([
+ ...["Harpie Lady 1","Harpie Lady 2","Harpie Lady 3","Cyber Harpie Lady"].map(n=>[n.toLowerCase(),"harpie lady"]),
+ ...["A Legendary Ocean","Lemuria, the Forgotten City","Pacifis, the Phantasm City","Magellanica, the Deep Sea City"].map(n=>[n.toLowerCase(),"umi"])
+]);
+export function constructionKey(card,id){const name=typeof card?.name==="string"?card.name.trim().toLowerCase():"";return name?"name:"+(constructionNames.get(name)||name):"id:"+id;}
+export function constructionCounts(ids,cards){const m=new Map();for(const id of ids){const key=constructionKey(cards.get(id),id);m.set(key,(m.get(key)||0)+1);}return m;}
+export function constructionGroups(ids,cards){
+ const used=constructionCounts(ids,cards),members=new Map();
+ if(used.size)for(const [id,c] of cards){const key=constructionKey(c,id);if(used.has(key)){const a=members.get(key)||[];a.push([id,c]);members.set(key,a);}}
+ return [...used].map(([key,n])=>({key,n,members:members.get(key)||[],name:key.startsWith("name:")?key.slice(5):"#"+key.slice(3)}));
+}
 export const isExtra=c=>/Fusion|Synchro|Xyz|Link/i.test(c.type||"");
 export function structuralCheck(d,cards,format="TCG"){
  const issues=[],unknown=[];const goat=format==="GOAT",min=format==="Duel Links"?20:40,max=goat?Infinity:format==="Duel Links"?30:60;
  if(d.main.length<min||d.main.length>max)issues.push(goat?"Main Deck requires at least 40 cards.":"Main Deck size outside "+min+"–"+max+".");
  if(goat){if(d.side.length!==0&&d.side.length!==15)issues.push("GOAT Side Deck must be empty or exactly 15 cards.");}else if(d.extra.length>15||d.side.length>15)issues.push("Extra/Side Deck exceeds 15 (generic check only).");
- for(const [id,n] of counts(zones.flatMap(z=>d[z]))){const c=cards.get(id);if(n>3)issues.push("More than three copies of #"+id+".");if(!c)unknown.push(id);if(format==="Genesys"&&c&&/Link|Pendulum/i.test(c.type))issues.push(c.name+" is excluded by the baseline Genesys rules; verify current rules.");}
+ for(const [id,n] of counts(zones.flatMap(z=>d[z]))){const c=cards.get(id);if(c&&/Token|Skill Card/i.test(c.type))issues.push(c.name+" cannot be included as a normal deck card.");if(!c)unknown.push(id);if(format==="Genesys"&&c&&/Link|Pendulum/i.test(c.type))issues.push(c.name+" is excluded by the baseline Genesys rules; verify current rules.");}
+ for(const [key,n] of constructionCounts(zones.flatMap(z=>d[z]),cards))if(n>3)issues.push("More than three copies of "+(key.startsWith("name:")?key.slice(5):"#"+key.slice(3))+" (combined deck sections).");
  for(const z of ["main","extra"])for(const id of d[z]){const c=cards.get(id);if(c&&(isExtra(c)!==(z==="extra")||(goat&&z==="extra"&&!/Fusion/i.test(c.type))))issues.push(c.name+" is in the wrong deck section.");}
  return {issues:[...new Set(issues)],unknown,complete:false};
 }
