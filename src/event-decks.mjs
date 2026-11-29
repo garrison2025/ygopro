@@ -92,6 +92,7 @@ Side Deck:
 // Verified official English names versus legacy YGOPRODeck names.
 // Apply only to dated tournament references, never fuzzy-match user input.
 export const eventNameAliases=Object.freeze({
+ "El Shaddoll Meshachrer":{legacy:"El Shaddoll Meshahrail",official:"https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=22207&ope=2&request_locale=en",catalog:"https://ygoprodeck.com/card/el-shaddoll-meshahrail-15398/"},
  "Arrow of Regulus":{legacy:"Regulus' Arrow",official:"https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=22322&ope=2&request_locale=en",catalog:"https://ygoprodeck.com/card/regulus-arrow-15414/"},
  "Empire of Endymion":{legacy:"Endymion Empire",official:"https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=22321&ope=2&request_locale=en",catalog:"https://ygoprodeck.com/card/endymion-empire-15416"}
 });
