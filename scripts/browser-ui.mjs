@@ -50,7 +50,7 @@ try{
  await go("/decks/");await page.locator(".directory-entry").first().waitFor();assert.equal(await page.locator(".directory-entry small").count(),40);
  // Final scope checks: preserve existing shared deck after isolated workflows.
  const savedBefore=await page.evaluate(()=>localStorage.getItem("cw:deck"));
- await go("/decks/");await page.locator("#event-directory").waitFor({state:"attached"});assert.equal(await page.locator("#event-directory ul a").count(),10);
+ await go("/decks/");await page.locator("#event-directory").waitFor({state:"attached"});assert.equal(await page.locator("#event-directory ul a").count(),12);
  // Verify complete historical lists are actually usable, with format-aware routing and export.
  for(const [scope,main,format] of [["radiant-typhoon",40,"TCG"],["hero",40,"Genesys"],["hecahands",41,"Genesys"],["branded",41,"TCG"],["dracotail",40,"TCG"],["artmage",42,"TCG"],["doomz",40,"TCG"]]){
    await go("/decks/"+scope+"/");await page.locator("#load-event").waitFor({state:"attached"});
@@ -111,6 +111,8 @@ try{
  await go("/card-sets/legendary-modern-decks-2026/");await page.locator("#product-recipes > summary").click();assert.equal(await page.locator("#product-recipes h3").count(),2);const recipeButtons=page.locator("[data-recipe-download]");if(await recipeButtons.count()){const downloadRecipe=page.waitForEvent("download");await recipeButtons.first().click();assert.ok((await downloadRecipe).suggestedFilename().endsWith(".ydk"));await page.locator('#product-recipes a[href^="/deck-builder/#"]').first().click();await page.locator("#share-text").waitFor({state:"attached"});assert.ok((await page.locator("#share-text").inputValue()).startsWith("ydke://"));}
 
  await go("/goat-deck-builder/");await page.locator("#ydk-file").setInputFiles({name:"historic.ydk",mimeType:"text/plain",buffer:Buffer.from("#main\n"+mainCards[0].id+"\n#extra\n!side\n")});await page.waitForFunction(()=>document.querySelector("#msg").textContent.includes("File ready: 1 / 0 / 0"));await page.locator("#import").click();assert.ok((await page.locator("#msg").textContent()).includes("Imported 1 cards"));assert.ok((await page.locator("#checks").textContent()).includes("at least 40"));
+
+ await go("/decks/");for(const format of ["GOAT","Edison"]){await go("/decks/");await page.locator("#directory-type").selectOption(format);assert.equal(await page.locator("#list a").count(),1);await page.locator("#list a").click();await page.locator("#load-event").waitFor();const d=page.waitForEvent("download");await page.locator("#export-event").click();assert.ok((await d).suggestedFilename().endsWith(".ydk"));page.once("dialog",d=>d.accept());await page.locator("#load-event").click();assert.ok((await page.locator("#checks").textContent()).includes("40 main · 15 extra · 15 side"));}
  const {routes}=await import("../src/routes.mjs");const {dataPaths}=await import("../src/data-plan.mjs");const routeResults=[];let requestedData=[];page.on("request",r=>{const p=new URL(r.url()).pathname;if(p.startsWith("/data/"))requestedData.push(p);});
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   await page.setViewportSize(viewport);
