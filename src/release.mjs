@@ -1,10 +1,13 @@
 export function releasePolicy(raw,paths,requestedMode="preview"){
  if(!["preview","production"].includes(requestedMode))throw Error("Unknown release mode");
- if(requestedMode==="preview")return {mode:"preview",origin:null,index:new Set()};
+ if(requestedMode==="preview")return {mode:"preview",origin:null,index:new Set(),contact:null};
  if(raw.mode!=="production"||!raw.productionOrigin||!Array.isArray(raw.approvedIndexPaths)||!raw.approvedIndexPaths.length)throw Error("Production blocked: explicit reviewed release policy required");
  const u=new URL(raw.productionOrigin);if(u.protocol!=="https:"||u.origin!==raw.productionOrigin||u.username||u.password||u.hostname.endsWith(".pages.dev")||u.hostname==="localhost"||!u.hostname.includes("."))throw Error("Use an approved HTTPS custom origin");
  const index=new Set(raw.approvedIndexPaths);if(index.size!==raw.approvedIndexPaths.length||[...index].some(p=>!paths.includes(p)))throw Error("Invalid approved index routes");
- return {mode:"production",origin:u.origin,index};
+ const contact=raw.contactEmail;
+ if(typeof contact!=="string"||contact.length>254||!(/^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(contact)))throw Error("Production blocked: valid public contact email required");
+ if(raw.sourceReview!=="operator-reviewed"||typeof raw.approvalNote!=="string"||!raw.approvalNote.trim())throw Error("Production blocked: record source reuse review and release decision");
+ return {mode:"production",origin:u.origin,index,contact};
 }
 export function seoHead(policy,path,title,description){
  const e=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
