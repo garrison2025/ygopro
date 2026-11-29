@@ -1,5 +1,7 @@
 name: Deployed Pages preview audit
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - 'scripts/verify-preview.mjs'
@@ -13,10 +15,13 @@ on:
         type: string
 permissions:
   contents: read
+concurrency:
+  group: preview-audit-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   deployed-preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,5 +29,5 @@ jobs:
           node-version: '22'
       - name: Probe publicly deployed preview (not the PR build)
         env:
-          EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || inputs.expected_sha }}
-        run: node scripts/verify-preview.mjs https://ygopro.pages.dev "$EXPECTED_SHA"
+          EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event_name == 'push' && github.sha || inputs.expected_sha }}
+        run: node scripts/wait-preview.mjs https://ygopro.pages.dev "$EXPECTED_SHA"
