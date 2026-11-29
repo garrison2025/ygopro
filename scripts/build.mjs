@@ -20,7 +20,7 @@ const policy=releasePolicy(JSON.parse(await readFile("release-policy.json","utf8
 if(process.env.RELEASE_POLICY_FILE)throw Error("External release policy overrides are not supported");
 const out="dist";
 await rm(out,{recursive:true,force:true});await mkdir(out+"/assets",{recursive:true});
-for(const f of ["app.mjs","engine.mjs","routes.mjs","rules.mjs","catalog.mjs","playtest.mjs","analysis-tools.mjs","starters.mjs","event-decks.mjs","competitive-references.mjs","historical.mjs","digital-rules.mjs","collection.mjs","artwork.mjs","data-plan.mjs","versioned-data.mjs","points-workspace.mjs","tool-depth.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
+for(const f of ["app.mjs","catalog-worker.mjs","engine.mjs","routes.mjs","rules.mjs","catalog.mjs","playtest.mjs","analysis-tools.mjs","starters.mjs","event-decks.mjs","competitive-references.mjs","historical.mjs","digital-rules.mjs","collection.mjs","artwork.mjs","data-plan.mjs","versioned-data.mjs","points-workspace.mjs","tool-depth.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
 // Keep the stable public entry URL; static home/trust pages never load the workspace module graph.
 await cp("src/app.mjs",out+"/assets/workspace.mjs");
 await writeFile(out+"/assets/app.mjs",'if(document.querySelector("#app"))import("./workspace.mjs").catch(e=>{document.querySelector("#app").textContent="Unable to initialize: "+e.message;});\n');
