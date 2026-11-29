@@ -1,0 +1,2 @@
+# V2 research inputs
+Extracted from the user-approved V2 page SEO CSV and two mapping CSVs; spreadsheet extractor adds an index column. Internal research only; not copied into dist. Historical Semrush estimates, not predicted traffic. Planned descriptions are retained but preview metadata intentionally does not promise unverified features. Noindex stays active until actual readiness and canonical origin review.
