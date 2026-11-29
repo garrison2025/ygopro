@@ -35,6 +35,19 @@ try{
  await go("/decks/");await page.locator(".directory-entry").first().waitFor();assert.equal(await page.locator(".directory-entry small").count(),40);
  // Final scope checks: preserve existing shared deck after isolated workflows.
  const savedBefore=await page.evaluate(()=>localStorage.getItem("cw:deck"));
+ // Verify complete historical lists are actually usable, with format-aware routing and export.
+ for(const [scope,main,format] of [["radiant-typhoon",40,"TCG"],["hero",40,"Genesys"],["hecahands",41,"Genesys"],["branded",41,"TCG"]]){
+   await go("/decks/"+scope+"/");await page.locator("#load-event").waitFor({state:"attached"});
+   await page.locator("#load-event").evaluate(el=>el.closest("details").open=true);
+   const exported=page.waitForEvent("download");await page.locator("#export-event").click();
+   const file=await exported;assert.ok(file.suggestedFilename().startsWith(scope+"-"+format.toLowerCase()+"-"));
+   page.once("dialog",d=>d.accept());await page.locator("#load-event").click();
+   if(format==="Genesys"){await page.waitForURL("**/genesys-deck-builder/");await page.locator("#point-cap").waitFor();}
+   await page.locator("#deck [data-zone=main] h3").waitFor();assert.ok((await page.locator("#deck [data-zone=main] h3").textContent()).includes(String(main)));
+   assert.ok((await page.locator("#deck [data-zone=extra] h3").textContent()).includes("15"));assert.ok((await page.locator("#deck [data-zone=side] h3").textContent()).includes("15"));
+ }
+ await page.evaluate(v=>{if(v===null)localStorage.removeItem("cw:deck");else localStorage.setItem("cw:deck",v);},savedBefore);
+
  await go("/card-maker/");await page.locator("#maker-save").waitFor();await page.locator("#name").fill("Local Project Test");await page.locator("#category").selectOption("Token");await page.locator("#card-level").fill("7");await page.locator("#maker-save").click();await page.locator("#name").fill("Changed");await page.locator("#maker-load").click();assert.equal(await page.locator("#name").inputValue(),"Local Project Test");assert.equal(await page.locator("#category").inputValue(),"Token");assert.equal(await page.locator("#card-level").inputValue(),"7");
  await go("/banlist-maker/");await page.locator("#rule-id").waitFor();await page.locator("#rule-id").fill(String(mainCards[0].id));await page.locator("#custom-status").selectOption("Forbidden");await page.locator("#add-rule").click();await page.locator("#activate-custom").click();assert.ok((await page.locator("#rule-msg").textContent()).includes("Saved"));await page.locator("#rule-diff").check();assert.ok((await page.locator("#banrows").textContent()).includes("Unknown → Forbidden"));
  await go("/deck-builder/");await page.locator("#custom-check").waitFor();await page.locator("#custom-check").check();assert.ok((await page.locator("#custom-result").textContent()).includes("Custom rules"));await page.locator("#owned-only").check();await page.locator("#owned-only").uncheck();
