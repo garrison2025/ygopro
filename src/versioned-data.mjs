@@ -5,7 +5,7 @@ export function validateSnapshot(raw,format,known){
  if(!raw||raw.format!==format||!regionOptions(format).includes(raw.region)||!validEffectiveDate(raw.effective)||!Array.isArray(raw.rows)||!raw.rows.length||raw.rows.length>30000)throw Error("Expected matching format, supported region, valid effective date and complete rows.");
  const statuses=format==="Duel Links"?["Forbidden","Limited 1","Limited 2","Limited 3","Unrestricted"]:["Forbidden","Limited","Semi-Limited","Unrestricted"];const seen=new Set();
  const rows=raw.rows.map(x=>{if(!x||!Number.isSafeInteger(x.id)||x.id<=0||seen.has(x.id)||known&&!known.has(x.id))throw Error("Unknown or duplicate card ID: "+x?.id);seen.add(x.id);if(format==="Genesys"){if(!Number.isSafeInteger(x.points)||x.points<0)throw Error("Invalid point value");return {id:x.id,points:x.points};}if(!statuses.includes(x.status))throw Error("Invalid restriction status");return {id:x.id,status:x.status};});
- return {format,region:raw.region,effective:raw.effective,rows,source:"User-provided snapshot",completeClaim:raw.complete===true};
+ return {format,region:raw.region,effective:raw.effective,rows,source:"User-provided snapshot",completeClaim:raw.complete===true||raw.completeClaim===true};
 }
 export const snapshotKey=s=>s.format+"|"+s.region+"|"+s.effective;
 export function insertSnapshot(archive,s){if(archive.some(x=>snapshotKey(x)===snapshotKey(s)))throw Error("This dated version already exists; historical records are not overwritten.");if(archive.length>=30)throw Error("Local archive limit reached; export existing versions before adding more.");return [...archive,s].sort((a,b)=>b.effective.localeCompare(a.effective));}
