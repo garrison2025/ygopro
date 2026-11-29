@@ -35,3 +35,8 @@ console.log("Public factual catalog / artwork policy audit passed:",data.cards.l
 const {catalogDirectory}=await import("../src/catalog.mjs");const directory=JSON.parse(await readFile("dist/data/directory-index.json","utf8"));assert.deepEqual(directory,catalogDirectory(data.cards));assert.ok(directory.archetypes.length>40&&directory.sets.length>15);
 for(const [path,n] of [["archetypes",directory.archetypes.length],["card-sets",directory.sets.length]]){const html=await readFile("dist/"+path+"/index.html","utf8");assert.ok(html.includes(n+" distinct "));}
 console.log("Full recorded directory coverage",JSON.stringify({archetypes:directory.archetypes.length,sets:directory.sets.length}));
+
+const pointCards=JSON.parse(await readFile("dist/data/point-cards.json","utf8"));
+assert.deepEqual(pointCards,{normalizedSchema:1,cards:data.cards.map(({id,name,type})=>({id,name,type}))});
+assert.ok((await stat("dist/data/point-cards.json")).size<(await stat("dist/data/cards.json")).size/4,"Point-card shard must remain below 25% of full catalog");
+console.log("Genesys identity shard verified",pointCards.cards.length,"cards;",(await stat("dist/data/point-cards.json")).size,"bytes versus",(await stat("dist/data/cards.json")).size,"bytes");
