@@ -36,3 +36,26 @@ export function digitalCheck(deck,cards,format,pool,today=new Date().toISOString
 
 // Paste exact English names under restriction group headings; unknown and duplicate IDs fail closed.
 export function parseNamedRestrictions(text,catalog,format,effective){const allowed=format==="Duel Links"?["Forbidden","Limited 1","Limited 2","Limited 3"]:["Forbidden","Limited","Semi-Limited"];const norm=s=>s.normalize("NFKC").trim().replaceAll("’","'").replace(/\s+/g," ").toLowerCase();const names=new Map();for(const c of catalog){const k=norm(c.name),ids=names.get(k)||new Set();ids.add(c.id);names.set(k,ids);}const rows=[],bad=[];let status=null;if(typeof text!=="string"||text.length>250000)throw Error("Text too long.");for(const [i,line] of text.split(/\r?\n/).entries()){const s=line.trim();if(!s)continue;const h=allowed.find(x=>norm(x)===norm(s.replace(/:$/,"")));if(h){status=h;continue;}const ids=names.get(norm(s));if(!status||!ids||ids.size!==1){bad.push("Line "+(i+1)+": "+s.slice(0,100));continue;}rows.push({id:[...ids][0],status});}if(bad.length)throw Error("Unmatched names or missing headings: "+bad.slice(0,5).join(" · "));return parseDigitalList({format,effective,rows},format);}
+
+ // Selected construction-only checks from dated community skill reference pages. No duel effects simulated.
+export const skillProfiles=Object.freeze([
+ {id:"balance",name:"Balance",source:"https://www.duellinksmeta.com/skills/Balance",description:"At least six Main Deck cards of each of Monster, Spell and Trap."},
+ {id:"starter-hand",name:"Starter Hand",source:"https://www.duellinksmeta.com/skills/Starter%20Hand",description:"More Main Deck monsters than spells and traps combined; one each of the four Hand monsters; Xyz-only Extra Deck."},
+ {id:"gathering",name:"Gathering of Cards",source:"https://www.duellinksmeta.com/skills/Gathering%20of%20Cards",description:"At least ten LIGHT Warrior monsters in Main Deck."}
+]);
+export function skillCheck(deck,cards,key){
+ const profile=skillProfiles.find(x=>x.id===key);if(!profile)return {status:"not-selected",issues:[],unknown:0};
+ const main=deck.main.map(id=>cards.get(id)),extra=deck.extra.map(id=>cards.get(id));
+ const type=c=>/Monster/i.test(c?.type||"")?"Monster":/Spell Card/i.test(c?.type||"")?"Spell":/Trap Card/i.test(c?.type||"")?"Trap":null;
+ const unknownMain=main.filter(c=>!type(c)).length,unknownExtra=extra.filter(c=>!c?.type).length,issues=[],uncertain=[];
+ const count=t=>main.filter(c=>type(c)===t).length;
+ function min(label,n,required,unknown){if(n<required){const msg=label+": "+n+"/"+required;if(n+unknown<required)issues.push(msg);else uncertain.push(msg+" (unknown records may affect result)");}}
+ if(key==="balance")for(const t of ["Monster","Spell","Trap"])min(t,count(t),6,unknownMain);
+ if(key==="starter-hand"){
+  min("Main Deck monster majority",count("Monster"),Math.floor(main.length/2)+1,unknownMain);
+  for(const name of ["Magic Hand","Fire Hand","Ice Hand","Prominence Hand"])min(name,main.filter(c=>c?.name===name).length,1,unknownMain);
+  for(const c of extra)if(c?.type&&!/Xyz Monster/i.test(c.type))issues.push(c.name+": Extra Deck must contain only Xyz monsters.");
+ }
+ if(key==="gathering"){const known=main.filter(c=>type(c)==="Monster"&&c.attribute==="LIGHT"&&c.race==="Warrior").length,unknown=main.filter(c=>!type(c)||type(c)==="Monster"&&(!c.attribute||!c.race)).length;min("LIGHT Warrior monsters",known,10,unknown);if(unknown)uncertain.push("Some monster attributes or types are unknown.");}
+ return {status:issues.length?"not-met":uncertain.length||unknownMain||(key==="starter-hand"&&unknownExtra)?"unknown":"met",issues,uncertain,unknown:unknownMain+unknownExtra,profile};
+}
