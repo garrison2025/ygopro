@@ -245,7 +245,7 @@ async function init(){
  if(!root)return;
  const {kind,scope}=root.dataset,plan=dataPlan(kind,scope);
  const tasks=[];
- if(plan.cards)tasks.push((async()=>{try{const response=await fetch("/data/cards.json");if(!response.ok)throw Error("Catalog unavailable");const data=await response.json();selectCatalog(data,data.cards?.length?"Bundled API snapshot (unreviewed)":"No catalog bundled — import or run data sync");}catch{source="Catalog unavailable — import local data";}})());
+ if(plan.cards)tasks.push((async()=>{try{const response=await fetch(plan.cardPath);if(!response.ok)throw Error("Catalog unavailable");const data=await response.json();selectCatalog(data,data.cards?.length?"Bundled API snapshot (unreviewed)":"No catalog bundled — import or run data sync");}catch{source="Catalog unavailable — import local data";}})());
  if(plan.format)tasks.push((async()=>{try{const response=await fetch(formatPath(plan.format));if(!response.ok)throw Error("Format unavailable");const data=await response.json();if(data&&Array.isArray(data.ids))formatData.formats[plan.format]=data;}catch{}})());
  if(plan.ruleArchive)tasks.push((async()=>{try{const response=await fetch("/data/regional-rules.json");if(response.ok){const x=await response.json();if(x.schema===1&&Array.isArray(x.snapshots))regionalRules=x.snapshots.filter(s=>s.ready&&s.referenceOnly&&s.rows?.length===s.sourceRows);}}catch{}})());
  if(plan.directoryIndex)tasks.push((async()=>{try{const response=await fetch("/data/directory-index.json");if(response.ok){const data=await response.json();if(data.schema===1&&Array.isArray(data.archetypes)&&Array.isArray(data.sets))directoryIndex=data;}}catch{}})());
