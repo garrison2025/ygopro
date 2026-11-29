@@ -1735,7 +1735,7 @@
       "path": "/card-sets/legendary-modern-decks-2026/",
       "role": "primary",
       "coverage": "data-limited",
-      "evidence": "Official product facts, base and bonus card lists, three publisher strategy guides; individual sealed recipe quantities not reconciled; two source-linked candidate base deck recipes with exact catalog reconciliation and export gate; X-Saber quantity conflict unresolved.",
+      "evidence": "Official product facts, base and bonus card lists, three publisher strategy guides; individual sealed recipe quantities not reconciled; three source-linked community base recipes with exact catalog reconciliation and export gate; X-Saber full 40/15 list matches official total, not certified sealed inventory. Three product recipe references now included, with exact-ID export gate.",
       "limitation": "Separate preconstructed deck contents not fully reconciled",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "Existing-page task evidence strengthened; preserve original intent classification and exact keyword map"
@@ -1745,7 +1745,7 @@
       "path": "/card-sets/legendary-modern-decks-2026/",
       "role": "support",
       "coverage": "set-checklist",
-      "evidence": "Official product facts, base and bonus card lists, three publisher strategy guides; individual sealed recipe quantities not reconciled; two source-linked candidate base deck recipes with exact catalog reconciliation and export gate; X-Saber quantity conflict unresolved.",
+      "evidence": "Official product facts, base and bonus card lists, three publisher strategy guides; individual sealed recipe quantities not reconciled; three source-linked community base recipes with exact catalog reconciliation and export gate; X-Saber full 40/15 list matches official total, not certified sealed inventory. Three product recipe references now included, with exact-ID export gate.",
       "limitation": "Not a complete region/edition print census",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "Existing-page task evidence strengthened; preserve original intent classification and exact keyword map"
@@ -3291,5 +3291,5 @@
       "optimization": "practice list; avoid current meta claim"
     }
   ],
-  "note": "Content evidence refreshed against final-depth branch; 328 exact original entries and classifications retained. Optimization decisions are not US Google ranking measurements. See final-search-intent-evidence.md and final-feature-acceptance.md. Directory and observed official restriction view updated; original classifications deliberately retained pending current US SERP and complete data verification. Generator constraints and actionable assessment enhanced; no classification or SERP claim changed. Tournament directory direct loading and deferred search alias indexing implemented; full historical references remain data-limited. Digital Skill construction subset and two source-linked base product recipes added; no claim of full in-game data or independent ranking."
+  "note": "Content evidence refreshed against final-depth branch; 328 exact original entries and classifications retained. Optimization decisions are not US Google ranking measurements. See final-search-intent-evidence.md and final-feature-acceptance.md. Directory and observed official restriction view updated; original classifications deliberately retained pending current US SERP and complete data verification. Generator constraints and actionable assessment enhanced; no classification or SERP claim changed. Tournament directory direct loading and deferred search alias indexing implemented; full historical references remain data-limited. Digital Skill construction subset and two source-linked base product recipes added; no claim of full in-game data or independent ranking. X-Saber community 40/15 recipe added; Neuron user list is not publisher certification."
 }
