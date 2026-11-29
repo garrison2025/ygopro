@@ -8,3 +8,14 @@ export function checklistCSV(rows,cards,owned={}){
  return [["Card ID","Name","Printing code","Rarity","Owned"],...rows.map(x=>[x.id,cards.get(x.id)?.name||"#"+x.id,x.code,x.rarity,owned[x.id]===true?"Yes":"No"])].map(row=>row.map(cell).join(",")).join("\r\n")+"\r\n";
 }
 export function selectPrints(card,key=""){return card.sets.filter(s=>!key||setKey(s.name)===key);}
+
+ // North American official product pages; pack shape is not a probability table.
+const products=Object.freeze({
+ "justice-hunters":{kind:"booster",size:7,shape:"6 Rare cards and 1 foil card",source:"https://www.yugioh-card.com/en/products/jush/"},
+ "phantom-revenge":{kind:"booster",size:7,shape:"6 Rare cards and 1 foil card",source:"https://www.yugioh-card.com/en/products/phre/"},
+ "legendary-arc-v-decks":{kind:"preconstructed",shape:"Three ready-to-play decks; each has 55 base cards",source:"https://www.yugioh-card.com/en/products/lavd/"},
+ "legendary-modern-decks-2026":{kind:"preconstructed",shape:"Three ready-to-play decks; each has 55 base cards plus a bonus card",source:"https://www.yugioh-card.com/en/products/l26d/"},
+ "the-chronicles-deck-spirit-charmers-all-foil-edition":{kind:"preconstructed",shape:"50 base cards and one bonus foil card",source:"https://www.yugioh-card.com/en/products/ch02/"}
+});
+export function productInfo(key){return Object.hasOwn(products,key)?products[key]:null;}
+export function canSimulateProduct(key){return productInfo(key)?.kind!=="preconstructed";}
