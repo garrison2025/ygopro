@@ -2,6 +2,7 @@ import {mkdir,writeFile,readFile,cp,rm,readdir,stat} from "node:fs/promises";
 import {routes} from "../src/routes.mjs";
 import {header,rail,home,pageHeading} from "../src/shell.mjs";
 import {generateStarters} from "../src/starters.mjs";
+import {catalogDirectory} from "../src/catalog.mjs";
 import {pageContent,contentHTML,staticDirectory} from "../src/page-content.mjs";
 import {releasePolicy,seoHead,sitemap,structuredData} from "../src/release.mjs";
 import {formatPath,dataPaths} from "../src/data-plan.mjs";
@@ -46,13 +47,14 @@ const dlRules=JSON.parse(await readFile("data/duel-links-rules.json","utf8"));Ob
 const mdRarity=JSON.parse(await readFile("data/master-duel-rarity.json","utf8"));formatSnapshot.formats["Master Duel"].rarities=mdRarity;
 for(const [name,data] of Object.entries(formatSnapshot.formats||{})){const path=formatPath(name);if(path)await writeFile(out+path,JSON.stringify(data));}
 await cp("data/regional-rules.json",out+"/data/regional-rules.json");
+const directoryIndex=catalogDirectory(snapshot.cards);await writeFile(out+"/data/directory-index.json",JSON.stringify(directoryIndex));
 const starters=generateStarters(snapshot.cards,formatSnapshot);
 await writeFile(out+"/data/starters.json",JSON.stringify({schema:1,starters}));
 console.log("Practice deck coverage",starters.filter(x=>x.ready).length+"/"+starters.length, "unavailable",JSON.stringify(starters.filter(x=>!x.ready).map(x=>x.scope)));
 if(snapshot.cards.length&&formatSnapshot.formats?.TCG&&starters.some(x=>!x.ready))throw Error("Practice deck generation incomplete");
 const stats={formats:Object.keys(formatSnapshot.formats||{}).length,cards:snapshot.cards.length,sets:new Set(snapshot.cards.flatMap(c=>c.sets.map(s=>s.name))).size};
 const links=rs=>rs.map(r=>'<a class="tool-link" href="'+e(r.path)+'">'+e(r.title)+'</a>').join("");
-const context={cards:snapshot.cards,byId:new Map(snapshot.cards.map(c=>[c.id,c])),starters};
+const context={cards:snapshot.cards,byId:new Map(snapshot.cards.map(c=>[c.id,c])),starters,directoryIndex};
 
 const contactHTML=policy.contact?'<p>Contact: <a href="mailto:'+e(policy.contact)+'">'+e(policy.contact)+'</a></p>':'<p>Public contact details will be provided with the formal release.</p>';
 function body(r){
@@ -78,6 +80,6 @@ await writeFile(out+"/build-info.json",JSON.stringify({commit:sha,mode:policy.mo
 await writeFile(out+"/_headers","/*\n"+(policy.mode==="preview"?"  X-Robots-Tag: noindex, nofollow\n":"")+"  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'\n");
 await writeFile(out+"/404.html",'<!doctype html><html lang="en"><title>Not found</title><h1>Page not found</h1><a href="/">Home</a></html>');
 const manifest=await writeReleaseManifest(out,sha);console.log("Release manifest",JSON.stringify({commit:sha,files:manifest.files,rawBytes:manifest.rawBytes,maxFileBytes:manifest.maxFileBytes,workspaceGzipBytes:manifest.entries.find(x=>x.path==="/assets/workspace.mjs")?.gzipBytes}));
-let files=0;async function walk(dir){for(const f of await readdir(dir)){const p=dir+"/"+f,s=await stat(p);if(s.isDirectory())await walk(p);else{files++;if(/\.(?:png|jpe?g|webp|gif|avif|svg|bmp|ico)$/i.test(f))throw Error("Unreviewed image asset in public distribution: "+p);if(s.size>20*1024*1024)throw Error("File budget exceeded: "+p);}}}await walk(out);if(files>15000)throw Error("File count budget exceeded");const sizes=Object.fromEntries(await Promise.all(["/data/cards.json","/data/formats.json","/data/starters.json","/data/regional-rules.json",...Object.keys(formatSnapshot.formats||{}).map(formatPath).filter(Boolean)].map(async p=>[p,(await stat(out+p)).size])));
+let files=0;async function walk(dir){for(const f of await readdir(dir)){const p=dir+"/"+f,s=await stat(p);if(s.isDirectory())await walk(p);else{files++;if(/\.(?:png|jpe?g|webp|gif|avif|svg|bmp|ico)$/i.test(f))throw Error("Unreviewed image asset in public distribution: "+p);if(s.size>20*1024*1024)throw Error("File budget exceeded: "+p);}}}await walk(out);if(files>15000)throw Error("File count budget exceeded");const sizes=Object.fromEntries(await Promise.all(["/data/cards.json","/data/formats.json","/data/starters.json","/data/regional-rules.json","/data/directory-index.json",...Object.keys(formatSnapshot.formats||{}).map(formatPath).filter(Boolean)].map(async p=>[p,(await stat(out+p)).size])));
 const loadReport=routes.map(r=>{const paths=dataPaths(r.kind,r.scope);const previous=sizes["/data/cards.json"]+sizes["/data/formats.json"]+(["decks","archetypes"].includes(r.kind)?sizes["/data/starters.json"]:0);return {path:r.path,files:paths,previousRawBytes:previous,rawBytes:paths.reduce((n,p)=>n+(sizes[p]||0),0)};});await mkdir("reports",{recursive:true});await writeFile("reports/data-loading.json",JSON.stringify({sizes,routes:loadReport},null,2));console.log("Route data budget",JSON.stringify({sizes,examples:loadReport.filter(r=>["/card-maker/","/formats/","/decks/","/deck-builder/","/pack-simulator/"].includes(r.path))}));
 console.log(routes.length+" planned routes; "+files+" built files; "+policy.mode+"; "+policy.index.size+" indexable routes.");
