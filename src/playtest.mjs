@@ -7,3 +7,8 @@ export function shufflePile(state,seed){return {...structuredClone(state),pile:s
 export function printPool(catalog,key,rarity=""){if(!key)return catalog.map(c=>({id:c.id,rarity:"Unspecified",code:""}));const result=[],seen=new Set();for(const c of catalog)for(const s of c.sets){if(setKey(s.name)!==key||rarity&&(s.rarity||"Unspecified")!==rarity)continue;const row={id:c.id,rarity:s.rarity||"Unspecified",code:s.code||""};const k=JSON.stringify(row);if(!seen.has(k)){seen.add(k);result.push(row)}}return result;}
 export function simulatePrints(pool,size,number,seed){return packs(pool,size,number,seed).map(batch=>batch.map(row=>({...row})));}
 export function rarityCounts(rows){const m=new Map();for(const row of rows)m.set(row.rarity,(m.get(row.rarity)||0)+1);return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));}
+
+// Official slot counts; equal weights within each slot are a training assumption.
+const foilRarities=new Set(["super rare","ultra rare","collector's rare","collectors rare","starlight rare"]);
+export function splitRareFoil(pool){const rarity=x=>String(x.rarity).trim().toLowerCase().replaceAll("’","'");return {rare:pool.filter(x=>rarity(x)==="rare"),foil:pool.filter(x=>foilRarities.has(rarity(x)))};}
+export function simulateRareFoil(pool,number,seed){const {rare,foil}=splitRareFoil(pool);if(!Number.isInteger(number)||number<1||number>100)throw Error("Choose 1–100 packs.");if(!rare.length||!foil.length)throw Error("Rare or foil printing records are missing; slot simulation unavailable.");const random=rng(seed),pick=rows=>({...rows[Math.floor(random()*rows.length)]});return Array.from({length:number},()=>[...Array.from({length:6},()=>pick(rare)),pick(foil)]);}
