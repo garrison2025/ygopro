@@ -5,6 +5,8 @@ on:
   pull_request:
     paths:
       - 'scripts/verify-preview.mjs'
+      - 'scripts/verify-deployed-manifest.mjs'
+      - 'tests/verify-deployed-manifest.test.mjs'
       - 'scripts/wait-preview.mjs'
       - 'tests/verify-preview.test.mjs'
       - '.github/workflows/deployed-preview.yml'
@@ -31,4 +33,6 @@ jobs:
       - name: Probe exact publicly deployed preview commit
         env:
           EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event_name == 'push' && github.sha || inputs.expected_sha }}
-        run: node scripts/wait-preview.mjs https://ygopro.pages.dev "$EXPECTED_SHA"
+        run: |
+          node scripts/wait-preview.mjs https://ygopro.pages.dev "$EXPECTED_SHA"
+          node scripts/verify-deployed-manifest.mjs https://ygopro.pages.dev "$EXPECTED_SHA"
