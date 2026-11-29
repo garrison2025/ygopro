@@ -1,0 +1,72 @@
+{
+  "run": 46242517190,
+  "observations": [
+    {
+      "format": "TCG",
+      "region": "AMER",
+      "effective": "2026-10-19",
+      "url": "https://www.yugioh-card.com/en/limited/list_2026-10-19/",
+      "checked": "2026-11-29T08:25:28.143Z",
+      "sourceRows": 256,
+      "matched": 256,
+      "unresolved": [],
+      "compareRegion": "EMEA+OC",
+      "compareEffective": "2026-10-19",
+      "matchingValues": 256,
+      "changedOrAbsent": 0,
+      "ready": true,
+      "note": "Source-page observation only. Do not activate a Genesys list with no verified effective date. No inferred zeros, no automatic commercial publication. TCG October page includes a delayed individual change effective November 11, 2026."
+    },
+    {
+      "format": "TCG",
+      "region": "AMER",
+      "effective": "2026-09-21",
+      "url": "https://www.yugioh-card.com/en/limited/list_2026-09-21/",
+      "checked": "2026-11-29T08:25:28.382Z",
+      "sourceRows": 225,
+      "matched": 225,
+      "unresolved": [],
+      "compareRegion": "EMEA+OC",
+      "compareEffective": "2026-09-21",
+      "matchingValues": 225,
+      "changedOrAbsent": 0,
+      "ready": true,
+      "note": "Source-page observation only. Do not activate a Genesys list with no verified effective date. No inferred zeros, no automatic commercial publication. TCG October page includes a delayed individual change effective November 11, 2026."
+    },
+    {
+      "format": "Genesys",
+      "region": "AMER source page; event region not independently confirmed",
+      "effective": null,
+      "url": "https://www.yugioh-card.com/en/genesys/",
+      "checked": "2026-11-29T08:25:28.488Z",
+      "sourceRows": 750,
+      "matched": 747,
+      "unresolved": [
+        {
+          "name": "Cyber Dragon Infinity",
+          "value": 33,
+          "candidates": [
+            10443957,
+            10443958
+          ]
+        },
+        {
+          "name": "Exstellarknight Constellar Ptolemy O7",
+          "value": 5,
+          "candidates": []
+        },
+        {
+          "name": "Stellarnova Binding",
+          "value": 3,
+          "candidates": []
+        }
+      ],
+      "compareRegion": "TCG source (region unconfirmed)",
+      "compareEffective": "2026-11-28",
+      "matchingValues": 747,
+      "changedOrAbsent": 0,
+      "ready": false,
+      "note": "Source-page observation only. Do not activate a Genesys list with no verified effective date. No inferred zeros, no automatic commercial publication. TCG October page includes a delayed individual change effective November 11, 2026."
+    }
+  ]
+}
