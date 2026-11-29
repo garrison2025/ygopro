@@ -9,7 +9,7 @@ const headers=await readFile(join(root,"_headers"),"utf8");
 const common=Object.fromEntries(headers.split("\n").filter(s=>/^  [^:]+:/.test(s)).map(s=>{const i=s.indexOf(":");return [s.slice(2,i),s.slice(i+1).trim()]}));
 const catalogPath=join(root,"data/cards.json"),catalogRaw=await readFile(catalogPath),catalogVariants={br:brotliCompressSync(catalogRaw),gzip:gzipSync(catalogRaw)};const compressed=new Map([[catalogPath,catalogVariants]]);for(const dir of ["assets","data"]){for(const entry of await readdir(join(root,dir))){const p=join(root,dir,entry);if(p===catalogPath||!(await stat(p)).isFile()||!/[.](mjs|css|json)$/.test(p))continue;const raw=await readFile(p);if(raw.length>1024)compressed.set(p,{br:brotliCompressSync(raw),gzip:gzipSync(raw)});}}
 // Model static CDN delivery for the measured HTML documents as well as scripts and JSON.
-for(const path of ["/","/deck-builder/","/genesys-deck-builder/","/card-database/","/pack-simulator/"]){const p=resolve(root,"."+path,"index.html");const raw=await readFile(p);compressed.set(p,{br:brotliCompressSync(raw),gzip:gzipSync(raw)});}
+for(const path of ["/","/deck-builder/","/genesys-deck-builder/","/card-database/","/pack-simulator/","/master-duel-deck-builder/","/duel-links-deck-builder/","/genesys-points-list/"]){const p=resolve(root,"."+path,"index.html");const raw=await readFile(p);compressed.set(p,{br:brotliCompressSync(raw),gzip:gzipSync(raw)});}
 console.log("Static catalog bytes",JSON.stringify({raw:catalogRaw.length,br:catalogVariants.br.length,gzip:catalogVariants.gzip.length}));
 const server=createServer(async(req,res)=>{try{
  let p=resolve(root,"."+decodeURIComponent(new URL(req.url,"http://localhost").pathname));if(p!==root&&!p.startsWith(root+sep))throw Error("outside root");
@@ -20,7 +20,7 @@ const server=createServer(async(req,res)=>{try{
  res.writeHead(200,h);res.end(body);
  }catch{res.writeHead(404,common);res.end("Not found");}});
  await new Promise(r=>server.listen(0,"127.0.0.1",r));await mkdir(reportDir,{recursive:true});
- const origin="http://127.0.0.1:"+server.address().port,paths=["/","/deck-builder/","/genesys-deck-builder/","/card-database/","/pack-simulator/"],results=[];
+ const origin="http://127.0.0.1:"+server.address().port,paths=["/","/deck-builder/","/genesys-deck-builder/","/card-database/","/pack-simulator/","/master-duel-deck-builder/","/duel-links-deck-builder/","/genesys-points-list/"],results=[];
  let chrome;
  try{chrome=await chromeLauncher.launch({chromeFlags:["--headless","--no-sandbox","--disable-dev-shm-usage"]});
  for(const path of paths)for(let attempt=1;attempt<=3;attempt++){const name=(path==="/"?"home":path.split("/")[1])+"-"+attempt;const out=await lighthouse(origin+path,{port:chrome.port,output:["json","html"],logLevel:"error",onlyCategories:["performance","accessibility","best-practices"],formFactor:"mobile",throttlingMethod:"simulate"});if(!out?.lhr)throw Error("No Lighthouse report "+path);

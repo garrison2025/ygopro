@@ -21,3 +21,7 @@ Current production-like and deployed preview policy restricts scripts and connec
 
 ## Release boundary
 This review is not authorization to open indexing. Confirm actual domain and operator contact; verify source/rights decision and updated deployment; then use reviewed allowlist release configuration. No claim of field CWV, search indexing or AdSense approval.
+
+## Added data after the initial review (PRs 28–34)
+
+The bundled regional rule references contain 3,146 mapped records across nine dated community versions. Master Duel rarity groups contain 13,993 passcodes and digital rarity labels from the documented YGOPRODeck API, with craftability unverified. Duel Links contains 273 historical name/status facts from https://yugipedia.com/wiki/October_8,_2026_Lists ; 208 match the existing API pool and 65 do not. Retain original source links and source dates, exclude page prose, illustrations and official effect text. Source-specific commercial database and reuse rights remain subject to operator review; technical mapping and public availability do not grant permission. Pack-model probabilities are original calculations under stated independent-draw assumptions, not official odds. No additional remote browser requests, ad scripts or paid dependencies have been introduced.
