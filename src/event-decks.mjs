@@ -1,7 +1,7 @@
 import {parseNamedDeck,structuralCheck,counts} from "./engine.mjs";
 const source="https://yugiohblog.konami.com/2026/ycs/ycs-orlando-advanced-main-event-top-32-deck-lists/";
 export const eventDecks=[
-{scope:"radiant-typhoon",event:"YCS Orlando Advanced",date:"2026-11-08",placement:7,source,expected:[40,15,15],list:`Main Deck:
+{scope:"radiant-typhoon",format:"TCG",event:"YCS Orlando Advanced",date:"2026-11-08",placement:7,source,expected:[40,15,15],list:`Main Deck:
 1 Noble Knight's Shield-Bearer
 3 Mulcharmy Fuwalos
 3 Radiant Typhoon Eldam
@@ -41,7 +41,7 @@ Side Deck:
 3 Hey, Space Trunade!
 3 Ghost Ogre & Snow Rabbit
 3 The Great Gallant Bandit`},
-{scope:"sky-striker",event:"YCS Orlando Advanced",date:"2026-11-08",placement:12,source,expected:[41,15,15],list:`Main Deck:
+{scope:"sky-striker",format:"TCG",event:"YCS Orlando Advanced",date:"2026-11-08",placement:12,source,expected:[41,15,15],list:`Main Deck:
 3 Ghost Ogre & Snow Rabbit
 3 Ash Blossom & Joyous Spring
 1 Droll & Lock Bird
@@ -82,11 +82,13 @@ Side Deck:
 1 Solemn Accusation
 1 Sky Striker Mecha - Shark Cannon
 1 Hey, Space Trunade!
-3 Pot of Sloth`}
+3 Pot of Sloth`},
+{"scope":"darklord","format":"Genesys","event":"YCS Orlando Genesys","date":"2026-11-08","placement":13,"source":"https://yugiohblog.konami.com/2026/ycs/ycs-orlando-genesys-main-event-top-32-deck-lists/","expected":[40,15,15],"list":"Main Deck:\n3 Herald of Green Light\n3 Darklord Djehuty\n2 Darklord Morningstar\n3 Darklord Ixchel\n1 Darklord Nasten\n3 Indulged Darklord\n3 Darklord Gulgolet\n3 Ghost Ogre & Snow Rabbit\n3 Herald of Orange Light\n2 Darklord Dance\n1 Darklord Contact\n3 Banishment of the Darklords\n3 Super Duper Polymerization\n1 Forbidden Crown\n2 Forbidden Droplet\n2 Prohibited Power Patron Portal - Terminus\n1 Darklord Rebellion\n1 The Sanctified Darklord\nExtra Deck:\n1 Angelechy Seneschal\n1 Thousand Dragon\n3 Darklord Eveningstar\n1 Saint Azamina\n1 Azamina\n1 Fairy Cheer Girl\n1 Predaplant Dragostapelia\n1 Mixousia the Confounder\n1 Jupiter the Power Patron of Destruction\n3 The First Darklord\n1 Minerva, the Exalted Lightsworn\nSide Deck:\n3 Cosmic Cyclone\n2 Gadarla, the Mystery Dust Kaiju\n3 Typhoon\n2 Interrupted Kaiju Slumber\n1 Fallen Angel in Darkness\n3 Dark Hole\n1 Kumongous, the Sticky String Kaiju"},
+{"scope":"witchcrafter","format":"Genesys","event":"YCS Orlando Genesys","date":"2026-11-08","placement":28,"source":"https://yugiohblog.konami.com/2026/ycs/ycs-orlando-genesys-main-event-top-32-deck-lists/","expected":[41,15,15],"list":"Main Deck:\n2 Genni, the Maid of Endymion\n1 Rilliona, the Magistus of Verre\n3 Ghost Ogre & Snow Rabbit\n1 Verre, the Maid of Endymion\n1 Witchcrafter Schmietta\n1 Witchcrafter Genni\n3 Skull Meister\n1 Crowley, the Gifted Magistus\n3 Fairy Tail - Luna\n1 Fairy Tail - Snow\n3 Regulus, the Prince of Endymion\n1 Fairy Tail - Matchgiru\n1 Genia of the Ring\n1 Zoroa, the Magistus of Flame\n1 Witchcrafter Haine\n1 Fairy Tail Ball\n3 Witchcrafter Creation\n1 Tails of the Fairy Tails\n1 Hey, Space Trunade!\n3 Verre Magic - Lacrima of Light\n1 Arrow of Regulus\n3 Empire of Endymion\n2 Spell Power Mastery\n1 Once Upon a Fairy Tail\n1 Magistus Invocation\nExtra Deck:\n1 Evilswarm Exciton Knight\n1 Castel, the Skyblaster Musketeer\n1 Magistus Chorozo\n1 Fairy Tail - Wiccat\n1 Teller of Fairy Tails\n1 Weaver of Fairy Tails\n1 Eclipse Twins\n1 Galaxy-Eyes Antimatter Dragon\n1 Zoroa, the Magistus Verethragna\n1 Witchcrafter Vice-Madame\n1 Rilliona, the Wondrous Magistus Witch Wardrobe\n1 Tornado Dragon\n1 Dark Ceruvim Irisfil\n1 Aiwass, the Magistus Spell Spirit\n1 Ninaruru, the Magistus Glass Goddess\nSide Deck:\n1 Witchcrafter Draping\n3 Forbidden Dress\n2 Final Bringer of the End Times\n3 Santa Claws\n3 Cosmic Cyclone\n3 Veidos the Eruption Dragon of Extinction"}
 ];
 export function resolveEventDeck(record,catalog){
  const p=parseNamedDeck(record.list,catalog);const sizes=["main","extra","side"].map(z=>p.deck[z].length);
- const map=new Map(catalog.map(c=>[c.id,c]));const check=structuralCheck(p.deck,map,"TCG");
+ const map=new Map(catalog.map(c=>[c.id,c]));const check=structuralCheck(p.deck,map,record.format||"TCG");
  const errors=[...p.invalid,...check.issues,...check.unknown.map(id=>"Unknown "+id)];if(sizes.some((n,i)=>n!==record.expected[i]))errors.push("Published counts differ from resolved counts: "+sizes.join("/"));
  return {...record,deck:p.deck,ready:errors.length===0,errors};
 }
