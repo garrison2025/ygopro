@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {routes} from "../src/routes.mjs";import {header,rail,home,pageHeading} from "../src/shell.mjs";
+test("compact navigation retains all 20 core destinations",()=>{const html=home({cards:14727,sets:1036})+rail("/")+header("/");for(const route of routes.slice(0,20))assert.ok(html.includes('href="'+route.path+'"'),route.path);assert.equal((home({}).match(/class="feature-tile /g)||[]).length,6);});
+test("active page and safe headings",()=>{assert.ok(rail("/deck-builder/").includes('href="/deck-builder/" aria-current="page"'));assert.ok(pageHeading({title:"<script>",kind:"builder"}).includes("&lt;script&gt;"));});

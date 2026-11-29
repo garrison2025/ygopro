@@ -1,0 +1,27 @@
+name: Compact UI browser verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install chromium --with-deps
+      - run: node scripts/browser-ui.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compact-ui-screenshots
+          path: reports/ui/
+          if-no-files-found: ignore
+          retention-days: 7
