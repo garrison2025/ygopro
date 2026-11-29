@@ -4,7 +4,7 @@ const response=await fetch(source,{signal:AbortSignal.timeout(120000),headers:{"
 if(!response.ok)throw Error("Master Duel API HTTP "+response.status);
 const raw=await response.json();if(!Array.isArray(raw.data)||raw.data.length<10000)throw Error("Incomplete Master Duel pool");
 const catalog=JSON.parse(await readFile("data/cards.json","utf8")),formats=JSON.parse(await readFile("data/formats.json","utf8")),known=new Set(catalog.cards.map(x=>x.id)),pool=new Set(formats.formats["Master Duel"].ids);
-const labels={"normal":"N","n":"N","rare":"R","r":"R","super rare":"SR","sr":"SR","ultra rare":"UR","ur":"UR"};
+const labels={"common":"N","normal":"N","n":"N","rare":"R","r":"R","super rare":"SR","sr":"SR","ultra rare":"UR","ur":"UR"};
 const rows=[],missing=[],outside=[],unrecognized={},seen=new Set();let explicitCraftable=0;
 for(const c of raw.data){const id=Number(c.id);if(!Number.isSafeInteger(id)||id<=0||seen.has(id))throw Error("Invalid or duplicate API ID "+id);seen.add(id);if(!pool.has(id)||!known.has(id)){outside.push(id);continue;}const misc=c.misc_info?.[0]||{},value=String(misc.md_rarity??"").trim(),rarity=labels[value.toLowerCase()];if(!rarity){missing.push(id);if(value)unrecognized[value]=(unrecognized[value]||0)+1;continue;}
 // API guide documents rarity but does not establish craftability. Never infer craftable=true.
