@@ -1,0 +1,1188 @@
+{
+  "checked": "2026-11-29",
+  "urls": [
+    "https://db.ygoprodeck.com/api/v7/cardinfo.php?format=duel%20links&misc=yes",
+    "https://db.ygoprodeck.com/api/v7/cardinfo.php?misc=yes"
+  ],
+  "apiPool": 8355,
+  "sourceRows": 273,
+  "previouslyMatched": 208,
+  "unmatchedReviewed": 65,
+  "nowUnique": 0,
+  "noApiName": 4,
+  "outsideApiPool": 61,
+  "ambiguous": 0,
+  "run": 46237870735,
+  "rows": [
+    {
+      "name": "Catapult Warrior (Duel Links)",
+      "status": "Forbidden",
+      "candidates": [
+        {
+          "id": 37474917,
+          "name": "Catapult Warrior",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 9552
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Knightmare Corruptor Iblee (Duel Links)",
+      "status": "Forbidden",
+      "candidates": [
+        {
+          "id": 10158145,
+          "name": "Knightmare Corruptor Iblee",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 13571
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Unsinkable Titanica",
+      "status": "Forbidden",
+      "candidates": [],
+      "eligible": []
+    },
+    {
+      "name": "Imitation",
+      "status": "Forbidden",
+      "candidates": [],
+      "eligible": []
+    },
+    {
+      "name": "Synch Realm (Duel Links)",
+      "status": "Forbidden",
+      "candidates": [],
+      "eligible": []
+    },
+    {
+      "name": "Springans Blast! (Duel Links)",
+      "status": "Forbidden",
+      "candidates": [
+        {
+          "id": 10584050,
+          "name": "Springans Blast!",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 15760
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Beatraptor (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 46924949,
+          "name": "Beatraptor",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 14476
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Exploderokket Dragon (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 31353051,
+          "name": "Exploderokket Dragon",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 14617
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Ghostrick Fairy (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 36239585,
+          "name": "Ghostrick Fairy",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 14832
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Hedge Guard (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 59042331,
+          "name": "Hedge Guard",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "Edison",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 8160
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Luster Dragon #2",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 17658803,
+          "name": "Luster Dragon #2",
+          "formatIncluded": false,
+          "miscFormats": [
+            "GOAT",
+            "Speed Duel",
+            "OCG GOAT",
+            "Common Charity",
+            "Edison",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 5349
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Power Tool Braver Dragon (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 63265554,
+          "name": "Power Tool Braver Dragon",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 17600
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Raidraptor - Fiend Eagle (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 52323874,
+          "name": "Raidraptor - Fiend Eagle",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 11995
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Raidraptor - Revolution Falcon - Air Raid (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 79985120,
+          "name": "Raidraptor - Revolution Falcon - Air Raid",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 13018
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Raidraptor - Stranger Falcon (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 15092394,
+          "name": "Raidraptor - Stranger Falcon",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 12958
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Spear Cretin (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 58551308,
+          "name": "Spear Cretin",
+          "formatIncluded": false,
+          "miscFormats": [
+            "GOAT",
+            "OCG GOAT",
+            "Common Charity",
+            "Edison",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 4923
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Steel Star Regulator (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 32986898,
+          "name": "Steel Star Regulator",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 15959
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "White Relic of Dogmatika (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 48654323,
+          "name": "White Relic of Dogmatika",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 16840
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Hippo Carnival (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 18027138,
+          "name": "Hippo Carnival",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 11264
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Supermagic Sword of Raptinus (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 53363708,
+          "name": "Supermagic Sword of Raptinus",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 14805
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Swords of Burning Light (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 93087299,
+          "name": "Swords of Burning Light",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 10567
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Synchro World (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 36742774,
+          "name": "Synchro World",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 18838
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "The Monarchs Stormforth (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 79844764,
+          "name": "The Monarchs Stormforth",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 11275
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "The Phantom Knights' Rank-Up-Magic Launch (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 3298689,
+          "name": "The Phantom Knights' Rank-Up-Magic Launch",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 12644
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Battle Break (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 22047978,
+          "name": "Battle Break",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 10288
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Battlin’ Boxing Cross Counter (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 19688343,
+          "name": "Battlin' Boxing Cross Counter",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 18928
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Dimension Wall (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 67095270,
+          "name": "Dimension Wall",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "Edison",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 6448
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Final Attack Orders (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 52503575,
+          "name": "Final Attack Orders",
+          "formatIncluded": false,
+          "miscFormats": [
+            "GOAT",
+            "OCG GOAT",
+            "Speed Duel",
+            "Common Charity",
+            "Edison",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 5627
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Intruder Alarm - Yellow Alert (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 59277750,
+          "name": "Intruder Alarm - Yellow Alert",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 6305
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Labrynth Barrage (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 68779682,
+          "name": "Labrynth Barrage",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 17371
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Majespecter Tornado (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 36183881,
+          "name": "Majespecter Tornado",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 12016
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Pinpoint Guard (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 44509898,
+          "name": "Pinpoint Guard",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 10550
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Red-Eyes Burn (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 71782404,
+          "name": "Red-Eyes Burn",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 11899
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Resh Shaddoll Incarnation (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 23912837,
+          "name": "Resh Shaddoll Incarnation",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 14967
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Spiritual Fire Art - Kurenai (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 42945701,
+          "name": "Spiritual Fire Art - Kurenai",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "Edison",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 6441
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "The Paths of Destiny (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 50470982,
+          "name": "The Paths of Destiny",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "Edison",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 6809
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Vaalmonica Followed Rhythm (Duel Links)",
+      "status": "Limited 1",
+      "candidates": [
+        {
+          "id": 4582942,
+          "name": "Vaalmonica Followed Rhythm",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 19389
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Battlin' Boxer Chief Second (Duel Links)",
+      "status": "Limited 2",
+      "candidates": [
+        {
+          "id": 47921178,
+          "name": "Battlin' Boxer Chief Second",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 18923
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Construction Train Signal Red (Duel Links)",
+      "status": "Limited 2",
+      "candidates": [
+        {
+          "id": 34475451,
+          "name": "Construction Train Signal Red",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "Speed Duel",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 11183
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Giant Kra-Corn (Duel Links)",
+      "status": "Limited 2",
+      "candidates": [
+        {
+          "id": 8170654,
+          "name": "Giant Kra-Corn",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 20451
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Kiteroid",
+      "status": "Limited 2",
+      "candidates": [],
+      "eligible": []
+    },
+    {
+      "name": "Peropero Cerperus (Duel Links)",
+      "status": "Limited 2",
+      "candidates": [
+        {
+          "id": 69764158,
+          "name": "Peropero Cerperus",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 11645
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Predaplant Drosophyllum Hydra (Duel Links)",
+      "status": "Limited 2",
+      "candidates": [
+        {
+          "id": 99913726,
+          "name": "Predaplant Drosophyllum Hydra",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 12831
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "The Golden Swordsoul (Duel Links)",
+      "status": "Limited 2",
+      "candidates": [
+        {
+          "id": 82489470,
+          "name": "The Golden Swordsoul",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 17064
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Void Vanishment (Duel Links)",
+      "status": "Limited 2",
+      "candidates": [
+        {
+          "id": 78748366,
+          "name": "Void Vanishment",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 11736
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Shinobird Salvation (Duel Links)",
+      "status": "Limited 2",
+      "candidates": [
+        {
+          "id": 276357,
+          "name": "Shinobird Salvation",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 12807
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Tachyon Spiral Galaxy (Duel Links)",
+      "status": "Limited 2",
+      "candidates": [
+        {
+          "id": 89789152,
+          "name": "Tachyon Spiral Galaxy",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 14700
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Void Feast (Duel Links)",
+      "status": "Limited 2",
+      "candidates": [
+        {
+          "id": 31548814,
+          "name": "Void Feast",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 12811
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Aromaseraphy Jasmine (Duel Links)",
+      "status": "Limited 3",
+      "candidates": [
+        {
+          "id": 21200905,
+          "name": "Aromaseraphy Jasmine",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 13505
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Blackwing - Boreastorm the Wicked Wind (Duel Links)",
+      "status": "Limited 3",
+      "candidates": [
+        {
+          "id": 10602628,
+          "name": "Blackwing - Boreastorm the Wicked Wind",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 17798
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Dimonno Vaalmonica (Duel Links)",
+      "status": "Limited 3",
+      "candidates": [
+        {
+          "id": 30432463,
+          "name": "Dimonno Vaalmonica",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 19382
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Galaxy-Eyes Tachyon Primal (Duel Links)",
+      "status": "Limited 3",
+      "candidates": [
+        {
+          "id": 45710945,
+          "name": "Galaxy-Eyes Tachyon Primal",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 20277
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Ghostrick Lantern (Duel Links)",
+      "status": "Limited 3",
+      "candidates": [
+        {
+          "id": 54512827,
+          "name": "Ghostrick Lantern",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 10747
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Masquerade the Blazing Dragon (Duel Links)",
+      "status": "Limited 3",
+      "candidates": [
+        {
+          "id": 6855503,
+          "name": "Masquerade the Blazing Dragon",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 16525
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Number 38: Hope Harbinger Dragon Titanic Galaxy (Duel Links)",
+      "status": "Limited 3",
+      "candidates": [
+        {
+          "id": 63767246,
+          "name": "Number 38: Hope Harbinger Dragon Titanic Galaxy",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 12260
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Snake-Eye Ash (Duel Links)",
+      "status": "Limited 3",
+      "candidates": [
+        {
+          "id": 9674034,
+          "name": "Snake-Eye Ash",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 19149
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Snake-Eye Oak (Duel Links)",
+      "status": "Limited 3",
+      "candidates": [
+        {
+          "id": 45663742,
+          "name": "Snake-Eye Oak",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 19150
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Therion \"King\" Regulus (Duel Links)",
+      "status": "Limited 3",
+      "candidates": [
+        {
+          "id": 10604644,
+          "name": "Therion \"King\" Regulus",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 17119
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Wandering Gryphon Rider (Duel Links)",
+      "status": "Limited 3",
+      "candidates": [
+        {
+          "id": 2563463,
+          "name": "Wandering Gryphon Rider",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 16751
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Celestial Observatory (Duel Links)",
+      "status": "Limited 3",
+      "candidates": [
+        {
+          "id": 67378104,
+          "name": "Celestial Observatory",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 13780
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Draw Muscle (Duel Links)",
+      "status": "Limited 3",
+      "candidates": [
+        {
+          "id": 41367003,
+          "name": "Draw Muscle",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 11389
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Moray of Avarice (Duel Links)",
+      "status": "Limited 3",
+      "candidates": [
+        {
+          "id": 73244186,
+          "name": "Moray of Avarice",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "Master Duel"
+          ],
+          "konamiId": 17748
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Sylvan Charity (Duel Links)",
+      "status": "Limited 3",
+      "candidates": [
+        {
+          "id": 82016179,
+          "name": "Sylvan Charity",
+          "formatIncluded": false,
+          "miscFormats": [
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 11091
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Performapal Pinch Helper (Duel Links)",
+      "status": "Limited 3",
+      "candidates": [
+        {
+          "id": 36415522,
+          "name": "Performapal Pinch Helper",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 11741
+        }
+      ],
+      "eligible": []
+    },
+    {
+      "name": "Performapal Show Down (Duel Links)",
+      "status": "Limited 3",
+      "candidates": [
+        {
+          "id": 92958307,
+          "name": "Performapal Show Down",
+          "formatIncluded": false,
+          "miscFormats": [
+            "Common Charity",
+            "TCG",
+            "OCG",
+            "Master Duel"
+          ],
+          "konamiId": 12379
+        }
+      ],
+      "eligible": []
+    }
+  ]
+}

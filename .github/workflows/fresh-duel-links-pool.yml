@@ -1,0 +1,25 @@
+name: Fresh Duel Links pool diagnostic
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit-duel-links-pool.mjs'
+      - '.github/workflows/fresh-duel-links-pool.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/audit-duel-links-pool.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: duel-links-fresh-audit
+          path: reports/duel-links-fresh-audit.json
+          if-no-files-found: ignore

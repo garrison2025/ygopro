@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - 'scripts/verify-preview.mjs'
+      - 'scripts/wait-preview.mjs'
       - 'tests/verify-preview.test.mjs'
       - '.github/workflows/deployed-preview.yml'
   workflow_dispatch:
@@ -27,7 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Probe publicly deployed preview (not the PR build)
+      - name: Probe exact publicly deployed preview commit
         env:
           EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event_name == 'push' && github.sha || inputs.expected_sha }}
         run: node scripts/wait-preview.mjs https://ygopro.pages.dev "$EXPECTED_SHA"

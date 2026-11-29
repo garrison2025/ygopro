@@ -276,7 +276,7 @@
       "path": "/pack-simulator/",
       "role": "primary",
       "coverage": "core-task",
-      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "evidence": "Seeded uniform/published-slot and custom rarity models, box simulation, target card probabilities, expected copies and export",
       "limitation": "",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -285,7 +285,7 @@
       "path": "/pack-simulator/",
       "role": "support",
       "coverage": "conditional",
-      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "evidence": "Seeded uniform/published-slot and custom rarity models, box simulation, target card probabilities, expected copies and export",
       "limitation": "Mixed or unsupported intent; no independent landing page or full satisfaction claim",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -294,7 +294,7 @@
       "path": "/pack-simulator/",
       "role": "support",
       "coverage": "core-task",
-      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "evidence": "Seeded uniform/published-slot and custom rarity models, box simulation, target card probabilities, expected copies and export",
       "limitation": "",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -303,7 +303,7 @@
       "path": "/pack-simulator/",
       "role": "support",
       "coverage": "core-task",
-      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "evidence": "Seeded uniform/published-slot and custom rarity models, box simulation, target card probabilities, expected copies and export",
       "limitation": "",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -312,7 +312,7 @@
       "path": "/pack-simulator/",
       "role": "support",
       "coverage": "conditional",
-      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "evidence": "Seeded uniform/published-slot and custom rarity models, box simulation, target card probabilities, expected copies and export",
       "limitation": "Mixed or unsupported intent; no independent landing page or full satisfaction claim",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -321,7 +321,7 @@
       "path": "/pack-simulator/",
       "role": "support",
       "coverage": "core-task",
-      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "evidence": "Seeded uniform/published-slot and custom rarity models, box simulation, target card probabilities, expected copies and export",
       "limitation": "",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -330,7 +330,7 @@
       "path": "/pack-simulator/",
       "role": "support",
       "coverage": "conditional",
-      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "evidence": "Seeded uniform/published-slot and custom rarity models, box simulation, target card probabilities, expected copies and export",
       "limitation": "Mixed or unsupported intent; no independent landing page or full satisfaction claim",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -339,7 +339,7 @@
       "path": "/pack-simulator/",
       "role": "support",
       "coverage": "core-task",
-      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "evidence": "Seeded uniform/published-slot and custom rarity models, box simulation, target card probabilities, expected copies and export",
       "limitation": "",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -348,7 +348,7 @@
       "path": "/pack-simulator/",
       "role": "support",
       "coverage": "core-task",
-      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "evidence": "Seeded uniform/published-slot and custom rarity models, box simulation, target card probabilities, expected copies and export",
       "limitation": "",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -357,7 +357,7 @@
       "path": "/pack-simulator/",
       "role": "support",
       "coverage": "conditional",
-      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "evidence": "Seeded uniform/published-slot and custom rarity models, box simulation, target card probabilities, expected copies and export",
       "limitation": "Mixed or unsupported intent; no independent landing page or full satisfaction claim",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -366,7 +366,7 @@
       "path": "/pack-simulator/",
       "role": "support",
       "coverage": "core-task",
-      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "evidence": "Seeded uniform/published-slot and custom rarity models, box simulation, target card probabilities, expected copies and export",
       "limitation": "",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -375,7 +375,7 @@
       "path": "/pack-simulator/",
       "role": "support",
       "coverage": "core-task",
-      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "evidence": "Seeded uniform/published-slot and custom rarity models, box simulation, target card probabilities, expected copies and export",
       "limitation": "",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -384,7 +384,7 @@
       "path": "/pack-simulator/",
       "role": "support",
       "coverage": "core-task",
-      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "evidence": "Seeded uniform/published-slot and custom rarity models, box simulation, target card probabilities, expected copies and export",
       "limitation": "",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -393,7 +393,7 @@
       "path": "/pack-simulator/",
       "role": "support",
       "coverage": "conditional",
-      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "evidence": "Seeded uniform/published-slot and custom rarity models, box simulation, target card probabilities, expected copies and export",
       "limitation": "Mixed or unsupported intent; no independent landing page or full satisfaction claim",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -402,7 +402,7 @@
       "path": "/pack-simulator/",
       "role": "support",
       "coverage": "conditional",
-      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "evidence": "Seeded uniform/published-slot and custom rarity models, box simulation, target card probabilities, expected copies and export",
       "limitation": "Mixed or unsupported intent; no independent landing page or full satisfaction claim",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -411,7 +411,7 @@
       "path": "/pack-simulator/",
       "role": "support",
       "coverage": "core-task",
-      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "evidence": "Seeded uniform/published-slot and custom rarity models, box simulation, target card probabilities, expected copies and export",
       "limitation": "",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -420,7 +420,7 @@
       "path": "/pack-simulator/",
       "role": "support",
       "coverage": "core-task",
-      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "evidence": "Seeded uniform/published-slot and custom rarity models, box simulation, target card probabilities, expected copies and export",
       "limitation": "",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -483,7 +483,7 @@
       "path": "/genesys-points-list/",
       "role": "primary",
       "coverage": "data-limited",
-      "evidence": "API point lookup and dated local version comparison",
+      "evidence": "API lookup and two dated regional/source points references, 1,865 records, local version comparison",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -492,7 +492,7 @@
       "path": "/genesys-points-list/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "API point lookup and dated local version comparison",
+      "evidence": "API lookup and two dated regional/source points references, 1,865 records, local version comparison",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -501,7 +501,7 @@
       "path": "/genesys-points-list/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "API point lookup and dated local version comparison",
+      "evidence": "API lookup and two dated regional/source points references, 1,865 records, local version comparison",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -510,7 +510,7 @@
       "path": "/banlist/",
       "role": "primary",
       "coverage": "data-limited",
-      "evidence": "TCG snapshot lookup and region/date import",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -519,7 +519,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "TCG snapshot lookup and region/date import",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -528,7 +528,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "TCG snapshot lookup and region/date import",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -537,7 +537,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "TCG snapshot lookup and region/date import",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -546,7 +546,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "TCG snapshot lookup and region/date import",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -555,7 +555,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "TCG snapshot lookup and region/date import",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -564,7 +564,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "TCG snapshot lookup and region/date import",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -573,7 +573,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "TCG snapshot lookup and region/date import",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -582,7 +582,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "TCG snapshot lookup and region/date import",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -591,7 +591,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "TCG snapshot lookup and region/date import",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -600,7 +600,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "TCG snapshot lookup and region/date import",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -609,8 +609,8 @@
       "path": "/master-duel-deck-builder/",
       "role": "primary",
       "coverage": "data-limited",
-      "evidence": "Digital card pool, restriction check, imported rarity calculator",
-      "limitation": "Current independent data or complete historical coverage remains limited",
+      "evidence": "Digital card pool, restrictions and 13,993 API rarity records with default CP estimates",
+      "limitation": "Craftability not independently confirmed; no live in-game account integration",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
     {
@@ -618,8 +618,8 @@
       "path": "/master-duel-deck-builder/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Digital card pool, restriction check, imported rarity calculator",
-      "limitation": "Current independent data or complete historical coverage remains limited",
+      "evidence": "Digital card pool, restrictions and 13,993 API rarity records with default CP estimates",
+      "limitation": "Craftability not independently confirmed; no live in-game account integration",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
     {
@@ -627,8 +627,8 @@
       "path": "/master-duel-deck-builder/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Digital card pool, restriction check, imported rarity calculator",
-      "limitation": "Current independent data or complete historical coverage remains limited",
+      "evidence": "Digital card pool, restrictions and 13,993 API rarity records with default CP estimates",
+      "limitation": "Craftability not independently confirmed; no live in-game account integration",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
     {
@@ -636,7 +636,7 @@
       "path": "/master-duel-banlist/",
       "role": "primary",
       "coverage": "data-limited",
-      "evidence": "Dated community snapshot and local version comparison",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -645,7 +645,7 @@
       "path": "/master-duel-banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Dated community snapshot and local version comparison",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -654,7 +654,7 @@
       "path": "/master-duel-banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Dated community snapshot and local version comparison",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -663,7 +663,7 @@
       "path": "/master-duel-banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Dated community snapshot and local version comparison",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -672,7 +672,7 @@
       "path": "/master-duel-banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Dated community snapshot and local version comparison",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -681,7 +681,7 @@
       "path": "/master-duel-banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Dated community snapshot and local version comparison",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -753,8 +753,8 @@
       "path": "/duel-links-deck-builder/",
       "role": "primary",
       "coverage": "data-limited",
-      "evidence": "Speed Duel editing, user-imported shared limit groups",
-      "limitation": "Current independent data or complete historical coverage remains limited",
+      "evidence": "Speed Duel API pool, 273 dated reference rows, 208 matched shared-group checks, local import",
+      "limitation": "65 source rows not in latest API pool, Skills/account unlocks/Rush Duel not evaluated; no full legality certification",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
     {
@@ -762,8 +762,8 @@
       "path": "/duel-links-deck-builder/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Speed Duel editing, user-imported shared limit groups",
-      "limitation": "Current independent data or complete historical coverage remains limited",
+      "evidence": "Speed Duel API pool, 273 dated reference rows, 208 matched shared-group checks, local import",
+      "limitation": "65 source rows not in latest API pool, Skills/account unlocks/Rush Duel not evaluated; no full legality certification",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
     {
@@ -771,7 +771,7 @@
       "path": "/ocg-banlist/",
       "role": "primary",
       "coverage": "data-limited",
-      "evidence": "OCG lookup and independent regional dated imports",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -780,7 +780,7 @@
       "path": "/ocg-banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "OCG lookup and independent regional dated imports",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -789,7 +789,7 @@
       "path": "/ocg-banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "OCG lookup and independent regional dated imports",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured"
     },
@@ -2962,5 +2962,6 @@
       "limitation": "Practice list does not certify competitive strategy",
       "serp": "original US sample retained; independent exact current US rank not measured"
     }
-  ]
+  ],
+  "note": "Updated against merged PRs #28–#33; content evidence, not full exact-US SERP ranking or independent official certification. See final-search-intent-evidence.md."
 }
