@@ -35,8 +35,9 @@ try{
  await go("/decks/");await page.locator(".directory-entry").first().waitFor();assert.equal(await page.locator(".directory-entry small").count(),40);
  // Final scope checks: preserve existing shared deck after isolated workflows.
  const savedBefore=await page.evaluate(()=>localStorage.getItem("cw:deck"));
+ await go("/decks/");await page.locator("#event-directory").waitFor({state:"attached"});assert.equal(await page.locator("#event-directory ul a").count(),10);
  // Verify complete historical lists are actually usable, with format-aware routing and export.
- for(const [scope,main,format] of [["radiant-typhoon",40,"TCG"],["hero",40,"Genesys"],["hecahands",41,"Genesys"],["branded",41,"TCG"]]){
+ for(const [scope,main,format] of [["radiant-typhoon",40,"TCG"],["hero",40,"Genesys"],["hecahands",41,"Genesys"],["branded",41,"TCG"],["dracotail",40,"TCG"],["artmage",42,"TCG"],["doomz",40,"TCG"]]){
    await go("/decks/"+scope+"/");await page.locator("#load-event").waitFor({state:"attached"});
    await page.locator("#load-event").evaluate(el=>el.closest("details").open=true);
    const exported=page.waitForEvent("download");await page.locator("#export-event").click();
