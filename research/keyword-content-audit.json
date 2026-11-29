@@ -1,0 +1,2966 @@
+{
+  "date": "2026-11-29",
+  "method": "Editorial task-to-implemented-feature audit of all original terms; not exact-string keyword stuffing, independent search ranking, or final per-keyword SERP acceptance. Scope of evidence includes PR 28, pending exact-head test.",
+  "counts": {
+    "core-task": 69,
+    "conditional": 33,
+    "data-limited": 67,
+    "set-checklist": 25,
+    "practice-task": 130,
+    "dated-reference": 4
+  },
+  "rows": [
+    {
+      "keyword": "yugioh deck builder",
+      "path": "/deck-builder/",
+      "role": "primary",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck construction yugioh",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh cards deck builder",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck maker",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "build deck yugioh",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh deck builder",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "building a deck yugioh",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck creator",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "build yugioh decks",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck build",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck generator",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "No automated competitive optimization or rating",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "build yugioh deck",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck builder yugioh",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "create yugioh deck",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "ygo deck builder",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck building",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu-gi-oh deck building",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh deck build",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu-gi-oh deck builder",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "build yugioh deck online",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deckbuilder",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh online deck builder",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "create yugioh deck online",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck builder yugioh online",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh deck builder online",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh deck creator online",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck creator online",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck maker online",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck maker yugioh",
+      "path": "/deck-builder/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Search/filter, edit Main/Extra/Side, YDK, local library",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh pack simulator",
+      "path": "/pack-simulator/",
+      "role": "primary",
+      "coverage": "core-task",
+      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "pack opening simulator",
+      "path": "/pack-simulator/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "limitation": "Mixed or unsupported intent; no independent landing page or full satisfaction claim",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh pack opener",
+      "path": "/pack-simulator/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "pack simulator yugioh",
+      "path": "/pack-simulator/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "pack simulator",
+      "path": "/pack-simulator/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "limitation": "Mixed or unsupported intent; no independent landing page or full satisfaction claim",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh card pack simulator",
+      "path": "/pack-simulator/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "card pack opening simulator",
+      "path": "/pack-simulator/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "limitation": "Mixed or unsupported intent; no independent landing page or full satisfaction claim",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh pack opening simulator",
+      "path": "/pack-simulator/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh pack sim",
+      "path": "/pack-simulator/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "card opener simulator",
+      "path": "/pack-simulator/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "limitation": "Mixed or unsupported intent; no independent landing page or full satisfaction claim",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu-gi-oh pack simulator",
+      "path": "/pack-simulator/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh card pack opening",
+      "path": "/pack-simulator/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh pack opener simulator",
+      "path": "/pack-simulator/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "pack opening game",
+      "path": "/pack-simulator/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "limitation": "Mixed or unsupported intent; no independent landing page or full satisfaction claim",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "tcg pack opening simulator",
+      "path": "/pack-simulator/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "limitation": "Mixed or unsupported intent; no independent landing page or full satisfaction claim",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh pack opener",
+      "path": "/pack-simulator/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh booster pack simulator",
+      "path": "/pack-simulator/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Seeded virtual pack opening, recorded rarity slots and custom uniform model",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck tester",
+      "path": "/deck-tester/",
+      "role": "primary",
+      "coverage": "core-task",
+      "evidence": "Manual playtest and exact opening-hand probability",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck rater",
+      "path": "/deck-tester/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "Manual playtest and exact opening-hand probability",
+      "limitation": "No automated competitive optimization or rating",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "test deck yugioh",
+      "path": "/deck-tester/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "Manual playtest and exact opening-hand probability",
+      "limitation": "Mixed or unsupported intent; no independent landing page or full satisfaction claim",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck simulator",
+      "path": "/deck-tester/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Manual playtest and exact opening-hand probability",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh genesys deck builder",
+      "path": "/genesys-deck-builder/",
+      "role": "primary",
+      "coverage": "data-limited",
+      "evidence": "Independent format pool, known point total and selected local version",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "genesys format deck builder",
+      "path": "/genesys-deck-builder/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Independent format pool, known point total and selected local version",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh genesys point list",
+      "path": "/genesys-points-list/",
+      "role": "primary",
+      "coverage": "data-limited",
+      "evidence": "API point lookup and dated local version comparison",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "genesys points",
+      "path": "/genesys-points-list/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "API point lookup and dated local version comparison",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "genesys points list",
+      "path": "/genesys-points-list/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "API point lookup and dated local version comparison",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh banlist",
+      "path": "/banlist/",
+      "role": "primary",
+      "coverage": "data-limited",
+      "evidence": "TCG snapshot lookup and region/date import",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh tcg banlist",
+      "path": "/banlist/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "TCG snapshot lookup and region/date import",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "tcg banlist yugioh",
+      "path": "/banlist/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "TCG snapshot lookup and region/date import",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh ban list",
+      "path": "/banlist/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "TCG snapshot lookup and region/date import",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "banlist yugioh",
+      "path": "/banlist/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "TCG snapshot lookup and region/date import",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "tcg yugioh banlist",
+      "path": "/banlist/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "TCG snapshot lookup and region/date import",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh card ban list",
+      "path": "/banlist/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "TCG snapshot lookup and region/date import",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "ygo banned list",
+      "path": "/banlist/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "TCG snapshot lookup and region/date import",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "ban cards yugioh",
+      "path": "/banlist/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "TCG snapshot lookup and region/date import",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "banned list yugioh",
+      "path": "/banlist/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "TCG snapshot lookup and region/date import",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "banned yugioh cards",
+      "path": "/banlist/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "TCG snapshot lookup and region/date import",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh master duel deck builder",
+      "path": "/master-duel-deck-builder/",
+      "role": "primary",
+      "coverage": "data-limited",
+      "evidence": "Digital card pool, restriction check, imported rarity calculator",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "master duel deck builder",
+      "path": "/master-duel-deck-builder/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Digital card pool, restriction check, imported rarity calculator",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh master duel deck building",
+      "path": "/master-duel-deck-builder/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Digital card pool, restriction check, imported rarity calculator",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "master duel banlist",
+      "path": "/master-duel-banlist/",
+      "role": "primary",
+      "coverage": "data-limited",
+      "evidence": "Dated community snapshot and local version comparison",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "master duel ban list",
+      "path": "/master-duel-banlist/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Dated community snapshot and local version comparison",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "masterduel banlist",
+      "path": "/master-duel-banlist/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Dated community snapshot and local version comparison",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh master duel banlist",
+      "path": "/master-duel-banlist/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Dated community snapshot and local version comparison",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "md banlist",
+      "path": "/master-duel-banlist/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Dated community snapshot and local version comparison",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh master duel banned list",
+      "path": "/master-duel-banlist/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Dated community snapshot and local version comparison",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "goat format yugioh deck builder",
+      "path": "/goat-deck-builder/",
+      "role": "primary",
+      "coverage": "data-limited",
+      "evidence": "Historical pool and YDK editing",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "goat format decks",
+      "path": "/goat-deck-builder/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Historical pool and YDK editing",
+      "limitation": "Historical competitive template coverage incomplete",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "edison banlist",
+      "path": "/edison-format/",
+      "role": "primary",
+      "coverage": "data-limited",
+      "evidence": "March 2010 restriction lookup and historical builder",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "edison decks",
+      "path": "/edison-format/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "March 2010 restriction lookup and historical builder",
+      "limitation": "Historical competitive template coverage incomplete",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "edison deck",
+      "path": "/edison-format/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "March 2010 restriction lookup and historical builder",
+      "limitation": "Historical competitive template coverage incomplete",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh edison format decks",
+      "path": "/edison-format/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "March 2010 restriction lookup and historical builder",
+      "limitation": "Historical competitive template coverage incomplete",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh edison format decks",
+      "path": "/edison-format/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "March 2010 restriction lookup and historical builder",
+      "limitation": "Historical competitive template coverage incomplete",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "duel links deck builder",
+      "path": "/duel-links-deck-builder/",
+      "role": "primary",
+      "coverage": "data-limited",
+      "evidence": "Speed Duel editing, user-imported shared limit groups",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck builder yugioh duel links",
+      "path": "/duel-links-deck-builder/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Speed Duel editing, user-imported shared limit groups",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "ocg banlist",
+      "path": "/ocg-banlist/",
+      "role": "primary",
+      "coverage": "data-limited",
+      "evidence": "OCG lookup and independent regional dated imports",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "ocg banlist yugioh",
+      "path": "/ocg-banlist/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "OCG lookup and independent regional dated imports",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "ocg yugioh ban list",
+      "path": "/ocg-banlist/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "OCG lookup and independent regional dated imports",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh card maker",
+      "path": "/card-maker/",
+      "role": "primary",
+      "coverage": "core-task",
+      "evidence": "Original canvas fan-card creator, token controls, PNG export",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh card maker game",
+      "path": "/card-maker/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Original canvas fan-card creator, token controls, PNG export",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "uh gi oh card maker",
+      "path": "/card-maker/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Original canvas fan-card creator, token controls, PNG export",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh card creator",
+      "path": "/card-maker/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Original canvas fan-card creator, token controls, PNG export",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi card maker",
+      "path": "/card-maker/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Original canvas fan-card creator, token controls, PNG export",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh card generator",
+      "path": "/card-maker/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Original canvas fan-card creator, token controls, PNG export",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh trading card maker",
+      "path": "/card-maker/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Original canvas fan-card creator, token controls, PNG export",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "card maker yugioh",
+      "path": "/card-maker/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Original canvas fan-card creator, token controls, PNG export",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh card designer",
+      "path": "/card-maker/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Original canvas fan-card creator, token controls, PNG export",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh token maker",
+      "path": "/card-maker/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Original canvas fan-card creator, token controls, PNG export",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "create yugioh cards",
+      "path": "/card-maker/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Original canvas fan-card creator, token controls, PNG export",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh cardmaker",
+      "path": "/card-maker/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Original canvas fan-card creator, token controls, PNG export",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh card template",
+      "path": "/card-maker/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Original canvas fan-card creator, token controls, PNG export",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "ygo card maker",
+      "path": "/card-maker/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Original canvas fan-card creator, token controls, PNG export",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh custom card maker",
+      "path": "/card-maker/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Original canvas fan-card creator, token controls, PNG export",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh banlist maker",
+      "path": "/banlist-maker/",
+      "role": "primary",
+      "coverage": "core-task",
+      "evidence": "Custom restrictions and export",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh draft simulator",
+      "path": "/draft-simulator/",
+      "role": "primary",
+      "coverage": "core-task",
+      "evidence": "One pick per training round, shared deck",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "duelist kingdom draft",
+      "path": "/draft-simulator/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "One pick per training round, shared deck",
+      "limitation": "Mixed or unsupported intent; no independent landing page or full satisfaction claim",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh draft",
+      "path": "/draft-simulator/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "One pick per training round, shared deck",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "master duel arena",
+      "path": "/draft-simulator/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "One pick per training round, shared deck",
+      "limitation": "No official Master Duel Arena simulation",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "master duel arena draft",
+      "path": "/draft-simulator/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "One pick per training round, shared deck",
+      "limitation": "No official Master Duel Arena simulation",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "draft yugioh",
+      "path": "/draft-simulator/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "One pick per training round, shared deck",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "master duel draft",
+      "path": "/draft-simulator/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "One pick per training round, shared deck",
+      "limitation": "No official Master Duel Arena simulation",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh card database",
+      "path": "/card-database/",
+      "role": "primary",
+      "coverage": "data-limited",
+      "evidence": "Catalog search, combined filters, printing details and local collection",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh database",
+      "path": "/card-database/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Catalog search, combined filters, printing details and local collection",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "db yugioh",
+      "path": "/card-database/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Catalog search, combined filters, printing details and local collection",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh card search",
+      "path": "/card-database/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Catalog search, combined filters, printing details and local collection",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh db",
+      "path": "/card-database/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Catalog search, combined filters, printing details and local collection",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh cards database",
+      "path": "/card-database/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Catalog search, combined filters, printing details and local collection",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh card finder",
+      "path": "/card-database/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Catalog search, combined filters, printing details and local collection",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "card database yugioh",
+      "path": "/card-database/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Catalog search, combined filters, printing details and local collection",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "ygo card database",
+      "path": "/card-database/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Catalog search, combined filters, printing details and local collection",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "all cards in yugioh",
+      "path": "/card-database/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Catalog search, combined filters, printing details and local collection",
+      "limitation": "Bundled catalog not certified exhaustive",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "every yugioh card",
+      "path": "/card-database/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Catalog search, combined filters, printing details and local collection",
+      "limitation": "Bundled catalog not certified exhaustive",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "all yugioh cards",
+      "path": "/card-database/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "Catalog search, combined filters, printing details and local collection",
+      "limitation": "Bundled catalog not certified exhaustive",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh formats",
+      "path": "/formats/",
+      "role": "primary",
+      "coverage": "core-task",
+      "evidence": "Independent format rules, descriptions and tool links",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh genesys",
+      "path": "/formats/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Independent format rules, descriptions and tool links",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh genesys format",
+      "path": "/formats/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Independent format rules, descriptions and tool links",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "genesys yugioh",
+      "path": "/formats/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Independent format rules, descriptions and tool links",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh genesys",
+      "path": "/formats/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Independent format rules, descriptions and tool links",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "genesys format",
+      "path": "/formats/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Independent format rules, descriptions and tool links",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh format library",
+      "path": "/formats/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Independent format rules, descriptions and tool links",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh format",
+      "path": "/formats/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Independent format rules, descriptions and tool links",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh formats",
+      "path": "/formats/",
+      "role": "support",
+      "coverage": "core-task",
+      "evidence": "Independent format rules, descriptions and tool links",
+      "limitation": "",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh archetypes",
+      "path": "/archetypes/",
+      "role": "primary",
+      "coverage": "data-limited",
+      "evidence": "40 selected theme directory and matching catalog cards",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "archetype yugioh",
+      "path": "/archetypes/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "40 selected theme directory and matching catalog cards",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh anime archetypes",
+      "path": "/archetypes/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "40 selected theme directory and matching catalog cards",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "best yugioh archetypes",
+      "path": "/archetypes/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "40 selected theme directory and matching catalog cards",
+      "limitation": "Mixed or unsupported intent; no independent landing page or full satisfaction claim",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh decks",
+      "path": "/decks/",
+      "role": "primary",
+      "coverage": "data-limited",
+      "evidence": "40 generated editable practice lists, 10 dated competitive lists, archives",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck deck",
+      "path": "/decks/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "40 generated editable practice lists, 10 dated competitive lists, archives",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh decks",
+      "path": "/decks/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "40 generated editable practice lists, 10 dated competitive lists, archives",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck",
+      "path": "/decks/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "40 generated editable practice lists, 10 dated competitive lists, archives",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh meta decks",
+      "path": "/decks/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "40 generated editable practice lists, 10 dated competitive lists, archives",
+      "limitation": "No complete live meta, tier ranking or tournament population",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh top decks",
+      "path": "/decks/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "40 generated editable practice lists, 10 dated competitive lists, archives",
+      "limitation": "No complete live meta, tier ranking or tournament population",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "genesys decks",
+      "path": "/decks/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "40 generated editable practice lists, 10 dated competitive lists, archives",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh genesys decks",
+      "path": "/decks/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "40 generated editable practice lists, 10 dated competitive lists, archives",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu-gi-oh decks",
+      "path": "/decks/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "40 generated editable practice lists, 10 dated competitive lists, archives",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh genesys deck",
+      "path": "/decks/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "40 generated editable practice lists, 10 dated competitive lists, archives",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "genesys tier list",
+      "path": "/decks/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "40 generated editable practice lists, 10 dated competitive lists, archives",
+      "limitation": "No complete live meta, tier ranking or tournament population",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh genesys format deck",
+      "path": "/decks/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "40 generated editable practice lists, 10 dated competitive lists, archives",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh decks meta",
+      "path": "/decks/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "40 generated editable practice lists, 10 dated competitive lists, archives",
+      "limitation": "No complete live meta, tier ranking or tournament population",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "genesys yugioh decks",
+      "path": "/decks/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "40 generated editable practice lists, 10 dated competitive lists, archives",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck lists",
+      "path": "/decks/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "40 generated editable practice lists, 10 dated competitive lists, archives",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh genesys meta",
+      "path": "/decks/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "40 generated editable practice lists, 10 dated competitive lists, archives",
+      "limitation": "No complete live meta, tier ranking or tournament population",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh genesys format decks",
+      "path": "/decks/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "40 generated editable practice lists, 10 dated competitive lists, archives",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh set list",
+      "path": "/card-sets/",
+      "role": "primary",
+      "coverage": "data-limited",
+      "evidence": "15 selected checklists, release dates, printing records",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "latest yugioh set",
+      "path": "/card-sets/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "15 selected checklists, release dates, printing records",
+      "limitation": "Selected set catalog is not a complete current release feed",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "new yugioh set",
+      "path": "/card-sets/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "15 selected checklists, release dates, printing records",
+      "limitation": "Selected set catalog is not a complete current release feed",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh booster set",
+      "path": "/card-sets/",
+      "role": "support",
+      "coverage": "data-limited",
+      "evidence": "15 selected checklists, release dates, printing records",
+      "limitation": "Current independent data or complete historical coverage remains limited",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "alliance insight card list",
+      "path": "/card-sets/alliance-insight/",
+      "role": "primary",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "battles of legend glorious gallery card list",
+      "path": "/card-sets/battles-of-legend-glorious-gallery/",
+      "role": "primary",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "beyond the brave yugioh card list",
+      "path": "/card-sets/beyond-the-brave/",
+      "role": "primary",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh beyond the brave card list",
+      "path": "/card-sets/beyond-the-brave/",
+      "role": "support",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "blazing dominion card list",
+      "path": "/card-sets/blazing-dominion/",
+      "role": "primary",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "blazing dominion yugioh card list",
+      "path": "/card-sets/blazing-dominion/",
+      "role": "support",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh blazing dominion card list",
+      "path": "/card-sets/blazing-dominion/",
+      "role": "support",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "burst protocol card list",
+      "path": "/card-sets/burst-protocol/",
+      "role": "primary",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh burst protocol card list",
+      "path": "/card-sets/burst-protocol/",
+      "role": "support",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "chaos origins yugioh card list",
+      "path": "/card-sets/chaos-origins/",
+      "role": "primary",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh chaos origins card list",
+      "path": "/card-sets/chaos-origins/",
+      "role": "support",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "doom of dimensions card list",
+      "path": "/card-sets/doom-of-dimensions/",
+      "role": "primary",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "duelist advance card list",
+      "path": "/card-sets/duelists-advance/",
+      "role": "primary",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "justice hunters card list",
+      "path": "/card-sets/justice-hunters/",
+      "role": "primary",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh justice hunters card list",
+      "path": "/card-sets/justice-hunters/",
+      "role": "support",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "legendary arc v decks card list",
+      "path": "/card-sets/legendary-arc-v-decks/",
+      "role": "primary",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "legendary modern decks 2026 decklist",
+      "path": "/card-sets/legendary-modern-decks-2026/",
+      "role": "primary",
+      "coverage": "data-limited",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Separate preconstructed deck contents not fully reconciled",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "legendary modern decks 2026 card list",
+      "path": "/card-sets/legendary-modern-decks-2026/",
+      "role": "support",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "maze of muertos card list",
+      "path": "/card-sets/maze-of-muertos/",
+      "role": "primary",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "phantom revenge card list",
+      "path": "/card-sets/phantom-revenge/",
+      "role": "primary",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh phantom revenge card list",
+      "path": "/card-sets/phantom-revenge/",
+      "role": "support",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh retro pack 2 card list",
+      "path": "/card-sets/retro-pack-2/",
+      "role": "primary",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh retro pack 2",
+      "path": "/card-sets/retro-pack-2/",
+      "role": "support",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "retro pack 2",
+      "path": "/card-sets/retro-pack-2/",
+      "role": "support",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "retro pack 2 card list",
+      "path": "/card-sets/retro-pack-2/",
+      "role": "support",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "the chronicles deck: spirit charmers card list",
+      "path": "/card-sets/the-chronicles-deck-spirit-charmers-all-foil-edition/",
+      "role": "primary",
+      "coverage": "set-checklist",
+      "evidence": "Set-specific recorded checklist, printing rarities, published release dates and source links",
+      "limitation": "Not a complete region/edition print census",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "ancient gear deck",
+      "path": "/decks/ancient-gear/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh ancient gear deck",
+      "path": "/decks/ancient-gear/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "artmage decklist",
+      "path": "/decks/artmage/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "artmage deck",
+      "path": "/decks/artmage/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "blue eyes deck",
+      "path": "/decks/blue-eyes/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "blue eyes white dragon deck",
+      "path": "/decks/blue-eyes/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "blue eyes white dragon decks",
+      "path": "/decks/blue-eyes/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh blue eyes white dragon deck",
+      "path": "/decks/blue-eyes/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh blue eyes deck",
+      "path": "/decks/blue-eyes/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck blue eyes",
+      "path": "/decks/blue-eyes/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "blue-eyes white dragon deck",
+      "path": "/decks/blue-eyes/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh deck blue eyes",
+      "path": "/decks/blue-eyes/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "blue-eyes deck 2026",
+      "path": "/decks/blue-eyes/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Specific year or pure competitive composition not verified",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh blue eyes deck",
+      "path": "/decks/blue-eyes/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "blue eyes deck 2026",
+      "path": "/decks/blue-eyes/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Specific year or pure competitive composition not verified",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "blue-eyes deck",
+      "path": "/decks/blue-eyes/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "white dragon blue eyes deck",
+      "path": "/decks/blue-eyes/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "branded deck",
+      "path": "/decks/branded/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh branded deck",
+      "path": "/decks/branded/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "branded yugioh deck",
+      "path": "/decks/branded/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "branded deck yugioh",
+      "path": "/decks/branded/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh branded decks",
+      "path": "/decks/branded/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "branded deck 2026",
+      "path": "/decks/branded/",
+      "role": "support",
+      "coverage": "dated-reference",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Historical 2026 result does not certify current meta or pure build",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "buster blader deck 2026",
+      "path": "/decks/buster-blader/",
+      "role": "primary",
+      "coverage": "conditional",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Specific year or pure competitive composition not verified",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh buster blader deck",
+      "path": "/decks/buster-blader/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh buster blader deck",
+      "path": "/decks/buster-blader/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "buster blader deck yugioh",
+      "path": "/decks/buster-blader/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "chaos deck",
+      "path": "/decks/chaos/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck chaos yugioh",
+      "path": "/decks/chaos/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh chaos deck",
+      "path": "/decks/chaos/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "chaos deck yugioh",
+      "path": "/decks/chaos/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "crystal beast deck",
+      "path": "/decks/crystal-beast/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh crystal beast deck",
+      "path": "/decks/crystal-beast/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck crystal beast",
+      "path": "/decks/crystal-beast/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "crystal beast decklist",
+      "path": "/decks/crystal-beast/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "cyber dragon deck",
+      "path": "/decks/cyber-dragon/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh cyber dragon deck",
+      "path": "/decks/cyber-dragon/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck cyber dragon",
+      "path": "/decks/cyber-dragon/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "cyber dragon deck yugioh",
+      "path": "/decks/cyber-dragon/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh cyber dragon deck",
+      "path": "/decks/cyber-dragon/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "d/d/d deck",
+      "path": "/decks/d-d-d/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck ddd yugioh",
+      "path": "/decks/d-d-d/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck ddd",
+      "path": "/decks/d-d-d/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck ddd",
+      "path": "/decks/d-d-d/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck d/d/d",
+      "path": "/decks/d-d-d/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "dark magician deck",
+      "path": "/decks/dark-magician/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh dark magician deck",
+      "path": "/decks/dark-magician/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "dark magician deck yugioh",
+      "path": "/decks/dark-magician/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "dark magician deck 2026",
+      "path": "/decks/dark-magician/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Specific year or pure competitive composition not verified",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "dark magician yugioh deck",
+      "path": "/decks/dark-magician/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "dark magician deck 2025",
+      "path": "/decks/dark-magician/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Specific year or pure competitive composition not verified",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck dark magician",
+      "path": "/decks/dark-magician/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "darklord deck 2026",
+      "path": "/decks/darklord/",
+      "role": "primary",
+      "coverage": "dated-reference",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Historical 2026 result does not certify current meta or pure build",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh darklord deck",
+      "path": "/decks/darklord/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "darklord deck yugioh",
+      "path": "/decks/darklord/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "darklord deck",
+      "path": "/decks/darklord/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "doomz deck",
+      "path": "/decks/doomz/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "dracotail deck",
+      "path": "/decks/dracotail/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh dracotail deck",
+      "path": "/decks/dracotail/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "dracotail decks",
+      "path": "/decks/dracotail/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "dragonmaid deck",
+      "path": "/decks/dragonmaid/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh dragonmaid deck",
+      "path": "/decks/dragonmaid/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "dragonmaid yugioh deck",
+      "path": "/decks/dragonmaid/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "enneacraft deck",
+      "path": "/decks/enneacraft/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "exodia deck",
+      "path": "/decks/exodia/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck exodia yu gi oh",
+      "path": "/decks/exodia/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh exodia deck",
+      "path": "/decks/exodia/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck yu gi oh exodia",
+      "path": "/decks/exodia/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "exodia deck yugioh",
+      "path": "/decks/exodia/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "exosister deck",
+      "path": "/decks/exosister/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "gagaga deck 2026",
+      "path": "/decks/gagaga/",
+      "role": "primary",
+      "coverage": "conditional",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Specific year or pure competitive composition not verified",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "gladiator beast deck 2026",
+      "path": "/decks/gladiator-beast/",
+      "role": "primary",
+      "coverage": "conditional",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Specific year or pure competitive composition not verified",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "gladiator beast deck",
+      "path": "/decks/gladiator-beast/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck gladiator beast",
+      "path": "/decks/gladiator-beast/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "gladiator beast decklist",
+      "path": "/decks/gladiator-beast/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "hecahands deck 2026",
+      "path": "/decks/hecahands/",
+      "role": "primary",
+      "coverage": "dated-reference",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Historical 2026 result does not certify current meta or pure build",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "hecahands deck",
+      "path": "/decks/hecahands/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh deck hero",
+      "path": "/decks/hero/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh hero deck",
+      "path": "/decks/hero/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "hero deck",
+      "path": "/decks/hero/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "hero deck yu gi oh",
+      "path": "/decks/hero/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "hero decklist",
+      "path": "/decks/hero/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh hero deck",
+      "path": "/decks/hero/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck hero",
+      "path": "/decks/hero/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "infernity deck 2026",
+      "path": "/decks/infernity/",
+      "role": "primary",
+      "coverage": "conditional",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Specific year or pure competitive composition not verified",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "kewl tune deck",
+      "path": "/decks/kewl-tune/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "kewl tune decklist",
+      "path": "/decks/kewl-tune/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh kewl tune deck",
+      "path": "/decks/kewl-tune/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "lightsworn deck",
+      "path": "/decks/lightsworn/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh lightsworn deck",
+      "path": "/decks/lightsworn/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "lightsworn deck 2026",
+      "path": "/decks/lightsworn/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Specific year or pure competitive composition not verified",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "lightsworn deck 2025",
+      "path": "/decks/lightsworn/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Specific year or pure competitive composition not verified",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "lunalight deck",
+      "path": "/decks/lunalight/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck lunalight",
+      "path": "/decks/lunalight/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "magnet warrior deck",
+      "path": "/decks/magnet-warrior/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh magnet warrior deck",
+      "path": "/decks/magnet-warrior/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "mitsurugi deck",
+      "path": "/decks/mitsurugi/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "mitsurugi yugioh deck",
+      "path": "/decks/mitsurugi/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "mitsurugi decks",
+      "path": "/decks/mitsurugi/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "predaplant deck",
+      "path": "/decks/predaplant/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh predaplant deck",
+      "path": "/decks/predaplant/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "predaplant deck yugioh",
+      "path": "/decks/predaplant/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "predaplant yugioh deck",
+      "path": "/decks/predaplant/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "purrely deck",
+      "path": "/decks/purrely/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "radiant typhoon deck list",
+      "path": "/decks/radiant-typhoon/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "radiant typhoon deck",
+      "path": "/decks/radiant-typhoon/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh radiant typhoon deck",
+      "path": "/decks/radiant-typhoon/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "raidraptor deck",
+      "path": "/decks/raidraptor/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "raidraptor yugioh deck",
+      "path": "/decks/raidraptor/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "shining sarcophagus deck",
+      "path": "/decks/shining-sarcophagus/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh shining sarcophagus deck",
+      "path": "/decks/shining-sarcophagus/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "six samurai deck",
+      "path": "/decks/six-samurai/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck six samurai",
+      "path": "/decks/six-samurai/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh six samurai deck",
+      "path": "/decks/six-samurai/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yu gi oh deck six samurai",
+      "path": "/decks/six-samurai/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "six samurai yugioh deck",
+      "path": "/decks/six-samurai/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck six samurai",
+      "path": "/decks/six-samurai/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "six samurai deck yugioh",
+      "path": "/decks/six-samurai/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "six samurai deck 2025",
+      "path": "/decks/six-samurai/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Specific year or pure competitive composition not verified",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "sky striker deck",
+      "path": "/decks/sky-striker/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh sky striker deck",
+      "path": "/decks/sky-striker/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "sky striker deck 2026",
+      "path": "/decks/sky-striker/",
+      "role": "support",
+      "coverage": "dated-reference",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Historical 2026 result does not certify current meta or pure build",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "sky striker yugioh deck",
+      "path": "/decks/sky-striker/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh toon deck",
+      "path": "/decks/toon/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "toon deck",
+      "path": "/decks/toon/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck toon",
+      "path": "/decks/toon/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "toon decks",
+      "path": "/decks/toon/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "traptrix deck",
+      "path": "/decks/traptrix/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck traptrix",
+      "path": "/decks/traptrix/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "witchcraft deck",
+      "path": "/decks/witchcrafter/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "witchcrafter deck",
+      "path": "/decks/witchcrafter/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; dated 2026 tournament reference",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yubel deck",
+      "path": "/decks/yubel/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yubel deck yugioh",
+      "path": "/decks/yubel/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh deck yubel",
+      "path": "/decks/yubel/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh yubel deck",
+      "path": "/decks/yubel/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yummy deck",
+      "path": "/decks/yummy/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh yummy deck",
+      "path": "/decks/yummy/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yummy deck yugioh",
+      "path": "/decks/yummy/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yummy yu gi oh deck",
+      "path": "/decks/yummy/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yummy yugioh deck",
+      "path": "/decks/yummy/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "pure yummy deck",
+      "path": "/decks/yummy/",
+      "role": "support",
+      "coverage": "conditional",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Specific year or pure competitive composition not verified",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck zombie yugioh",
+      "path": "/decks/zombie/",
+      "role": "primary",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "yugioh zombie deck",
+      "path": "/decks/zombie/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "zombie deck yugioh",
+      "path": "/decks/zombie/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "zombie deck",
+      "path": "/decks/zombie/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    },
+    {
+      "keyword": "deck zombie",
+      "path": "/decks/zombie/",
+      "role": "support",
+      "coverage": "practice-task",
+      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example",
+      "limitation": "Practice list does not certify competitive strategy",
+      "serp": "original US sample retained; independent exact current US rank not measured"
+    }
+  ]
+}
