@@ -1,0 +1,8 @@
+import test from "node:test";import assert from "node:assert/strict";import {routes} from "../src/routes.mjs";import {parseYDK,exportYDK,atLeast,shuffled,rng,packs,structuralCheck,normalize,emptyDeck} from "../src/engine.mjs";
+test("75 unique planned routes",()=>{assert.equal(routes.length,75);assert.equal(new Set(routes.map(r=>r.path)).size,75);assert.ok(routes.every(r=>!r.index));});
+test("YDK round trip and invalid rows",()=>{const p=parseYDK("#main\n123\n123\ninvalid\n#extra\n456\n!side\n789");assert.deepEqual(p.invalid,["invalid"]);assert.deepEqual(parseYDK(exportYDK(p.deck)).deck,p.deck);});
+test("hypergeometric exact and boundaries",()=>{assert.ok(Math.abs(atLeast(40,3,5)-0.3375506072874494)<1e-9);assert.equal(atLeast(40,0,5),0);assert.equal(atLeast(40,40,5),1);assert.throws(()=>atLeast(40,41,5));});
+test("draw conservation and seed",()=>{const a=[1,2,3,3,4];const b=shuffled(a,rng(12));assert.deepEqual(b,shuffled(a,rng(12)));assert.deepEqual([...b].sort(),a);});
+test("pack shape and pool",()=>{const p=packs([1,2],9,10,5);assert.equal(p.length,10);assert.ok(p.every(a=>a.length===9&&a.every(n=>n===1||n===2)));assert.deepEqual(p,packs([1,2],9,10,5));});
+test("checks never certify legality",()=>{const d=emptyDeck();d.main=[1,1,1,1,2];const c=structuralCheck(d,new Map([[1,{name:"Example",type:"Normal Monster"}]]));assert.ok(c.issues.some(x=>x.includes("three")));assert.deepEqual(c.unknown,[2]);assert.equal(c.complete,false);});
+test("normalize drops duplicate ids and art/effect fields",()=>{const a=normalize([{id:1,name:"A",desc:"text",card_images:[{}]},{id:1,name:"A"},{id:0,name:"bad"}]);assert.equal(a.length,1);assert.equal(a[0].desc,undefined);assert.equal(a[0].card_images,undefined);});
