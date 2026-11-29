@@ -1,0 +1,547 @@
+{
+  "source": "https://img.yugioh-card.com/en/downloads/alt_format/2010-03-01.pdf",
+  "effective": "2010-03-01",
+  "format": "Advanced",
+  "rows": [
+    {
+      "name": "Black Luster Soldier - Envoy of the Beginning",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Chaos Emperor Dragon - Envoy of the End",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Cyber Jar",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Cyber-Stein",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Dark Magician of Chaos",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Destiny HERO - Disk Commander",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Fiber Jar",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Magical Scientist",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Magician of Faith",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Makyura the Destructor",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Sinister Serpent",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Tribe-Infecting Virus",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Tsukuyomi",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Victory Dragon",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Witch of the Black Forest",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Yata-Garasu",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Thousand-Eyes Restrict",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Dark Strike Fighter",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Butterfly Dagger - Elma",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Card of Safe Return",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Change of Heart",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Confiscation",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Dark Hole",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Delinquent Duo",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Dimension Fusion",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Graceful Charity",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Harpie's Feather Duster",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Last Will",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Metamorphosis",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Mirage of Nightmare",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Monster Reborn",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Painful Choice",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Pot of Greed",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Premature Burial",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Raigeki",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Snatch Steal",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Temple of the Kings",
+      "status": "Forbidden"
+    },
+    {
+      "name": "The Forceful Sentry",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Crush Card Virus",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Exchange of the Spirit",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Imperial Order",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Last Turn",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Ring of Destruction",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Sixth Sense",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Time Seal",
+      "status": "Forbidden"
+    },
+    {
+      "name": "Left Arm of the Forbidden One",
+      "status": "Limited"
+    },
+    {
+      "name": "Left Leg of the Forbidden One",
+      "status": "Limited"
+    },
+    {
+      "name": "Right Arm of the Forbidden One",
+      "status": "Limited"
+    },
+    {
+      "name": "Right Leg of the Forbidden One",
+      "status": "Limited"
+    },
+    {
+      "name": "Blackwing - Gale the Whirlwind",
+      "status": "Limited"
+    },
+    {
+      "name": "Card Trooper",
+      "status": "Limited"
+    },
+    {
+      "name": "Chaos Sorcerer",
+      "status": "Limited"
+    },
+    {
+      "name": "Dark Armed Dragon",
+      "status": "Limited"
+    },
+    {
+      "name": "Elemental HERO Stratos",
+      "status": "Limited"
+    },
+    {
+      "name": "Exodia the Forbidden One",
+      "status": "Limited"
+    },
+    {
+      "name": "Gladiator Beast Bestiari",
+      "status": "Limited"
+    },
+    {
+      "name": "Gorz the Emissary of Darkness",
+      "status": "Limited"
+    },
+    {
+      "name": "Lumina, Lightsworn Summoner",
+      "status": "Limited"
+    },
+    {
+      "name": "Marshmallon",
+      "status": "Limited"
+    },
+    {
+      "name": "Mezuki",
+      "status": "Limited"
+    },
+    {
+      "name": "Mind Master",
+      "status": "Limited"
+    },
+    {
+      "name": "Morphing Jar",
+      "status": "Limited"
+    },
+    {
+      "name": "Necro Gardna",
+      "status": "Limited"
+    },
+    {
+      "name": "Necroface",
+      "status": "Limited"
+    },
+    {
+      "name": "Neo-Spacian Grand Mole",
+      "status": "Limited"
+    },
+    {
+      "name": "Night Assailant",
+      "status": "Limited"
+    },
+    {
+      "name": "Plaguespreader Zombie",
+      "status": "Limited"
+    },
+    {
+      "name": "Rescue Cat",
+      "status": "Limited"
+    },
+    {
+      "name": "Sangan",
+      "status": "Limited"
+    },
+    {
+      "name": "Snipe Hunter",
+      "status": "Limited"
+    },
+    {
+      "name": "Spirit Reaper",
+      "status": "Limited"
+    },
+    {
+      "name": "Summoner Monk",
+      "status": "Limited"
+    },
+    {
+      "name": "Tragoedia",
+      "status": "Limited"
+    },
+    {
+      "name": "Black Rose Dragon",
+      "status": "Limited"
+    },
+    {
+      "name": "Brionac, Dragon of the Ice Barrier",
+      "status": "Limited"
+    },
+    {
+      "name": "Goyo Guardian",
+      "status": "Limited"
+    },
+    {
+      "name": "Advanced Ritual Art",
+      "status": "Limited"
+    },
+    {
+      "name": "Allure of Darkness",
+      "status": "Limited"
+    },
+    {
+      "name": "Brain Control",
+      "status": "Limited"
+    },
+    {
+      "name": "Burial from a Different Dimension",
+      "status": "Limited"
+    },
+    {
+      "name": "Card Destruction",
+      "status": "Limited"
+    },
+    {
+      "name": "Charge of the Light Brigade",
+      "status": "Limited"
+    },
+    {
+      "name": "Cold Wave",
+      "status": "Limited"
+    },
+    {
+      "name": "Destiny Draw",
+      "status": "Limited"
+    },
+    {
+      "name": "Emergency Teleport",
+      "status": "Limited"
+    },
+    {
+      "name": "Foolish Burial",
+      "status": "Limited"
+    },
+    {
+      "name": "Future Fusion",
+      "status": "Limited"
+    },
+    {
+      "name": "Giant Trunade",
+      "status": "Limited"
+    },
+    {
+      "name": "Heavy Storm",
+      "status": "Limited"
+    },
+    {
+      "name": "Level Limit - Area B",
+      "status": "Limited"
+    },
+    {
+      "name": "Limiter Removal",
+      "status": "Limited"
+    },
+    {
+      "name": "Megamorph",
+      "status": "Limited"
+    },
+    {
+      "name": "Mind Control",
+      "status": "Limited"
+    },
+    {
+      "name": "Monster Gate",
+      "status": "Limited"
+    },
+    {
+      "name": "Mystical Space Typhoon",
+      "status": "Limited"
+    },
+    {
+      "name": "One for One",
+      "status": "Limited"
+    },
+    {
+      "name": "Overload Fusion",
+      "status": "Limited"
+    },
+    {
+      "name": "Reasoning",
+      "status": "Limited"
+    },
+    {
+      "name": "Reinforcement of the Army",
+      "status": "Limited"
+    },
+    {
+      "name": "Scapegoat",
+      "status": "Limited"
+    },
+    {
+      "name": "Swords of Revealing Light",
+      "status": "Limited"
+    },
+    {
+      "name": "Call of the Haunted",
+      "status": "Limited"
+    },
+    {
+      "name": "Ceasefire",
+      "status": "Limited"
+    },
+    {
+      "name": "Gravity Bind",
+      "status": "Limited"
+    },
+    {
+      "name": "Magic Cylinder",
+      "status": "Limited"
+    },
+    {
+      "name": "Magical Explosion",
+      "status": "Limited"
+    },
+    {
+      "name": "Mind Crush",
+      "status": "Limited"
+    },
+    {
+      "name": "Mirror Force",
+      "status": "Limited"
+    },
+    {
+      "name": "Ojama Trio",
+      "status": "Limited"
+    },
+    {
+      "name": "Return from the Different Dimension",
+      "status": "Limited"
+    },
+    {
+      "name": "Solemn Judgment",
+      "status": "Limited"
+    },
+    {
+      "name": "The Transmigration Prophecy",
+      "status": "Limited"
+    },
+    {
+      "name": "Torrential Tribute",
+      "status": "Limited"
+    },
+    {
+      "name": "Trap Dustshoot",
+      "status": "Limited"
+    },
+    {
+      "name": "Wall of Revealing Light",
+      "status": "Limited"
+    },
+    {
+      "name": "Cyber Dragon",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Dandylion",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Destiny HERO - Malicious",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Goblin Zombie",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Honest",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Judgment Dragon",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Lonefire Blossom",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Treeborn Frog",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Demise, King of Armageddon",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Dewloren, Tiger King of the Ice Barrier",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Black Whirlwind",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Chain Strike",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Gold Sarcophagus",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Magical Stone Excavation",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "United We Stand",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Bottomless Trap Hole",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Royal Decree",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Royal Oppression",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Skill Drain",
+      "status": "Semi-Limited"
+    },
+    {
+      "name": "Ultimate Offering",
+      "status": "Semi-Limited"
+    }
+  ]
+}
