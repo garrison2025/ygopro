@@ -13,6 +13,10 @@ export const competitiveReferences=Object.freeze([
  {scope:"lightsworn",format:"Edison",title:"Lightsworn",date:null,event:"EWCQMIL24",result:"9th",url:"https://www.formatlibrary.com/decks/36617"}
 ]);
 export const competitionArchives=Object.freeze([
+ {format:"TCG",title:"Official YCS Orlando Advanced lists (Nov 8, 2026)",url:"https://yugiohblog.konami.com/2026/ycs/ycs-orlando-advanced-main-event-top-32-deck-lists/"},
+ {format:"Genesys",title:"Official YCS Orlando Genesys lists (Nov 8, 2026)",url:"https://yugiohblog.konami.com/2026/ycs/ycs-orlando-genesys-main-event-top-32-deck-lists/"},
+ {format:"Genesys",title:"Official October / November 2026 recap",url:"https://yugiohblog.konami.com/2026/genesys/october-november-2026-genesys-recap/"},
+ {format:"Master Duel",title:"EXW Arena #152 community tournament report (Nov 28, 2026)",url:"https://www.masterduelmeta.com/articles/tournaments/exw-arena/152/report"},
  {format:"TCG",title:"YGOPRODeck tournament archive",url:"https://ygoprodeck.com/tournaments/"},
  {format:"Genesys",title:"Genesys YCS Orlando",url:"https://ygoprodeck.com/tournament/genesys-ycs-orlando-5287"},
  {format:"OCG",title:"YGOPRODeck tournament archive (select OCG)",url:"https://ygoprodeck.com/tournaments/"},
@@ -26,6 +30,6 @@ export function referenceRows(scope="",format=""){return competitiveReferences.f
 const e=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 export function competitionMarkup(scope="",format=""){
  const rows=referenceRows(scope,format),archives=competitionArchives.filter(x=>!format||x.format===format);
- if(scope&&!rows.length)return "";
+ 
  return '<details class="task-guide"><summary>Competitive references and tournament archives</summary><p>Selected published results, not a complete sample, tier list or win-rate estimate. Formats are independent. External references link to the original list or event; they are not automatically importable. Local official event lists, when available, are separate from these references.</p>'+rows.map(x=>'<div class="deckrow"><span><a href="'+e(x.url)+'" target="_blank" rel="noopener noreferrer">'+e(x.title)+'</a><small> · '+e(x.format+" · "+x.event+(x.date?" · "+x.date:" · date not confirmed"))+'</small></span><strong>'+e(x.result)+'</strong></div>').join("")+'<h3>Format-specific archives</h3><ul>'+archives.map(x=>'<li><a href="'+e(x.url)+'" target="_blank" rel="noopener noreferrer">'+e(x.format+" · "+x.title)+'</a></li>').join("")+'</ul></details>';
 }
