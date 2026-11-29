@@ -1,6 +1,6 @@
 import {counts} from "./engine.mjs";
 export function mapMasterDuel(vector,rawCards){
- if(!/^\d{4}-\d{2}-\d{2}$/.test(vector?.date||"")||!vector.regulation||typeof vector.regulation!=="object")throw Error("Invalid vector");
+ if(!validEffectiveDate(vector?.date)||!vector.regulation||typeof vector.regulation!=="object")throw Error("Invalid vector");
  const lookup=new Map();
  for(const c of rawCards){const cid=Number(c.misc_info?.[0]?.konami_id),id=Number(c.id);if(!Number.isSafeInteger(cid)||cid<=0||!Number.isSafeInteger(id)||id<=0)continue;const a=lookup.get(cid)||new Set();a.add(id);lookup.set(cid,a);}
  const restrictions={},unmatched=[],ambiguous=[];
@@ -16,18 +16,22 @@ export function parseDigitalList(input,format){
  for(const row of input.rows){if(!Number.isSafeInteger(row.id)||row.id<=0||!statuses.includes(row.status)||Object.hasOwn(restrictions,row.id))throw Error("Invalid or duplicate restriction");restrictions[row.id]=row.status;}
  return {effective:input.effective,restrictions,source:"User-provided list",userProvided:true};
 }
+export function activeDigitalRestrictions(pool,today=new Date().toISOString().slice(0,10)){
+ const r=pool?.restrictions;if(!r||typeof r!=="object"||Array.isArray(r)||!validEffectiveDate(pool.effective)||pool.effective>today)return null;
+ return r;
+}
 export function digitalCheck(deck,cards,format,pool,today=new Date().toISOString().slice(0,10)){
- const issues=[],notices=[],usage={1:0,2:0,3:0};const restrictions=pool?.restrictions;
+ const issues=[],notices=[],usage={1:0,2:0,3:0};const restrictions=activeDigitalRestrictions(pool,today);
  if(deck.side.length)issues.push("Side Deck is not used in standard in-game ranked play.");
  if(format==="Duel Links"&&deck.extra.length>9)issues.push("Extra Deck exceeds the nine unlocked Speed Duel slots.");
  if(format==="Duel Links")notices.push("Speed Duel baseline only; account unlocks, Skills and Rush Duel are not evaluated.");
- if(restrictions&&(!validEffectiveDate(pool.effective)||pool.effective>today)){notices.push("Restriction snapshot is invalid or not yet effective; current restrictions cannot be checked.");return {issues,notices,usage};}
- if(!restrictions){notices.push("No independent restriction list loaded; legality cannot be checked.");return {issues,notices,usage};}
+ if(pool?.restrictions&&!restrictions){notices.push("Restriction snapshot is invalid or not yet effective; current restrictions cannot be checked.");return {issues,notices,usage,restrictionsAvailable:false};}
+ if(!restrictions){notices.push("No independent restriction list loaded; legality cannot be checked.");return {issues,notices,usage,restrictionsAvailable:false};}
  for(const [id,n] of counts([...deck.main,...deck.extra])){const s=restrictions[id],name=cards.get(id)?.name||"#"+id;if(s==="Forbidden")issues.push(name+": Forbidden.");if(format==="Master Duel"){const cap={Limited:1,"Semi-Limited":2}[s];if(cap&&n>cap)issues.push(name+": "+s+" (max "+cap+").");}else{const cap={"Limited 1":1,"Limited 2":2,"Limited 3":3}[s];if(cap)usage[cap]+=n;}}
  if(format==="Duel Links")for(const cap of [1,2,3])if(usage[cap]>cap)issues.push("Shared Limited "+cap+" group: "+usage[cap]+"/"+cap+".");
  notices.push((pool.userProvided?"User-imported":"Bundled community")+" restriction snapshot effective "+pool.effective+". Verify current in-game list; no certification.");
  if(pool.unmatched?.length)notices.push(pool.unmatched.length+" unmatched source IDs.");
- return {issues,notices,usage};
+ return {issues,notices,usage,restrictionsAvailable:true};
 }
 
 // Paste exact English names under restriction group headings; unknown and duplicate IDs fail closed.

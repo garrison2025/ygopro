@@ -1,5 +1,5 @@
 import {counts,zones,structuralCheck} from "./engine.mjs";
-import {digitalCheck} from "./digital-rules.mjs";
+import {digitalCheck,activeDigitalRestrictions} from "./digital-rules.mjs";
 export const apiFormats={"TCG":"tcg","Genesys":"genesys","GOAT":"goat","Master Duel":"master duel","Duel Links":"duel links"};
 export function inspectDeck(deck,cards,format,data,cap=100){
  const result=structuralCheck(deck,cards,format), issues=[...result.issues], notices=[];
@@ -23,4 +23,4 @@ export function inspectDeck(deck,cards,format,data,cap=100){
  }
  return {...result,issues:[...new Set(issues)],notices,points,digital,complete:false};
 }
-export function poolCards(catalog,data,format){const p=data?.formats?.[format];if(!p)return [];const ids=new Set(p.ids);return catalog.filter(c=>ids.has(c.id)&&(!["Edison","Master Duel","Duel Links"].includes(format)||p.restrictions?.[c.id]!=="Forbidden"));}
+export function poolCards(catalog,data,format,today=new Date().toISOString().slice(0,10)){const p=data?.formats?.[format];if(!p)return [];const ids=new Set(p.ids);const restrictions=format==="Edison"?p.restrictions:["Master Duel","Duel Links"].includes(format)?activeDigitalRestrictions(p,today):null;return catalog.filter(c=>ids.has(c.id)&&restrictions?.[c.id]!=="Forbidden");}
