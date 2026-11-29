@@ -1,0 +1,7 @@
+# Card Workshop deployment and rollback
+
+- Repository garrison2025/ygopro; production branch main; build command npm run build; output directory dist; Node 22; no Functions or paid runtime dependencies.
+- Current public preview https://ygopro.pages.dev/ stays noindex. RELEASE_MODE defaults to preview. Production requires the checked-in reviewed release-policy.json with actual custom HTTPS origin and approved paths. Do not use fixture domains.
+- Each build emits build-info.json and release-manifest.json (exact file hashes, sizes, gzip estimates and commit; manifest itself excluded). Static CI verifies every listed file and detects added/missing/changed files. The manifest is a release integrity record, not a signature or a guarantee of external rights.
+- Cloudflare dashboard: choose the previously accepted deployment and roll back the complete release, not individual data files. Verify build-info.json commit matches the selected known SHA, check manifest and run node scripts/verify-preview.mjs https://ygopro.pages.dev EXACT_SHA. This is a procedure; actual Cloudflare rollback has not been executed. Fixture rollback unit test demonstrates detection of mixed versions only.
+- Before opening indexing: confirm actual domain and operator contact, source reuse decision, approved page list and production rehearsal. Ads and analytics remain disabled until separate owner approval. Do not infer commercial authorization from API or competitor availability.
