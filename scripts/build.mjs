@@ -11,7 +11,7 @@ const meta=new Map(plan.map(p=>[p.path,p]));
 if(meta.size!==75||routes.some(r=>!meta.has(r.path)))throw Error("V2 route mapping mismatch");
 const out="dist";
 await rm(out,{recursive:true,force:true});await mkdir(out+"/assets",{recursive:true});
-for(const f of ["app.mjs","engine.mjs","routes.mjs","rules.mjs","catalog.mjs","playtest.mjs","analysis-tools.mjs","starters.mjs","historical.mjs","digital-rules.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
+for(const f of ["app.mjs","engine.mjs","routes.mjs","rules.mjs","catalog.mjs","playtest.mjs","analysis-tools.mjs","starters.mjs","historical.mjs","digital-rules.mjs","collection.mjs","artwork.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
 await mkdir(out+"/data",{recursive:true});
 try{await cp("data/cards.json",out+"/data/cards.json");}catch(err){if(err.code!=="ENOENT")throw err;await writeFile(out+"/data/cards.json",JSON.stringify({source:null,reviewed:false,cards:[]}));}
 try{await cp("data/formats.json",out+"/data/formats.json");}catch(err){if(err.code!=="ENOENT")throw err;await writeFile(out+"/data/formats.json",JSON.stringify({formats:{},officialVerified:false}));}
@@ -31,7 +31,7 @@ const policy=releasePolicy(JSON.parse(await readFile("release-policy.json","utf8
 function body(r){
  if(r.kind==="home")return home(stats);
  if(r.kind==="about")return '<h1>About Card Workshop</h1><p>Independent fan-oriented development preview. Not endorsed by or affiliated with Konami. Tools run locally; no competitive claims.</p>';
- if(r.kind==="privacy")return '<h1>Privacy</h1><p>Decks and imported card files are processed in your browser. Local storage persists deck settings on this device. No account, advertising or analytics is enabled in this preview. Hosting providers may retain standard request logs.</p>';
+ if(r.kind==="privacy")return '<h1>Privacy</h1><p>Decks and imported card files are processed in your browser. Local storage persists deck settings on this device. Optional user-selected images are resized and saved in browser IndexedDB, not sent to a server; images are excluded from JSON backups. No account, advertising or analytics is enabled in this preview. Hosting providers may retain standard request logs.</p>';
  if(r.kind==="sources")return '<h1>Data sources &amp; rights</h1><p>Catalog integration: <a href="https://ygoprodeck.com/api-guide/">YGOPRODeck API</a>. Edison uses a frozen community API card pool and the <a href="https://img.yugioh-card.com/en/downloads/alt_format/2010-03-01.pdf">March 2010 official Advanced restriction list</a>. Historical card effects and rulings are not verified. Master Duel restriction snapshot: <a href="https://github.com/DawnbrandBots/yaml-yugi-limit-regulation">YAML Yugi limit regulations</a>, with identity mapping from YGOPRODeck. Duel Links uses shared limit groups and requires a dated imported list. Other rules require independent review against <a href="https://www.yugioh-card.com/en/">official sources</a>. No original card artwork is bundled. API access is not a commercial redistribution license. This is an unverified development preview.</p>';
  return pageHeading(r)+'<div id="app" data-kind="'+e(r.kind)+'" data-scope="'+e(r.scope)+'" aria-live="polite"><p class="loading">Loading workspace…</p></div>'+contentHTML(r,context)+staticDirectory(r)+'<details class="related-tools"><summary>Related tools</summary><div class="tool-grid">'+links((meta.get(r.path)?.internal_links||"").split(";").map(s=>routes.find(x=>x.path===s.trim())).filter(Boolean))+'</div></details>';
 }
