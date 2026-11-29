@@ -7,7 +7,7 @@ const meta=new Map(plan.map(p=>[p.path,p]));
 if(meta.size!==75||routes.some(r=>!meta.has(r.path)))throw Error("V2 route mapping mismatch");
 const out="dist";
 await rm(out,{recursive:true,force:true});await mkdir(out+"/assets",{recursive:true});
-for(const f of ["app.mjs","engine.mjs","routes.mjs","rules.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
+for(const f of ["app.mjs","engine.mjs","routes.mjs","rules.mjs","catalog.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
 await mkdir(out+"/data",{recursive:true});
 try{await cp("data/cards.json",out+"/data/cards.json");}catch(err){if(err.code!=="ENOENT")throw err;await writeFile(out+"/data/cards.json",JSON.stringify({source:null,reviewed:false,cards:[]}));}
 try{await cp("data/formats.json",out+"/data/formats.json");}catch(err){if(err.code!=="ENOENT")throw err;await writeFile(out+"/data/formats.json",JSON.stringify({formats:{},officialVerified:false}));}
