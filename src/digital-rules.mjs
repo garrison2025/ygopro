@@ -29,3 +29,6 @@ export function digitalCheck(deck,cards,format,pool,today=new Date().toISOString
  if(pool.unmatched?.length)notices.push(pool.unmatched.length+" unmatched source IDs.");
  return {issues,notices,usage};
 }
+
+// Paste exact English names under restriction group headings; unknown and duplicate IDs fail closed.
+export function parseNamedRestrictions(text,catalog,format,effective){const allowed=format==="Duel Links"?["Forbidden","Limited 1","Limited 2","Limited 3"]:["Forbidden","Limited","Semi-Limited"];const norm=s=>s.normalize("NFKC").trim().replaceAll("’","'").replace(/\s+/g," ").toLowerCase();const names=new Map();for(const c of catalog){const k=norm(c.name),ids=names.get(k)||new Set();ids.add(c.id);names.set(k,ids);}const rows=[],bad=[];let status=null;if(typeof text!=="string"||text.length>250000)throw Error("Text too long.");for(const [i,line] of text.split(/\r?\n/).entries()){const s=line.trim();if(!s)continue;const h=allowed.find(x=>norm(x)===norm(s.replace(/:$/,"")));if(h){status=h;continue;}const ids=names.get(norm(s));if(!status||!ids||ids.size!==1){bad.push("Line "+(i+1)+": "+s.slice(0,100));continue;}rows.push({id:[...ids][0],status});}if(bad.length)throw Error("Unmatched names or missing headings: "+bad.slice(0,5).join(" · "));return parseDigitalList({format,effective,rows},format);}
