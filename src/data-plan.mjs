@@ -5,6 +5,6 @@ export function dataPlan(kind,scope){
  const cards=!directory&&kind!=="maker";
  const art=["builder","theme","tester","database","set","pack","draft"].includes(kind);
  const format=kind==="builder"?scope:kind==="theme"?"TCG":kind==="points"?"Genesys":kind==="ban"&&scope==="Master Duel"?"Master Duel":null;
- return {cards,art,format:formatPath(format)?format:null,starters:kind==="decks"||kind==="archetypes"};
+ return {cards,art,ruleArchive:kind==="points"||kind==="ban",format:formatPath(format)?format:null,starters:kind==="decks"||kind==="archetypes"};
 }
-export function dataPaths(kind,scope){const p=dataPlan(kind,scope);return [...(p.cards?["/data/cards.json"]:[]),...(p.format?[formatPath(p.format)]:[]),...(p.starters?["/data/starters.json"]:[])];}
+export function dataPaths(kind,scope){const p=dataPlan(kind,scope);return [...(p.cards?["/data/cards.json"]:[]),...(p.format?[formatPath(p.format)]:[]),...(p.starters?["/data/starters.json"]:[]),...(p.ruleArchive?["/data/regional-rules.json"]:[])];}
