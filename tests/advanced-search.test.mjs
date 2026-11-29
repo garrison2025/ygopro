@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {matchesAdvanced} from "../src/catalog.mjs";
+const c={race:"Dragon",archetype:"Blue-Eyes",level:8,atk:3000,def:2500,sets:[{name:"Set A",code:"A-001",rarity:"Common"},{name:"Set B",code:"B-001",rarity:"Ultra Rare"}]};
+test("advanced search combines ranges, archetype, set and printing rarity",()=>{assert.ok(matchesAdvanced(c,{race:"dragon",archetype:"blue",minLevel:"8",maxLevel:"8",minAtk:"3000",maxDef:"2500",printing:"B-001",rarity:"Ultra Rare"}));assert.equal(matchesAdvanced(c,{printing:"Set A",rarity:"Ultra Rare"}),false);assert.equal(matchesAdvanced(c,{maxAtk:2999}),false);assert.equal(matchesAdvanced({...c,def:null},{minDef:0}),false);assert.ok(matchesAdvanced(c,{}));});
