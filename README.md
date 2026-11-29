@@ -19,3 +19,6 @@ The separate `data/edison.json` snapshot was imported successfully: 3,662 pool I
 
 ## Digital formats (2026-11-29)
 Master Duel snapshot: YAML Yugi limit-regulation API, effective 2026-11-24; 213 records, 112 forbidden, 77 limited, 24 semi-limited. Konami database IDs mapped to passcodes through YGOPRODeck misc fields, zero unmatched or ambiguous IDs. Community snapshot, not official real-time certification. Duel Links Speed Duel has shared Limited 1/2/3 group totals, 20–30 main and at most 9 extra slots, no standard ranked Side Deck; dated user-supplied JSON list is supported for a session. No full current Duel Links restriction list, Skills, account unlocks or Rush Duel legality validated. The import ran 39 tests and a static build successfully.
+
+## SEO/GEO release foundation
+Run `npm run build && node scripts/check-dist.mjs` to verify initial HTML, unique metadata, links and preview safeguards. See `research/release-evidence.md`. Production indexation is deliberately blocked by the default release policy until the custom origin and approved index routes are confirmed. Do not change Cloudflare environment variables to production before release review.
