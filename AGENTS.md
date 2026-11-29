@@ -20,6 +20,9 @@
 - Never enable indexing, ads or analytics by changing defaults without the corresponding owner approval and release evidence.
 - Keep CSP, file-size limits, local-only deck/image handling, route-specific data loading and the 15,000-file / 20 MiB internal budgets.
 
+## Project-specific standard files
+Read and preserve: `BUILD-INTAKE-CONTRACT.md`, `DESIGN.md`, `SEO-GEO-PROJECT-BRIEF.md`, `SEO-GEO-QUALITY-GATE.md`, `SEO-GEO-RELEASE-EVIDENCE.md`, `GEO-GROWTH-STANDARD.md`, `TRUST-AND-STRUCTURED-DATA-GATE.md`, `RELEASE-STATE-CONTRACT.md`, `CALCULATION-QUALITY-GATE.md`, `TASTE-UI-PROTOCOL.md`, `IMPECCABLE-UI-QUALITY-GATE.md`, `MOTION-SHOWCASE-PROTOCOL.md`, `UI-RELEASE-EVIDENCE.md`, `QA-CHECKLIST.md` and `CLOUDFLARE.md`. `OPC-BUSINESS-GATE.md` is a legacy pointer; new-opportunity research is not repeated for this already approved site repair.
+
 ## Required checks
 Run `npm test`, `npm run build`, `node scripts/check-dist.mjs`, `node scripts/browser-ui.mjs`, `node scripts/browser-compatibility.mjs` and `node scripts/lighthouse-release.mjs` when the relevant workflow dependencies are available. Record exact commit SHA and actual results. Do not lower thresholds or delete tests to make a build pass.
 
