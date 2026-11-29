@@ -23,3 +23,29 @@ export function customSlotGroups(pool,slots){
 }
 export function simulateGroups(groups,number,seed){if(!Number.isInteger(number)||number<1||number>100||!groups.length||groups.some(g=>!g.rows.length||!Number.isInteger(g.count)||g.count<1)||groups.reduce((n,g)=>n+g.count,0)>20)throw Error("Invalid pack count or slots.");const random=rng(seed);return Array.from({length:number},()=>groups.flatMap(g=>Array.from({length:g.count},()=>({...g.rows[Math.floor(random()*g.rows.length)]}))));}
 export function modelOdds(groups,number,targetId,rarity=""){if(!Number.isInteger(number)||number<1||number>100||!Number.isSafeInteger(targetId)||targetId<=0||!groups.length||groups.some(g=>!g.rows.length||!Number.isInteger(g.count)||g.count<1))throw Error("Invalid probability inputs.");let logMiss=0,expected=0;for(const g of groups){const p=g.rows.filter(x=>x.id===targetId&&(!rarity||x.rarity===rarity)).length/g.rows.length;logMiss+=g.count*Math.log1p(-p);expected+=g.count*p;}return {perPack:Math.max(0,-Math.expm1(logMiss)),perBatch:Math.max(0,-Math.expm1(logMiss*number)),expectedPerPack:expected,expectedBatch:expected*number};}
+
+export const manualZones=["pile","hand","field","spelltrap","grave","banished","extra"];
+export function beginManualTest(deck,n,seed,life=8000){
+ const basic=beginTest(deck,n,seed);let uid=0;const zones=Object.fromEntries(manualZones.map(z=>[z,(basic[z]||[]).map(id=>({id,uid:++uid,faceDown:false,defense:false,counters:0}))]));
+ return {zones,life,nextUid:uid+1};
+}
+export function manualMove(state,from,index,to,top=false){
+ if(!manualZones.includes(from)||!manualZones.includes(to)||!Number.isInteger(index)||index<0||index>=state.zones[from].length||from===to&&to!=="pile")return null;
+ const next=structuredClone(state),card=next.zones[from].splice(index,1)[0];
+ // Tokens cease to exist outside the field. Never add a token to a deck or hand.
+ if(card.id===null&&!["field","spelltrap"].includes(to))return next;
+ card.faceDown=false;card.defense=false;card.counters=0;
+ if(to==="pile"&&top)next.zones[to].unshift(card);else next.zones[to].push(card);
+ return next;
+}
+export function manualModify(state,zone,index,action){
+ if(!["field","spelltrap"].includes(zone)||!state.zones[zone]?.[index])return null;
+ const next=structuredClone(state),c=next.zones[zone][index];
+ if(action==="flip"){if(c.id===null)return null;c.faceDown=!c.faceDown;}
+ else if(action==="position"){if(zone!=="field")return null;c.defense=!c.defense;}
+ else if(action==="counter+")c.counters=Math.min(999,c.counters+1);
+ else if(action==="counter-")c.counters=Math.max(0,c.counters-1);
+ else return null;return next;
+}
+export function manualToken(state){const next=structuredClone(state);if(next.zones.field.length>=100)return null;next.zones.field.push({id:null,uid:next.nextUid++,faceDown:false,defense:false,counters:0});return next;}
+export function manualShuffle(state,seed){const next=structuredClone(state);next.zones.pile=shuffled(next.zones.pile,rng(seed));return next;}

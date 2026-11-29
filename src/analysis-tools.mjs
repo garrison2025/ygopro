@@ -25,7 +25,7 @@ export function validateBackup(raw){
  const deck=cleanDeck(raw.deck);if(!Array.isArray(raw.slots)||raw.slots.length>50)throw Error("Invalid saved deck library.");
  const slots=raw.slots.map(s=>{if(!s||typeof s.name!=="string"||!s.name.trim()||s.name.length>60)throw Error("Invalid saved deck name.");return {name:s.name,deck:cleanDeck(s.deck)};});
  if(!raw.collection||typeof raw.collection!=="object"||Array.isArray(raw.collection))throw Error("Invalid collection.");
- const entries=Object.entries(raw.collection);if(entries.length>100000||entries.some(([id,v])=>!/^[1-9]\d*$/.test(id)||!Number.isSafeInteger(Number(id))||typeof v!=="boolean"))throw Error("Invalid collection card entries.");
+ const entries=Object.entries(raw.collection);if(entries.length>100000||entries.some(([id,v])=>!/^[1-9]\d*$/.test(id)||!Number.isSafeInteger(Number(id))||typeof v!=="boolean"&&!(Number.isSafeInteger(v)&&v>=0&&v<=999)))throw Error("Invalid collection card entries.");
  return {schema:"card-workshop-backup",version:1,deck,slots,collection:Object.fromEntries(entries)};
 }
 export function writeBackup(storage,raw){
