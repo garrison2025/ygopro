@@ -1,0 +1,238 @@
+{
+  "summary": {
+    "themesMatched": 37,
+    "setsMatched": 14,
+    "missingThemes": [
+      "/decks/buster-blader/",
+      "/decks/d-d-d/",
+      "/decks/zombie/"
+    ],
+    "missingSets": [
+      "/card-sets/duelists-advance/"
+    ]
+  },
+  "themes": [
+    {
+      "path": "/decks/ancient-gear/",
+      "count": 43
+    },
+    {
+      "path": "/decks/artmage/",
+      "count": 11
+    },
+    {
+      "path": "/decks/blue-eyes/",
+      "count": 43
+    },
+    {
+      "path": "/decks/branded/",
+      "count": 23
+    },
+    {
+      "path": "/decks/buster-blader/",
+      "count": 0
+    },
+    {
+      "path": "/decks/chaos/",
+      "count": 45
+    },
+    {
+      "path": "/decks/crystal-beast/",
+      "count": 30
+    },
+    {
+      "path": "/decks/cyber-dragon/",
+      "count": 27
+    },
+    {
+      "path": "/decks/d-d-d/",
+      "count": 0
+    },
+    {
+      "path": "/decks/dark-magician/",
+      "count": 52
+    },
+    {
+      "path": "/decks/darklord/",
+      "count": 29
+    },
+    {
+      "path": "/decks/doomz/",
+      "count": 12
+    },
+    {
+      "path": "/decks/dracotail/",
+      "count": 14
+    },
+    {
+      "path": "/decks/dragonmaid/",
+      "count": 19
+    },
+    {
+      "path": "/decks/enneacraft/",
+      "count": 14
+    },
+    {
+      "path": "/decks/exodia/",
+      "count": 12
+    },
+    {
+      "path": "/decks/exosister/",
+      "count": 17
+    },
+    {
+      "path": "/decks/gagaga/",
+      "count": 29
+    },
+    {
+      "path": "/decks/gladiator-beast/",
+      "count": 56
+    },
+    {
+      "path": "/decks/hecahands/",
+      "count": 14
+    },
+    {
+      "path": "/decks/hero/",
+      "count": 9
+    },
+    {
+      "path": "/decks/infernity/",
+      "count": 33
+    },
+    {
+      "path": "/decks/kewl-tune/",
+      "count": 14
+    },
+    {
+      "path": "/decks/lightsworn/",
+      "count": 43
+    },
+    {
+      "path": "/decks/lunalight/",
+      "count": 24
+    },
+    {
+      "path": "/decks/magnet-warrior/",
+      "count": 8
+    },
+    {
+      "path": "/decks/mitsurugi/",
+      "count": 14
+    },
+    {
+      "path": "/decks/predaplant/",
+      "count": 27
+    },
+    {
+      "path": "/decks/purrely/",
+      "count": 16
+    },
+    {
+      "path": "/decks/radiant-typhoon/",
+      "count": 12
+    },
+    {
+      "path": "/decks/raidraptor/",
+      "count": 52
+    },
+    {
+      "path": "/decks/shining-sarcophagus/",
+      "count": 7
+    },
+    {
+      "path": "/decks/six-samurai/",
+      "count": 53
+    },
+    {
+      "path": "/decks/sky-striker/",
+      "count": 35
+    },
+    {
+      "path": "/decks/toon/",
+      "count": 31
+    },
+    {
+      "path": "/decks/traptrix/",
+      "count": 17
+    },
+    {
+      "path": "/decks/witchcrafter/",
+      "count": 26
+    },
+    {
+      "path": "/decks/yubel/",
+      "count": 5
+    },
+    {
+      "path": "/decks/yummy/",
+      "count": 14
+    },
+    {
+      "path": "/decks/zombie/",
+      "count": 0
+    }
+  ],
+  "sets": [
+    {
+      "path": "/card-sets/alliance-insight/",
+      "count": 100
+    },
+    {
+      "path": "/card-sets/battles-of-legend-glorious-gallery/",
+      "count": 146
+    },
+    {
+      "path": "/card-sets/beyond-the-brave/",
+      "count": 100
+    },
+    {
+      "path": "/card-sets/blazing-dominion/",
+      "count": 101
+    },
+    {
+      "path": "/card-sets/burst-protocol/",
+      "count": 101
+    },
+    {
+      "path": "/card-sets/chaos-origins/",
+      "count": 100
+    },
+    {
+      "path": "/card-sets/doom-of-dimensions/",
+      "count": 101
+    },
+    {
+      "path": "/card-sets/duelists-advance/",
+      "count": 0
+    },
+    {
+      "path": "/card-sets/justice-hunters/",
+      "count": 60
+    },
+    {
+      "path": "/card-sets/legendary-arc-v-decks/",
+      "count": 106
+    },
+    {
+      "path": "/card-sets/legendary-modern-decks-2026/",
+      "count": 108
+    },
+    {
+      "path": "/card-sets/maze-of-muertos/",
+      "count": 126
+    },
+    {
+      "path": "/card-sets/phantom-revenge/",
+      "count": 60
+    },
+    {
+      "path": "/card-sets/retro-pack-2/",
+      "count": 102
+    },
+    {
+      "path": "/card-sets/the-chronicles-deck-spirit-charmers-all-foil-edition/",
+      "count": 50
+    }
+  ]
+}
