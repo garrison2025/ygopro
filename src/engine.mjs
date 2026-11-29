@@ -14,6 +14,7 @@ export const exportYDK=d=>"#created by Card Workshop\n#main\n"+d.main.join("\n")
 export function counts(ids){const m=new Map();for(const id of ids)m.set(id,(m.get(id)||0)+1);return m;}
 // Construction identities only: conditional name-changing effects do not merge identities.
 const constructionNames=new Map([
+ ["neo-spacian marine dolphin","neo-spacian aqua dolphin"],["neo-spacian twinkle moss","neo-spacian glow moss"],
  ...["Harpie Lady 1","Harpie Lady 2","Harpie Lady 3","Cyber Harpie Lady"].map(n=>[n.toLowerCase(),"harpie lady"]),
  ...["A Legendary Ocean","Lemuria, the Forgotten City","Pacifis, the Phantasm City","Magellanica, the Deep Sea City"].map(n=>[n.toLowerCase(),"umi"])
 ]);
