@@ -1,0 +1,13 @@
+import {mkdir,writeFile,rename,readFile} from "node:fs/promises";
+import {normalize} from "../src/engine.mjs";
+const url="https://db.ygoprodeck.com/api/v7/cardinfo.php";
+const response=await fetch(url,{signal:AbortSignal.timeout(120000),headers:{"User-Agent":"CardWorkshop-development/0.1"}});
+if(!response.ok)throw Error("Card API returned "+response.status);
+const raw=await response.json();
+const cards=normalize(raw);
+if(cards.length<10000)throw Error("Unexpectedly incomplete catalog: "+cards.length);
+await mkdir("data",{recursive:true});
+const payload=JSON.stringify({source:url,reviewed:false,cards});
+if(Buffer.byteLength(payload)>20*1024*1024)throw Error("Dataset exceeds budget; split before publishing.");
+await writeFile("data/cards.tmp.json",payload);await rename("data/cards.tmp.json","data/cards.json");
+console.log("Catalog synchronized for development review:",cards.length,"cards. No art or effect text included.");

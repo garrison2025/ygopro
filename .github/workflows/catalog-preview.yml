@@ -1,0 +1,36 @@
+name: Import factual catalog snapshot (development)
+on:
+  push:
+    branches: [build/v2-workbench]
+    paths: ['.github/workflows/catalog-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: catalog-development
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/build/v2-workbench'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: build/v2-workbench
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run sync:data
+      - run: node scripts/check-catalog.mjs
+      - run: npm test && npm run build && node scripts/check-dist.mjs
+      - name: Save reviewed-for-structure-only development snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/cards.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Import factual API snapshot for private development; not rights reviewed"
+          git push origin HEAD:build/v2-workbench

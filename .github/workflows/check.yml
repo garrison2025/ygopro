@@ -1,0 +1,22 @@
+name: Static preview checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: npm run build
+      - run: node --check src/app.mjs
+      - run: node scripts/check-dist.mjs
+      - run: node scripts/check-catalog.mjs && node scripts/check-coverage.mjs
+        if: ${{ hashFiles('data/formats.json') != '' }}

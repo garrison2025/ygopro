@@ -1,0 +1,24 @@
+import {counts,zones,structuralCheck} from "./engine.mjs";
+export const apiFormats={"TCG":"tcg","Genesys":"genesys","GOAT":"goat","Master Duel":"master duel","Duel Links":"duel links"};
+export function inspectDeck(deck,cards,format,data,cap=100){
+ const result=structuralCheck(deck,cards,format), issues=[...result.issues], notices=[];
+ const pool=data?.formats?.[format], ids=pool?new Set(pool.ids):null;
+ const all=zones.flatMap(z=>deck[z]);
+ if(ids){for(const id of new Set(all))if(!ids.has(id))issues.push((cards.get(id)?.name||"#"+id)+" is outside the API format pool.");}
+ else notices.push("Format pool not verified or available.");
+ const limit={Forbidden:0,Limited:1,"Semi-Limited":2};
+ const banKey={TCG:"ban_tcg",GOAT:"ban_goat"}[format];
+ if(banKey){for(const [id,n] of counts(all)){const card=cards.get(id),status=card?.ban?.[banKey];if(status in limit&&n>limit[status])issues.push(card.name+": "+status+" (max "+limit[status]+").");}notices.push("API restrictions are a snapshot, not an official tournament certification.");}
+ if(["Master Duel","Duel Links","Edison"].includes(format))notices.push("Complete format-specific ban/limit groups and historical rules not yet bundled.");
+ let points=null;
+ if(format==="Genesys"){
+  const costs=pool?.points||{},missing=[],rows=[];let total=0;
+  for(const [id,n] of counts(all)){if(!Object.hasOwn(costs,id)){missing.push(id);continue;}const p=costs[id];total+=p*n;rows.push({id,n,p});}
+  points={total,cap,missing,rows};
+  if(total>cap)issues.push("Genesys point cap exceeded by "+(total-cap)+".");
+  if(missing.length)notices.push(missing.length+" unique cards have unknown points; no zero-cost assumption.");
+  notices.push("Genesys uses its own points system, not the TCG banlist.");
+ }
+ return {...result,issues:[...new Set(issues)],notices,points,complete:false};
+}
+export function poolCards(catalog,data,format){const p=data?.formats?.[format];if(!p)return [];const ids=new Set(p.ids);return catalog.filter(c=>ids.has(c.id));}
