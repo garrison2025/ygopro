@@ -1,0 +1,27 @@
+name: Regional rule identity reconciliation
+on:
+  pull_request:
+    paths:
+      - 'research/regional-rule-vectors.json'
+      - 'scripts/reconcile-regional-rules.mjs'
+      - '.github/workflows/regional-rule-reconciliation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/reconcile-regional-rules.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regional-rule-candidates
+          path: reports/regional-rule-candidates.json
+          if-no-files-found: ignore
+          retention-days: 7
