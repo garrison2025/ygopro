@@ -11,8 +11,8 @@ export function selectPrints(card,key=""){return card.sets.filter(s=>!key||setKe
 
  // North American and European official product pages; pack shape is not a probability table.
 const products=Object.freeze({
- "battles-of-legend-glorious-gallery":{kind:"booster",size:5,slots:"ultra4secret1",shape:"4 Ultra Rare cards and 1 Secret Rare card",region:"European",source:"https://www.yugioh-card.com/eu/product/battles-of-legend-glorious-gallery/"},
- "maze-of-muertos":{kind:"booster",size:7,slots:"rare6foil1",shape:"6 Rare cards and 1 foil card",region:"European",source:"https://www.yugioh-card.com/eu/product/maze-of-muertos/"},
+ "battles-of-legend-glorious-gallery":{kind:"booster",officialDatabaseSize:146,size:5,slots:"ultra4secret1",shape:"4 Ultra Rare cards and 1 Secret Rare card",region:"European",source:"https://www.yugioh-card.com/eu/product/battles-of-legend-glorious-gallery/"},
+ "maze-of-muertos":{kind:"booster",officialDatabaseSize:126,size:7,slots:"rare6foil1",shape:"6 Rare cards and 1 foil card",region:"European",source:"https://www.yugioh-card.com/eu/product/maze-of-muertos/"},
  "retro-pack-2":{kind:"booster",size:9,setSize:101,shape:"2025 re-release: 9 cards per pack, 4 packs per box; foil rate doubled relative to 2009, absolute odds unpublished",source:"https://www.yugioh-card.com/en/products/rp02_2025/"},
  "burst-protocol":{kind:"booster",setSize:100,officialDatabaseSize:101,source:"https://www.yugioh-card.com/en/products/bpro/"},
  "chaos-origins":{kind:"booster",setSize:100,source:"https://www.yugioh-card.com/en/products/cori/"},
@@ -23,9 +23,9 @@ const products=Object.freeze({
  "blazing-dominion":{kind:"booster",setSize:100,officialDatabaseSize:101,source:"https://www.yugioh-card.com/en/products/blzd/"},
  "justice-hunters":{kind:"booster",size:7,slots:"rare6foil1",setSize:60,shape:"6 Rare cards and 1 foil card",source:"https://www.yugioh-card.com/en/products/jush/"},
  "phantom-revenge":{kind:"booster",size:7,slots:"rare6foil1",setSize:60,shape:"6 Rare cards and 1 foil card",source:"https://www.yugioh-card.com/en/products/phre/"},
- "legendary-arc-v-decks":{kind:"preconstructed",shape:"Three ready-to-play decks; each has 55 base cards",source:"https://www.yugioh-card.com/en/products/lavd/"},
- "legendary-modern-decks-2026":{kind:"preconstructed",shape:"Three ready-to-play decks; each has 55 base cards plus a bonus card",source:"https://www.yugioh-card.com/en/products/l26d/"},
- "the-chronicles-deck-spirit-charmers-all-foil-edition":{kind:"preconstructed",shape:"50 base cards and one bonus foil card",source:"https://www.yugioh-card.com/en/products/ch02/"}
+ "legendary-arc-v-decks":{kind:"preconstructed",officialDatabaseSize:106,shape:"Three ready-to-play decks; each has 55 base cards",source:"https://www.yugioh-card.com/en/products/lavd/"},
+ "legendary-modern-decks-2026":{kind:"preconstructed",officialDatabaseSize:107,shape:"Three ready-to-play decks; each has 55 base cards plus a bonus card",source:"https://www.yugioh-card.com/en/products/l26d/"},
+ "the-chronicles-deck-spirit-charmers-all-foil-edition":{kind:"preconstructed",officialDatabaseSize:50,shape:"50 base cards and one bonus foil card",source:"https://www.yugioh-card.com/en/products/ch02/"}
 });
 export function productInfo(key){return Object.hasOwn(products,key)?products[key]:null;}
 export function canSimulateProduct(key){return productInfo(key)?.kind!=="preconstructed";}

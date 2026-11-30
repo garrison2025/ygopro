@@ -2,6 +2,28 @@ import {matchesTheme} from "./catalog.mjs";
 import {counts,isExtra,exportYDK,rng,shuffled,constructionKey} from "./engine.mjs";
 import {inspectDeck} from "./rules.mjs";
 import {routes} from "./routes.mjs";
+// Original editable practice priorities, not copied tournament lists or a win-rate model.
+const coreNames=Object.freeze({
+ "blue-eyes":["Sage with Eyes of Blue","Blue-Eyes White Dragon","The White Stone of Ancients","Bingo Machine, Go!!!","Melody of Awakening Dragon"],
+ "dark-magician":["Magician's Rod","Dark Magician","Magicians' Souls","Illusion of Chaos","Soul Servant","Dark Magical Circle","Eternal Soul"],
+ "ancient-gear":["Ancient Gear Wyvern","Ancient Gear Fortress","Ancient Gear Catapult","Ancient Gear Fusion"],
+ "branded":["Aluber the Jester of Despia","Fallen of Albaz","Branded Fusion","Branded Opening","Branded in Red"],
+ "cyber-dragon":["Cyber Dragon Core","Cyber Dragon","Cyber Dragon Herz","Cyber Emergency","Cyber Repair Plant"],
+ "crystal-beast":["Crystal Beast Sapphire Pegasus","Rainbow Bridge","Crystal Bond","Awakening of the Crystal Ultimates"],
+ "dragonmaid":["Parlor Dragonmaid","Kitchen Dragonmaid","Chamber Dragonmaid","Dragonmaid Hospitality","Dragonmaid Changeover"],
+ "exosister":["Exosister Martha","Exosister Elis","Exosister Stella","Exosister Pax","Exosister Returnia"],
+ "hero":["Elemental HERO Stratos","Vision HERO Faris","Vision HERO Increase","Vision HERO Vyon","Elemental HERO Shadow Mist","Destiny HERO - Malicious","A Hero Lives","E - Emergency Call","Mask Change"],
+ "lightsworn":["Raiden, Hand of the Lightsworn","Lumina, Lightsworn Summoner","Charge of the Light Brigade","Solar Recharge"],
+ "lunalight":["Lunalight Kaleido Chick","Lunalight Tiger","Lunalight Yellow Marten","Lunalight Perfume"],
+ "purrely":["Purrely","Purrelyly","My Friend Purrely","Purrely Pretty Memory","Purrely Delicious Memory","Purrely Happy Memory","Purrely Sleepy Memory"],
+ "raidraptor":["Raidraptor - Tribute Lanius","Raidraptor - Vanishing Lanius","Raidraptor - Mimicry Lanius","Raidraptor - Fuzzy Lanius","Raidraptor - Bloom Vulture"],
+ "sky-striker":["Sky Striker Ace - Raye","Sky Striker Ace - Roze","Sky Striker Mobilize - Engage!","Sky Striker Mecha - Widow Anchor","Sky Striker Mecha - Shark Cannon"],
+ "traptrix":["Traptrix Myrmeleo","Traptrix Mantis","Traptrix Pudica","Traptrix Arachnocampa","Traptrip Garden","Holeutea"],
+ "toon":["Toon Kingdom","Toon Bookmark","Toon Table of Contents","Toon Page-Flip","Toon Black Luster Soldier"],
+ "witchcrafter":["Witchcrafter Schmietta","Witchcrafter Pittore","Witchcrafter Genni","Witchcrafter Creation","Witchcrafter Holiday"],
+ "yubel":["Spirit of Yubel","Samsara D Lotus","Gruesome Grave Squirmer","Nightmare Throne","Nightmare Pain","Yubel"],
+ "zombie":["Uni-Zombie","Shiranui Solitaire","Mezuki","Gozuki","Zombie World","Necroworld Banshee","Doomking Balerdroch"]
+});
 const supportNames=["Ash Blossom & Joyous Spring","Effect Veiler","Ghost Belle & Haunted Mansion","Ghost Ogre & Snow Rabbit","Droll & Lock Bird","Nibiru, the Primal Being","D.D. Crow","Skull Meister","Battle Fader","Swift Scarecrow","Book of Moon","Mystical Space Typhoon","Cosmic Cyclone","Twin Twisters","Raigeki","Dark Hole","Harpie's Feather Duster","Monster Reborn","Foolish Burial","Upstart Goblin","Enemy Controller","Forbidden Chalice","Forbidden Droplet","Infinite Impermanence","Solemn Judgment","Solemn Strike","Torrential Tribute","Compulsory Evacuation Device","Bottomless Trap Hole","Lost Wind","Breakthrough Skill","Threatening Roar","Mirror Force","Dimensional Prison"];
 function limit(c,local){const ban=local?local[c.id]:c.ban?.ban_tcg;return ({Forbidden:0,Limited:1,"Semi-Limited":2})[ban]??(!ban||ban==="Unlimited"||ban==="Unrestricted"?3:0);}
 const eligible=(c,local)=>Number.isSafeInteger(c.id)&&c.id>0&&c.id<=99999999&&/Monster|Spell Card|Trap Card/i.test(c.type)&&!/Token|Skill Card/i.test(c.type)&&limit(c,local)>0;
@@ -14,19 +36,22 @@ export function starterFor(scope,catalog,formatData,seed=null,options={}){
  const pool=new Set(formatData?.formats?.TCG?.ids||[]),cards=catalog.filter(c=>pool.has(c.id)&&eligible(c,local)&&cap(c)>0),map=new Map(cards.map(c=>[c.id,c]));
  const theme=cards.filter(c=>matchesTheme(c,scope)).sort((a,b)=>a.name.localeCompare(b.name,"en")||a.id-b.id);
  const mainTheme=order(theme.filter(c=>!isExtra(c))),extraTheme=order(theme.filter(isExtra));
+ const priorities=(coreNames[scope]||[]).map(n=>cards.find(c=>c.name===n)).filter(c=>c&&!isExtra(c));
  const byName=new Map(cards.map(c=>[c.name,c]));
  const support=order(supportNames.map(n=>byName.get(n)).filter(c=>c&&!isExtra(c)&&!matchesTheme(c,scope)));
  const deck={main:[],extra:[],side:[]},used=new Map(),usedNames=new Map();
  function add(c,z){if(!c||used.get(c.id)>=cap(c)||deck[z].length>=(z==="main"?size:15))return false;const key=constructionKey(c,c.id);if((usedNames.get(key)||0)>=3)return false;deck[z].push(c.id);usedNames.set(key,(usedNames.get(key)||0)+1);used.set(c.id,(used.get(c.id)||0)+1);return true;}
+ // Prioritize available named core cards in the unseeded editable template, while preserving strict copy and collection limits.
+ if(seed===null)for(let round=0;round<2;round++)for(const c of priorities)if(deck.main.length<Math.min(target,18))add(c,"main");
  // Honor the requested theme-copy target before filling with generic support. Do not infer combo synergy.
- for(let round=0;round<3;round++)for(const c of mainTheme)if(deck.main.length<target)add(c,"main");
+ for(let round=0;round<3;round++)for(const c of mainTheme)if(deck.main.filter(id=>matchesTheme(map.get(id),scope)).length<target)add(c,"main");
  for(const c of support)if(deck.main.length<size)add(c,"main");
  for(let round=0;round<3;round++)for(const c of [...mainTheme,...support])if(deck.main.length<size)add(c,"main");
  for(const c of extraTheme)add(c,"extra");
  const check=inspectDeck(deck,map,"TCG",formatData);
  const themed=deck.main.filter(id=>matchesTheme(map.get(id),scope)).length+deck.extra.filter(id=>matchesTheme(map.get(id),scope)).length;
  if(deck.main.length!==size||!themed||check.issues.length||check.unknown.length)return {scope,ready:false,reason:"Insufficient eligible copies or failed snapshot checks; reduce size, adjust theme or disable owned-only mode.",mainTheme:mainTheme.length,extraTheme:extraTheme.length};
- return {scope,ready:true,kind:"generated-practice",format:"TCG",deck,themeCopies:themed,themeMain:deck.main.filter(id=>matchesTheme(map.get(id),scope)).length,themePool:theme.length,themeTarget:target,themeTargetMet:deck.main.filter(id=>matchesTheme(map.get(id),scope)).length>=target,checkedAgainst:local?"TCG pool and selected local restrictions":"bundled API TCG pool and restriction snapshot",competitiveReviewed:false,...(seed!==null?{seed}:{})};
+ return {scope,ready:true,kind:"generated-practice",format:"TCG",deck,themeCopies:themed,themeMain:deck.main.filter(id=>matchesTheme(map.get(id),scope)).length,themePool:theme.length,priorityCore:priorities.filter(c=>deck.main.includes(c.id)).map(c=>c.id),themeTarget:target,themeTargetMet:deck.main.filter(id=>matchesTheme(map.get(id),scope)).length>=target,checkedAgainst:local?"TCG pool and selected local restrictions":"bundled API TCG pool and restriction snapshot",competitiveReviewed:false,...(seed!==null?{seed}:{})};
 }
 export function generateStarters(catalog,data){return routes.filter(r=>r.kind==="theme").map(r=>starterFor(r.scope,catalog,data));}
 export function namedDeck(deck,cards){return Object.fromEntries(["main","extra","side"].map(z=>[z,[...counts(deck[z])].map(([id,n])=>({id,n,name:cards.get(id)?.name||"#"+id}))]));}

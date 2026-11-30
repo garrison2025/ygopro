@@ -26,7 +26,7 @@ await rm(out,{recursive:true,force:true});await mkdir(out+"/assets",{recursive:t
 for(const f of ["app.mjs","catalog-worker.mjs","simulation-worker.mjs","engine.mjs","routes.mjs","rules.mjs","catalog.mjs","playtest.mjs","analysis-tools.mjs","starters.mjs","event-decks.mjs","competitive-references.mjs","historical.mjs","digital-rules.mjs","collection.mjs","artwork.mjs","data-plan.mjs","versioned-data.mjs","points-workspace.mjs","tool-depth.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
 // Keep the stable public entry URL; static home/trust pages never load the workspace module graph.
 await cp("src/app.mjs",out+"/assets/workspace.mjs");
-await writeFile(out+"/assets/app.mjs",'if(document.querySelector("#app"))import("./workspace.mjs").catch(e=>{document.querySelector("#app").textContent="Unable to initialize: "+e.message;});\n');
+await writeFile(out+"/assets/app.mjs",'const start=()=>import("./workspace.mjs").catch(e=>{document.querySelector("#app").textContent="Unable to initialize: "+e.message;});if(document.querySelector("#app")){if(document.visibilityState==="hidden")start();else{let started=false;const once=()=>{if(started)return;started=true;start();};requestAnimationFrame(()=>requestAnimationFrame(once));setTimeout(once,150);}}\n');
 await mkdir(out+"/data",{recursive:true});
 try{await cp("data/cards.json",out+"/data/cards.json");}catch(err){if(err.code!=="ENOENT")throw err;await writeFile(out+"/data/cards.json",JSON.stringify({source:null,reviewed:false,cards:[]}));}
 try{await cp("data/formats.json",out+"/data/formats.json");}catch(err){if(err.code!=="ENOENT")throw err;await writeFile(out+"/data/formats.json",JSON.stringify({formats:{},officialVerified:false}));}
@@ -55,6 +55,7 @@ const regional=JSON.parse(await readFile("data/regional-rules.json","utf8"));if(
 await writeFile(out+"/data/formats.json",JSON.stringify(formatSnapshot));
 for(const [name,data] of Object.entries(formatSnapshot.formats||{})){const path=formatPath(name);if(path)await writeFile(out+path,JSON.stringify(data));}
 await cp("data/regional-rules.json",out+"/data/regional-rules.json");
+await writeFile(out+"/data/regional-genesys.json",JSON.stringify({schema:1,snapshots:(regional.snapshots||[]).filter(s=>s.format==="Genesys")}));
 const directoryIndex=catalogDirectory(snapshot.cards);await writeFile(out+"/data/directory-index.json",JSON.stringify(directoryIndex));
 const starters=generateStarters(snapshot.cards,formatSnapshot);
 await writeFile(out+"/data/starters.json",JSON.stringify({schema:1,starters}));
@@ -82,7 +83,8 @@ for(const r of pages){
  const dir=out+r.path;await mkdir(dir,{recursive:true});
  const title=(meta.get(r.path)?.title||r.title+" | {Brand}").replace("{Brand}",brand);
  const description=pageContent(r,context)?.[0]||({"/":"Card Workshop: build, test and explore Yu-Gi-Oh! decks with independent browser-based tools.","/about/":"About the independent Card Workshop fan toolkit and its limitations.","/privacy/":"How Card Workshop handles local decks, collections and imported files.","/sources/":"Card Workshop data sources, historical restriction snapshots and artwork limitations."})[r.path]||r.title;
- const preloads=routes.includes(r)?'<link rel="modulepreload" href="/assets/workspace.mjs">'+dataPaths(r.kind,r.scope).map(p=>'<link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="low" href="'+e(p)+'">').join(""):"";
+ // Keep first paint independent of large catalog transfers. Route data fetches start in the workspace after paint.
+ const preloads="";
  const head=seoHead(policy,r.path,title,description)+structuredData(policy,r.path,title,description,brand,r)+preloads;
  await writeFile(dir+"index.html",'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+'<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css">'+head+(policy.origin?'<meta property="og:image" content="'+e(policy.origin)+'/assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Card Workshop original toolkit identity">':"")+'</head><body class="page-'+e(r.kind)+'"><a class="skip" href="#main">Skip to content</a>'+header(r.path)+'<div class="site-shell">'+rail(r.path)+'<main id="main">'+breadcrumbHTML(r)+body(r)+'<footer><span>Independent '+(policy.mode==="preview"?"development preview":"fan toolkit")+' · No affiliation</span><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/credits/">Credits</a><a href="/sources/">Sources</a><a href="/contact/">Contact</a><a href="/changelog/">Changelog</a></footer></main></div>'+ (routes.includes(r)?'<script type="module" src="/assets/app.mjs"></script>':'')+'</body></html>');
 }

@@ -18,6 +18,12 @@ export function matchesLookup(card,query,extraNames=[],localText=""){
  return fields.some(v=>String(v??"").toLowerCase().includes(raw)||(q&&lookupKey(v).includes(q)));
 }
 export function checkedAliases(catalog,records){const names=new Map();for(const c of catalog){const k=lookupKey(c.name);const ids=names.get(k)||new Set();ids.add(c.id);names.set(k,ids);}
- const out=new Map();for(const [official,{legacy}] of Object.entries(records)){const ids=new Set([...(names.get(lookupKey(official))||[]),...(names.get(lookupKey(legacy))||[])]);if(ids.size!==1)continue;const id=[...ids][0];out.set(id,[official,legacy]);}return out;
+ const out=new Map();for(const [official,{legacy}] of Object.entries(records)){const ids=new Set([...(names.get(lookupKey(official))||[]),...(names.get(lookupKey(legacy))||[])]);if(ids.size!==1)continue;const id=[...ids][0];out.set(id,[official,legacy]);}for(const {name,id} of printingAliasIds(catalog).values()){const current=out.get(id)||[];out.set(id,[...new Set([...current,name])]);}return out;
 }
 export function pageSlice(rows,requested=0,size=50){if(!Number.isSafeInteger(size)||size<1)throw Error("Invalid page size");const pages=Math.max(1,Math.ceil(rows.length/size)),page=Math.max(0,Math.min(Number.isInteger(requested)?requested:0,pages-1));return {page,pages,total:rows.length,rows:rows.slice(page*size,(page+1)*size)};}
+
+// English names independently cross-referenced by exact printing code, not fuzzy matching.
+// https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&pid=2000001637000&request_locale=en&rp=99999
+// https://www.yugiohcardguide.com/spoilers/battles-of-legend-glorious-gallery-booster-pack.html
+export const printingNameAliases=Object.freeze({"Stellarnova Binding":"BLGG-EN020","El Shaddoll Meshachrer":"BLGG-EN022","Reeshaddoll Wendikuruhu":"BLGG-EN023","Thorns of Violet Poison":"BLGG-EN039","Empire of Endymion":"BLGG-EN043","Arrow of Regulus":"BLGG-EN044","Shadowreaver Knight 21":"BLGG-EN046","First Striker Advantage":"BLGG-EN048"});
+export function printingAliasIds(cards){const result=new Map();for(const [name,code] of Object.entries(printingNameAliases)){const ids=[...new Set(cards.filter(c=>(c.sets||[]).some(s=>s.code===code)).map(c=>c.id))];if(ids.length===1)result.set(lookupKey(name),{name,id:ids[0],code});}return result;}

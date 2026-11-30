@@ -13,3 +13,5 @@ test("configurable practice generator honors size, owned copies and selected ban
  const forbidden=a.deck.main[0],local=structuredClone(data);local.formats.TCG.localRestrictions={[forbidden]:"Forbidden"};local.formats.TCG.ruleEffective="2026-11-01";local.formats.TCG.ruleRegion="AMER";
  const c=starterFor("blue-eyes",cards,local,42);assert.ok(c.ready,c.reason);assert.ok(!Object.values(c.deck).flat().includes(forbidden));assert.deepEqual(inspectDeck(c.deck,map,"TCG",local).issues,[]);
 });
+
+test("default theme priorities use real eligible cards and honor ownership",async()=>{const {cards}=JSON.parse(await readFile("data/cards.json","utf8")),data=JSON.parse(await readFile("data/formats.json","utf8"));for(const scope of ["blue-eyes","dark-magician","hero","sky-striker","yubel"]){const a=starterFor(scope,cards,data);assert.ok(a.ready,scope);assert.ok(a.priorityCore.length>0,scope);assert.ok(a.priorityCore.every(id=>a.deck.main.includes(id)));assert.equal(a.competitiveReviewed,false);}});
