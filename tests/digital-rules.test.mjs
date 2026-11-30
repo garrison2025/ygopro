@@ -39,7 +39,7 @@ test("November announcement reconciles all 11 Speed Duel changes without early a
  assert.equal(before.effective,"2026-10-08");assert.equal(before.sourceRows,273);assert.equal(after.effective,"2026-12-01");assert.equal(after.sourceRows,280);assert.equal(after.derivedFromDelta,true);
  const b=duelLinksNameRules(before),a=duelLinksNameRules(after);
  for(const [name,prev,next] of duelLinksDecember.changes){assert.equal(b.get(name.toLowerCase())??null,prev,name);assert.equal(a.get(name.toLowerCase())??null,next,name);}
- assert.equal(after.ids.length,p.ids.length);assert.equal(a.get("kiteroid"),"Limited 2");
+ assert.equal(after.ids.length,p.ids.length+61);assert.equal(a.get("kiteroid"),"Limited 2");
  const known=map.get(97639441);assert.ok(known);const deck={main:[97639441,97639441],extra:[],side:[]};assert.equal(digitalCheck(deck,map,"Duel Links",before,"2026-11-30").usage[2],2);assert.equal(digitalCheck(deck,map,"Duel Links",after,"2026-12-01").usage[1],2);
  assert.ok(!a.has('therion "empress" alasia'));
 });
@@ -49,3 +49,17 @@ test("new current skill profiles evaluate actual prerequisites and missing text 
 import {duelLinksNameOnlyCheck} from "../src/digital-rules.mjs";
 test("digital-only name quantities combine with existing shared groups without manufacturing IDs",()=>{const deck={main:[1],extra:[],side:[]},cards=new Map([[1,{name:"Known"}]]),pool={effective:"2026-10-08",coverage:"partial",sourceRows:3,matched:1,restrictions:{1:"Limited 2"},rows:[{id:1,sourceName:"Known",status:"Limited 2"}],unmatched:[{name:"Kiteroid",status:"Limited 2",outsidePool:[]},{name:"Imitation",status:"Forbidden",outsidePool:[]}]};const r=duelLinksNameOnlyCheck(deck,cards,pool,{"Kiteroid":2,"Imitation":1},"2026-11-30");assert.equal(r.usage[2],3);assert.ok(r.issues.includes("Shared Limited 2 group: 3/2."));assert.ok(r.issues.includes("Imitation: Forbidden."));assert.deepEqual(deck,{main:[1],extra:[],side:[]});assert.throws(()=>duelLinksNameOnlyCheck(deck,cards,pool,{"Kiteroid":4},"2026-11-30"));assert.deepEqual(duelLinksNameOnlyCheck(deck,cards,{...pool,userProvided:true},{"Kiteroid":1},"2026-11-30").unknown,["Kiteroid"]);});
 test("additional Synchro skills check initial deck prerequisites, not generated cards",()=>{const map=new Map([[1,{name:"Junk Synchron",type:"Tuner Effect Monster"}],[2,{name:"Stardust Dragon",type:"Synchro Monster"}],[3,{name:"Shooting Star Dragon",type:"Synchro Monster"}],[4,{name:"Junk Warrior",type:"Synchro Monster"}]]),d={main:Array(8).fill(1),extra:[2,3,4,4,4],side:[]};assert.equal(skillCheck(d,map,"starlight-drive").status,"met");assert.equal(skillCheck(d,map,"stardust-acceleration").status,"met");assert.equal(skillCheck(d,map,"shooting-star-road").status,"met");assert.equal(skillCheck({...d,extra:[3,4,4,4]},map,"stardust-acceleration").status,"not-met");});
+
+import {duelLinksReleasedSupplement,duelLinksReleasedPool} from "../src/digital-rules.mjs";
+test("all 61 API-missing historical releases reconcile with catalog names and preserve restrictions",async()=>{
+ const d=JSON.parse(await readFile("data/duel-links-rules.json","utf8")),p=JSON.parse(await readFile("data/formats.json","utf8")).formats["Duel Links"],c=JSON.parse(await readFile("data/cards.json","utf8")).cards,map=new Map(c.map(x=>[x.id,x]));
+ const base={...p,...d},next=duelLinksSnapshot(base,map,"2026-11-30");
+ assert.equal(duelLinksReleasedSupplement.length,61);assert.equal(new Set(duelLinksReleasedSupplement.map(r=>r[0])).size,61);
+ assert.equal(next.apiPoolSize,8355);assert.equal(next.ids.length,8416);assert.equal(next.releaseSupplement.length,61);assert.equal(next.releaseRejected.length,0);
+ assert.equal(next.sourceRows,273);assert.equal(next.matched,269);assert.equal(next.unmatched.length,4);
+ for(const r of d.unmatched.filter(x=>x.outsidePool.length===1)){const id=r.outsidePool[0].id;assert.ok(next.ids.includes(id));assert.equal(next.restrictions[id],r.status);}
+ const legal=poolCards(c,{formats:{"Duel Links":next}},"Duel Links","2026-11-30");
+ assert.ok(legal.some(x=>x.id===9674034));assert.ok(legal.some(x=>x.id===21200905));assert.ok(!legal.some(x=>x.id===10158145));assert.ok(!legal.some(x=>x.id===37474917));
+ const r=digitalCheck({main:[9674034,9674034,45663742,45663742],extra:[],side:[]},map,"Duel Links",next,"2026-11-30");assert.equal(r.usage[3],4);assert.ok(r.issues.includes("Shared Limited 3 group: 4/3."));
+ assert.ok(!p.ids.includes(9674034));assert.equal(duelLinksReleasedPool(base,new Map(),"2026-11-30").ids.length,8355);
+});
