@@ -2,6 +2,7 @@ import {readFile,mkdir,writeFile} from "node:fs/promises";
 import {pathToFileURL} from "node:url";
 import {validEffectiveDate} from "../src/digital-rules.mjs";
 import {apiFormats} from "../src/rules.mjs";
+import {reviewCatalog,canonicalCatalog} from "./review-data-refresh.mjs";
 const repo="DawnbrandBots/yaml-yugi-limit-regulation";
 export const targets=[["TCG","EMEA+OC","tcg"],["OCG","JP","ocg"],["OCG","AE","ocg-ae"],["OCG","CN","ocg-cn"],["Master Duel","GLOBAL","master-duel"],["Genesys","TCG source (region unconfirmed)","genesys"],["Genesys","JP","ocg-genesys"]];
 export function datedVectors(entries,today){
@@ -48,7 +49,10 @@ export function poolDifference(previous,raw,known,format){
 export async function reviewRuleRefresh(request=fetch,today=new Date().toISOString().slice(0,10)){
  const read=async p=>JSON.parse(await readFile(p,"utf8"));
  const [catalog,formatData,archive]=await Promise.all([read("data/cards.json"),read("data/formats.json"),read("data/regional-rules.json")]);
- const known=new Set(catalog.cards.map(c=>c.id)),report={checkedAt:new Date().toISOString(),today,published:false,formatPools:[],regional:[],unreviewedSources:["Duel Links independent Speed Duel restrictions and Skill conditions","AMER official source page changes","Edison historical rules and errata","Master Duel craftability"]};
+ const known=new Set(catalog.cards.map(c=>c.id));let stagedCatalogIds=0;
+ // Only a structurally validated, matching candidate from this run can supply new IDs for reconciliation.
+ try{const [candidate,review]=await Promise.all([read("reports/data-refresh/candidate-cards.json"),read("reports/data-refresh/report.json")]);const checked=reviewCatalog(catalog,candidate);if(!checked.anomaly&&!checked.removed.length&&!checked.changed.length&&checked.previousHash===review.previousHash&&checked.candidateHash===review.candidateHash){for(const card of canonicalCatalog(candidate)){if(!known.has(card.id)){known.add(card.id);stagedCatalogIds++;}}}}catch{}
+ const report={checkedAt:new Date().toISOString(),today,published:false,stagedCatalogIds,formatPools:[],regional:[],unreviewedSources:["Duel Links independent Speed Duel restrictions and Skill conditions","AMER official source page changes","Edison historical rules and errata","Master Duel craftability"]};
  const json=async url=>{const res=await request(url,{signal:AbortSignal.timeout(90000),headers:{"User-Agent":"CardWorkshop-source-review/1.0","Accept":"application/json"}});if(!res.ok)throw Error("HTTP "+res.status+" "+url);return res.json();};
  let lookup=null;
  try{lookup=identityLookup(await json("https://db.ygoprodeck.com/api/v7/cardinfo.php?misc=yes"));if(lookup.size<10000)throw Error("Incomplete identity source");}catch(e){report.identityError=String(e.message);lookup=null;}

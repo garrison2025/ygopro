@@ -62,6 +62,8 @@ jobs:
           npx playwright install chromium firefox webkit --with-deps
           node scripts/browser-ui.mjs
           node scripts/browser-compatibility.mjs
+          npm install --no-save --package-lock=false lighthouse@12.8.2 chrome-launcher@1.2.0
+          node scripts/lighthouse-release.mjs
       - name: Publish validated additive data and verify deployed commit
         if: steps.decision.outputs.action == 'publish'
         env:

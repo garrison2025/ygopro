@@ -2,6 +2,7 @@ import {readFile,writeFile,mkdir} from "node:fs/promises";
 import {pathToFileURL} from "node:url";
 import {canonicalCatalog,reviewCatalog} from "./review-data-refresh.mjs";
 import {apiFormats} from "../src/rules.mjs";
+import {targets} from "./review-rule-refresh.mjs";
 export const catalogSource="https://db.ygoprodeck.com/api/v7/cardinfo.php";
 const allowed=Object.keys(apiFormats);
 const validId=id=>Number.isSafeInteger(id)&&id>0;
@@ -20,9 +21,10 @@ export function planMaintenance({release,policy,oldCatalog,oldFormats,candidate,
   if(!row||!before||row.error||row.anomaly||!Array.isArray(row.added)||!Array.isArray(row.removed)||!Array.isArray(row.pointChanges)){reasons.push(name+" pool requires review");continue;}
   if(row.added.some(id=>!validId(id))||new Set(row.added).size!==row.added.length||row.added.some(id=>before.ids.includes(id))||row.previous!==before.ids.length||row.candidate!==before.ids.length+row.added.length-row.removed.length){reasons.push(name+" inconsistent pool diff");continue;}
   if(row.added.length||row.removed.length||row.pointChanges.length)changes.pools.push({format:name,added:row.added.length,removed:row.removed.length,pointChanges:row.pointChanges.length});
-  if(row.removed.length||row.pointChanges.length||name==="Genesys"&&row.added.length)reasons.push(name+" removals, point changes or new Genesys eligibility require review");
+  if(row.removed.length||row.pointChanges.length||["Genesys","GOAT"].includes(name)&&row.added.length)reasons.push(name+" removals, point changes or new Genesys or historical GOAT eligibility require review");
   nextFormats.formats[name].ids=[...before.ids,...row.added].sort((a,b)=>a-b);
  }
+ for(const [format,region] of targets)if(!rules.regional.some(row=>row.format===format&&row.region===region&&(row.state==="effective"||row.error)))reasons.push("Missing current "+format+" / "+region+" report");
  for(const row of rules.regional){
   if(row.error){reasons.push(row.format+" / "+row.region+" source unavailable");continue;}
   if(!Array.isArray(row.changes)||!row.sameDate||row.baselineBlobMatches===false||row.changes.length){changes.regional.push({format:row.format,region:row.region,effective:row.effective,state:row.state,changes:row.changes?.length??null});}
@@ -38,7 +40,7 @@ export function planMaintenance({release,policy,oldCatalog,oldFormats,candidate,
   }catch(e){reasons.push(e.message);}
  }
  const known=new Set(nextCards.cards.map(c=>c.id));
- if(allowed.some(f=>nextFormats.formats[f].ids.some(id=>!known.has(id))))reasons.push("Candidate pool contains unknown identities");
+ if(allowed.some(f=>!Array.isArray(nextFormats.formats?.[f]?.ids)||nextFormats.formats[f].ids.some(id=>!known.has(id))))reasons.push("Candidate pool contains unknown identities");
  const hasChanges=changes.catalog.added+changes.catalog.removed+changes.catalog.changed>0||changes.pools.length>0||changes.regional.length>0;
  if(!hasChanges&&!reasons.length)return {action:"unchanged",reasons:[],changes};
  if(release?.sourceReview!=="operator-reviewed"||!policy?.approvedAutomaticSources?.includes(catalogSource)||policy.autoPublishAdditions!==true)reasons.push("Automatic source reuse approval is not recorded");
