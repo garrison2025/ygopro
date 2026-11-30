@@ -34,3 +34,6 @@ The initial allowlist should be reviewed individually. Keep all other routes noi
 
 ## Rollback
 Restore the entire known-good Pages deployment and its matching static data manifest. Never mix JS and data files from different builds.
+
+## Competitor-based practical closeout (2026-11-30)
+For this already-built site, exhaustive pre-launch US ranking collection and paid physical-device certification are **not** additional release gates. Preserve all existing functional, responsive, Lighthouse, source-review and explicit owner approval gates. Do not describe unmeasured ranks or physical-device tests as completed. See [launch closeout](COMPETITOR-LAUNCH-CLOSEOUT.md). Domain, authorized contact, source-specific decision and index allowlist remain required; ads remain separately gated. No fixed-cost service is required for the recommended workflow.
