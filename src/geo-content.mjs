@@ -26,4 +26,49 @@ export function sourceFacts(r,ctx){
  return {facts,sources:unique(sources)};
 }
 export function sourceFactsHTML(r,ctx){const x=sourceFacts(r,ctx);return '<details class="task-guide" data-source-facts="true"><summary>Data scope, dates &amp; references</summary><ul>'+x.facts.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul><p>'+x.sources.map(s=>'<a href="'+esc(s.url)+'">'+esc(s.label)+'</a>').join(" · ")+' · <a href="/sources/">Source and correction policy</a></p></details>';}
-export function seoDescription(r,base){if(r.kind==="theme")return base+" Edit deck zones, export YDK and test opening hands. Practice, not ranked meta.";if(r.kind==="set")return base+" Browse recorded codes and rarities; track owned copies locally.";return base;}
+// Search snippets reflect the actual build rather than generic plan copy.
+export function seoTitle(r,base,ctx,primary=""){
+ if(r.kind!=="theme")return base;
+ const year=primary.match(/\b(20\d{2})\b/)?.[1],pool=ctx.formats?.TCG;
+ const s=ctx.starters?.find(x=>x.scope===r.scope);
+ const dateQualified=year&&s?.ready&&pool?.ruleSource==="official-reference"&&pool?.ruleRegion==="AMER"&&pool?.ruleEffective?.startsWith(year+"-")&&s.checkedAgainst==="TCG pool and selected local restrictions";
+ const name=r.title.replace(/ Deck Guide & Editable Deck List$/,"");
+ return name+" Deck"+(dateQualified?" "+year:"")+" | Editable Practice List | Duel Card Tools";
+}
+export function seoDescription(r,base,ctx){
+ if(r.kind==="theme"){
+  const s=ctx.starters.find(x=>x.scope===r.scope),name=r.title.replace(/ Deck Guide & Editable Deck List$/,"");
+  if(s?.ready)return name+" deck: "+s.deck.main.length+" Main, "+s.deck.extra.length+" Extra, "+s.themeMain+" theme-matching Main Deck copies. Edit, export YDK and test opening hands. Practice list, not ranked meta.";
+ }
+ if(r.kind==="set"){
+  const s=setSummary(ctx.cards,r.scope),name=r.title.replace(/ Card List & Set Guide$/,""),p=productInfo(r.scope);
+  return name+" card checklist: "+s.cards+" distinct cards, "+s.printings+" recorded printings. "+(p?.kind==="preconstructed"?"Compare product contents and track owned cards.":"Search codes and rarities; track owned cards locally.");
+ }
+ const descriptions={
+ "/deck-builder/":"Free Yu-Gi-Oh! TCG deck builder. Search cards, check copy limits, edit Main, Extra and Side Decks, and import or export YDK and YDKE locally.",
+ "/deck-tester/":"Free Yu-Gi-Oh! opening hand simulator and deck tester. Draw sample hands, move cards manually and calculate exact target-card draw probabilities.",
+ "/pack-simulator/":"Open virtual Yu-Gi-Oh! packs, choose a set or rarity model and test target-card odds. Free training simulator; real pull rates are not guaranteed.",
+ "/genesys-deck-builder/":"Build a Yu-Gi-Oh! Genesys deck, count known points across all deck zones and check an event cap. Export YDK; missing points remain unknown.",
+ "/genesys-points-list/":"Search Yu-Gi-Oh! Genesys points, compare dated regional lists, set an event cap and calculate known deck points. Unknown entries are not zero.",
+ "/banlist/":"Search the Yu-Gi-Oh! TCG banlist for Forbidden, Limited and Semi-Limited cards. Compare dated regional references and check deck copy limits.",
+ "/master-duel-deck-builder/":"Build a Master Duel deck with its own card pool and restriction snapshot. Estimate crafting points, track owned copies and record craftability locally.",
+ "/master-duel-banlist/":"Search the Master Duel banlist by card and restriction status. Compare dated community snapshots independently of TCG and OCG rules.",
+ "/goat-deck-builder/":"Build a GOAT Format Yu-Gi-Oh! deck with the historical card pool, April 2005 restriction reference and YDK import/export. Not modern TCG rules.",
+ "/edison-format/":"Search the Edison Format banlist and build a deck using the frozen March 2010 card pool and restriction reference. Edit or export a YDK.",
+ "/duel-links-deck-builder/":"Build a Duel Links Speed Duel deck, check shared Limited 1/2/3 groups and selected Skills, and set unlocked Extra Deck slots. Local workspace.",
+ "/ocg-banlist/":"Search Yu-Gi-Oh! OCG restrictions by card, status and region. Compare dated Japanese, Asian English, Chinese and Korean references separately.",
+ "/card-maker/":"Create an original Yu-Gi-Oh!-inspired fan card with your own art, stats and text. Preview and download a PNG in your browser. Not an official card.",
+ "/banlist-maker/":"Make a custom Yu-Gi-Oh! banlist with card IDs and copy restrictions. Export a JSON file for local practice or event-specific deck checks.",
+ "/draft-simulator/":"Practice drafting Yu-Gi-Oh! cards from a virtual set or custom YDK pool. Pick, skip, undo and export a draft deck without an account.",
+ "/card-database/":"Search Yu-Gi-Oh! card names, IDs, types, attributes, stats, set codes and rarities. Inspect recorded metadata and track owned cards locally.",
+ "/formats/":"Compare Yu-Gi-Oh! TCG, OCG, Genesys, Master Duel, Duel Links, GOAT and Edison rules and find the corresponding builder or banlist.",
+ "/archetypes/":"Browse Yu-Gi-Oh! archetype labels, search related cards and open 40 editable practice deck themes. Catalog membership is not competitive strength.",
+ "/decks/":"Browse 40 editable Yu-Gi-Oh! practice deck lists, inspect card counts and opening-hand odds, export YDK or view dated tournament references.",
+ "/card-sets/":"Browse Yu-Gi-Oh! card sets and 15 featured checklists. Search card names, recorded codes and rarities, and track your collection locally.",
+ "/terms/":"Read the Duel Card Tools terms of use, independent fan-tool status, data limitations and rules for locally imported material.",
+ "/credits/":"See the original Duel Card Tools work, card metadata references, official rule sources and third-party attribution policy.",
+ "/contact/":"Contact Duel Card Tools to report a card-data correction, browser issue or rights concern. Include the affected page or dataset.",
+ "/changelog/":"Read dated Duel Card Tools release notes, including card-data, deck-building, format, simulator and website improvements."
+ };
+ return descriptions[r.path]||base;
+}

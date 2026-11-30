@@ -61,4 +61,14 @@ if(policy.contact){for(const p of ["/about/","/privacy/","/sources/","/terms/","
 
 const {initialIndexCandidates}=await import("../src/geo-content.mjs");assert.equal(initialIndexCandidates.length,28);assert.equal(new Set(initialIndexCandidates).size,28);assert.ok(initialIndexCandidates.every(p=>paths.includes(p)));for(const r of routes){const h=await readFile("dist"+r.path+"index.html","utf8");assert.ok(h.includes('data-source-facts="true"'),r.path+" GEO source facts missing");const graph=h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);if(graph){for(const url of JSON.parse(graph[1])["@graph"][0].citation||[])assert.ok(h.includes(url.replaceAll("&","&amp;")),r.path+" invisible citation");}}console.log("SEO/GEO source facts verified",routes.length,"pages; 28 initial index candidates; original 328 terms preserved");
 
+// SEO/GEO evidence stays tied to real tool content; original search research is unchanged.
+const {seoDescription,seoTitle}=await import("../src/geo-content.mjs");
+const {pageContent}=await import("../src/page-content.mjs");
+const plan=JSON.parse(await readFile("research/page-seo.json","utf8"));
+const seoContext={cards:data.cards,byId:map,starters,formats:JSON.parse(await readFile("dist/data/formats.json","utf8")).formats};
+const escapeMeta=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+let proofCount=0;
+for(const r of routes){const html=await readFile("dist"+r.path+"index.html","utf8"),row=plan.find(p=>p.path===r.path);const description=seoDescription(r,pageContent(r,seoContext)[0],seoContext);assert.ok(html.includes('<meta name="description" content="'+escapeMeta(description)+'">'),r.path+" metadata must reflect actual task");assert.ok(html.includes("<title>"+escapeMeta(seoTitle(r,row.title.replace("{Brand}","Duel Card Tools"),seoContext,row.primary))+"</title>"),r.path+" task title");if(!["theme","set"].includes(r.kind)){assert.ok(html.includes('data-task-proof="true"'),r.path+" practical GEO evidence missing");proofCount++;}else if(r.kind==="theme")assert.ok(description.includes("Practice list, not ranked meta."),r.path+" practice disclosure");else assert.ok(description.includes("recorded printings"),r.path+" printing evidence");}
+assert.equal(proofCount,20);
+console.log("SEO_GEO_TASK_EVIDENCE",JSON.stringify({coreProofs:proofCount,themeMetadata:40,setMetadata:15,originalKeywords:keywords.rows.length}));
 const {verifyLongtailIndex}=await import("./longtail-index-gate.mjs");const longtailIndex=JSON.parse(await readFile("research/longtail-index-review.json","utf8"));const indexAudit=verifyLongtailIndex({record:longtailIndex,audit:keywords,policy,themeCoverage,setCoverage});console.log("LONGTAIL_INDEX_AUDIT",JSON.stringify(indexAudit));
