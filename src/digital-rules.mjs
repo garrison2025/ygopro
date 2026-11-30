@@ -20,6 +20,15 @@ export function activeDigitalRestrictions(pool,today=new Date().toISOString().sl
  const r=pool?.restrictions;if(!r||typeof r!=="object"||Array.isArray(r)||!validEffectiveDate(pool.effective)||pool.effective>today)return null;
  return r;
 }
+// Exact names found outside the dated API pool are restriction references only.
+export function duelLinksOutsideReferences(pool,cards){
+ if(pool?.userProvided||pool?.coverage!=="partial")return new Map();
+ const norm=s=>String(s||"").normalize("NFKC").replace(/\s*\(Duel Links\)$/i,"").replaceAll("’","'").trim().toLowerCase();
+ const ids=new Set(pool.ids||[]),out=new Map(),conflicts=new Set();
+ for(const row of pool.unmatched||[]){const candidates=row.outsidePool;if(candidates?.length!==1||!["Forbidden","Limited 1","Limited 2","Limited 3"].includes(row.status))continue;const c=candidates[0],actual=cards.get(c.id);if(!actual||ids.has(c.id)||norm(row.name)!==norm(actual.name)||norm(c.name)!==norm(actual.name))continue;if(out.has(c.id)&&out.get(c.id)!==row.status)conflicts.add(c.id);else out.set(c.id,row.status);}
+ for(const id of conflicts)out.delete(id);
+ return out;
+}
 export function digitalCheck(deck,cards,format,pool,today=new Date().toISOString().slice(0,10)){
  const issues=[],notices=[],usage={1:0,2:0,3:0};const restrictions=activeDigitalRestrictions(pool,today);
  if(deck.side.length)issues.push("Side Deck is not used in standard in-game ranked play.");
@@ -27,10 +36,11 @@ export function digitalCheck(deck,cards,format,pool,today=new Date().toISOString
  if(format==="Duel Links")notices.push("Speed Duel baseline only; account unlocks, Skills and Rush Duel are not evaluated.");
  if(pool?.restrictions&&!restrictions){notices.push("Restriction snapshot is invalid or not yet effective; current restrictions cannot be checked.");return {issues,notices,usage,restrictionsAvailable:false};}
  if(!restrictions){notices.push("No independent restriction list loaded; legality cannot be checked.");return {issues,notices,usage,restrictionsAvailable:false};}
- for(const g of constructionGroups([...deck.main,...deck.extra],cards)){const order=format==="Master Duel"?{Forbidden:0,Limited:1,"Semi-Limited":2}:{Forbidden:0,"Limited 1":1,"Limited 2":2,"Limited 3":3};const found=g.members.map(([id,c])=>({name:c.name,status:restrictions[id]})).filter(x=>Object.hasOwn(order,x.status)).sort((a,b)=>order[a.status]-order[b.status])[0];if(!found)continue;const {name,status:s}=found,n=g.n,cap=order[s];if(s==="Forbidden")issues.push(name+": Forbidden.");else if(format==="Master Duel"){if(n>cap)issues.push(name+": "+s+" (max "+cap+").");}else usage[cap]+=n;}
+ const outside=format==="Duel Links"?duelLinksOutsideReferences(pool,cards):new Map();const usedOutside=[...new Set([...deck.main,...deck.extra])].filter(id=>outside.has(id));for(const id of usedOutside)notices.push(cards.get(id).name+": dated outside-pool reference "+outside.get(id)+". Not verified available in Speed Duel.");
+ for(const g of constructionGroups([...deck.main,...deck.extra],cards)){const order=format==="Master Duel"?{Forbidden:0,Limited:1,"Semi-Limited":2}:{Forbidden:0,"Limited 1":1,"Limited 2":2,"Limited 3":3};const found=g.members.map(([id,c])=>({name:c.name,status:restrictions[id]??outside.get(id)})).filter(x=>Object.hasOwn(order,x.status)).sort((a,b)=>order[a.status]-order[b.status])[0];if(!found)continue;const {name,status:s}=found,n=g.n,cap=order[s];if(s==="Forbidden")issues.push(name+": Forbidden.");else if(format==="Master Duel"){if(n>cap)issues.push(name+": "+s+" (max "+cap+").");}else usage[cap]+=n;}
  if(format==="Duel Links")for(const cap of [1,2,3])if(usage[cap]>cap)issues.push("Shared Limited "+cap+" group: "+usage[cap]+"/"+cap+".");
  notices.push((pool.userProvided?"User-imported":"Bundled community")+" restriction snapshot effective "+pool.effective+". Verify current in-game list; no certification.");
- if(pool.coverage==="partial")notices.push("Partial coverage: "+pool.matched+" / "+pool.sourceRows+" source records matched. "+pool.unmatched.length+" source cards not in the bundled Duel Links pool. Shared counts are lower-bound checks, not a full legality verdict.");else if(pool.unmatched?.length)notices.push(pool.unmatched.length+" unmatched source IDs.");
+ if(pool.coverage==="partial")notices.push("Partial coverage: "+pool.matched+" / "+pool.sourceRows+" source records matched. "+pool.unmatched.length+" source cards not in the bundled Duel Links pool. "+outside.size+" exact outside-pool identities are reference-only. Shared counts are lower-bound checks, not a full legality verdict.");else if(pool.unmatched?.length)notices.push(pool.unmatched.length+" unmatched source IDs.");
  return {issues,notices,usage,restrictionsAvailable:true};
 }
 
