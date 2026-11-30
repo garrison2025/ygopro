@@ -28,7 +28,7 @@ export function planMaintenance({release,policy,oldCatalog,oldFormats,candidate,
  for(const [format,region] of targets)if(!rules.regional.some(row=>row.format===format&&row.region===region&&(row.state==="effective"||row.error)))reasons.push("Missing current "+format+" / "+region+" report");
  for(const row of rules.regional){
   if(row.error){reasons.push(row.format+" / "+row.region+" source unavailable");continue;}
-  if(!Array.isArray(row.changes)||row.baselineBlobMatches===false||(!row.archivedBlobMatches&&(!row.sameDate||row.changes.length))){changes.regional.push({format:row.format,region:row.region,effective:row.effective,state:row.state,changes:row.changes?.length??null});}
+  if(!row.equivalentRows&&(!Array.isArray(row.changes)||row.baselineBlobMatches===false||(!row.archivedBlobMatches&&(!row.sameDate||row.changes.length)))){changes.regional.push({format:row.format,region:row.region,effective:row.effective,state:row.state,changes:row.changes?.length??null});}
  }
  const regionalReview=changes.regional.length>0;
  if(delta.added.length){

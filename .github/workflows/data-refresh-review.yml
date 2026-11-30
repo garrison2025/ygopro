@@ -9,6 +9,8 @@ on:
       - '.github/workflows/data-refresh-review.yml'
       - 'scripts/plan-maintenance.mjs'
       - 'maintenance-policy.json'
+      - 'release-policy.json'
+      - 'scripts/verify-release.mjs'
 permissions:
   contents: write
   issues: write
@@ -86,9 +88,6 @@ jobs:
           node scripts/lighthouse-release.mjs
       - name: Publish validated additive data and verify deployed commit
         if: steps.decision.outputs.action == 'publish'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PREVIEW_ORIGIN: https://ygopro.pages.dev
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
@@ -99,12 +98,12 @@ jobs:
           candidate=$(git rev-parse HEAD)
           # Ordinary push fails safely if main changed during validation.
           git push origin HEAD:main
-          if ! node scripts/wait-preview.mjs "$PREVIEW_ORIGIN" "$candidate"; then
+          if ! node scripts/verify-release.mjs "$candidate"; then
             # Roll back only if no unrelated commits landed after this update.
             git fetch origin main
             if [ "$(git rev-parse origin/main)" = "$candidate" ]; then
               bash scripts/revert-maintenance.sh "$candidate" main
-              node scripts/wait-preview.mjs "$PREVIEW_ORIGIN" "$(git rev-parse HEAD)" || true
+              node scripts/verify-release.mjs "$(git rev-parse HEAD)" || true
             fi
             exit 1
           fi
@@ -112,7 +111,7 @@ jobs:
         if: steps.decision.outputs.action != 'publish'
         run: |
           git fetch origin main
-          node scripts/wait-preview.mjs https://ygopro.pages.dev "$(git rev-parse origin/main)"
+          node scripts/verify-release.mjs "$(git rev-parse origin/main)"
       - name: Alert on changes needing review or failed runs
         if: always() && (failure() || steps.decision.outputs.action == 'review' || steps.decision.outputs.regional_review == 'true' || steps.decision.outputs.source_review == 'true' || steps.source_monitor.outcome != 'success' || steps.decision.outputs.action == '')
         env:

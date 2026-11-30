@@ -5,6 +5,8 @@ on:
       - 'src/release.mjs'
       - 'scripts/build.mjs'
       - 'scripts/rehearse-production.mjs'
+      - 'scripts/verify-preview.mjs'
+      - 'scripts/verify-release.mjs'
       - 'release-policy.json'
       - '.github/workflows/rehearse-production.yml'
   workflow_dispatch:

@@ -1,24 +1,25 @@
 import {routes} from "../src/routes.mjs";
 import {pathToFileURL} from "node:url";
-export async function auditPreview(origin,expected,request=fetch){
- const u=new URL(origin);if(u.protocol!=="https:"||u.origin!==origin||!u.hostname.endsWith(".pages.dev"))throw Error("Expected HTTPS Pages preview origin");
+export async function auditPreview(origin,expected,request=fetch,policy=null){
+ const production=policy?.mode==="production";const index=new Set(production?policy.approvedIndexPaths:[]);
+ const u=new URL(origin);if(u.protocol!=="https:"||u.origin!==origin||(production?origin!==policy.productionOrigin||u.hostname.endsWith(".pages.dev"):!u.hostname.endsWith(".pages.dev")))throw Error("Expected HTTPS Pages preview origin");
  if(!/^[0-9a-f]{40}$/.test(expected))throw Error("Expected exact 40-character Git SHA");
  const results=[];
  async function check(path,verify){try{const response=await request(origin+path,{redirect:"manual",cache:"no-store",signal:AbortSignal.timeout(15000)});const body=await response.text();verify(response,body);results.push({path,ok:true});}catch(e){results.push({path,ok:false,error:String(e.message)});}}
  const require=(v,msg)=>{if(!v)throw Error(msg);};
- await check("/build-info.json",(r,s)=>{require(r.status===200,"HTTP "+r.status);const j=JSON.parse(s);require(j.commit===expected,"commit mismatch: "+String(j.commit)+" expected "+expected);require(j.mode==="preview"&&j.routes===routes.length&&j.indexable===0,"unexpected release policy");});
- await check("/robots.txt",(r,s)=>{require(r.status===200,"HTTP "+r.status);require(/^Disallow:\s*\/\s*$/mi.test(s),"missing preview robots block");});
- await check("/sitemap.xml",(r,s)=>{require(r.status===404||r.status===410||(r.status===200&&!/<(?:urlset|sitemapindex)\b/i.test(s)),"preview exposes XML sitemap");});
+ await check("/build-info.json",(r,s)=>{require(r.status===200,"HTTP "+r.status);const j=JSON.parse(s);require(j.commit===expected,"commit mismatch: "+String(j.commit)+" expected "+expected);require(j.mode===(production?"production":"preview")&&j.routes===routes.length&&j.indexable===index.size,"unexpected release policy");});
+ await check("/robots.txt",(r,s)=>{require(r.status===200,"HTTP "+r.status);require(production?(!/^Disallow:\s*\/\s*$/mi.test(s)&&s.includes("Sitemap: "+origin+"/sitemap.xml")):/^Disallow:\s*\/\s*$/mi.test(s),"wrong robots policy");});
+ await check("/sitemap.xml",(r,s)=>{if(production){require(r.status===200&&/<urlset\b/.test(s),"production sitemap missing");const loc=[...s.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]).sort();require(JSON.stringify(loc)===JSON.stringify([...index].sort().map(p=>origin+p)),"sitemap allowlist mismatch");}else require(r.status===404||r.status===410||(r.status===200&&!/<(?:urlset|sitemapindex)\b/i.test(s)),"preview exposes XML sitemap");});
  const escape=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
  const pages=[{path:"/",heading:"All your card tools.<br><em>One workspace.</em>"},...routes.map(r=>({path:r.path,heading:escape(r.title)})),{path:"/about/",heading:"About Card Workshop"},{path:"/privacy/",heading:"Privacy"},{path:"/sources/",heading:"Data sources &amp; rights"},{path:"/terms/",heading:"Terms of Use"},{path:"/credits/",heading:"Credits &amp; Attributions"},{path:"/contact/",heading:"Contact &amp; Corrections"},{path:"/changelog/",heading:"Changelog"}];
  for(let i=0;i<pages.length;i+=6)await Promise.all(pages.slice(i,i+6).map(({path,heading})=>check(path,(r,s)=>{
  require(r.status===200,"HTTP "+r.status);require(/text\/html/i.test(r.headers.get("content-type")||""),"not HTML");
- require(/noindex/i.test(r.headers.get("x-robots-tag")||""),"missing noindex header");require(/<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(s),"missing noindex meta");
- require(s.includes("<h1>"+heading+"</h1>"),"wrong page identity or fallback");require(!/<link\s+rel=["']canonical["']/i.test(s),"unexpected preview canonical");
+ const isIndexable=index.has(path);require(production?(isIndexable?!/noindex/i.test(r.headers.get("x-robots-tag")||""):true):/noindex/i.test(r.headers.get("x-robots-tag")||""),"wrong robots header");require(s.includes('<meta name="robots" content="'+(isIndexable?"index,follow":"noindex,nofollow")+'">'),"wrong robots meta");
+ require(s.includes("<h1>"+heading+"</h1>"),"wrong page identity or fallback");require(production?s.includes('<link rel="canonical" href="'+origin+path+'">'):!/<link\s+rel=["']canonical["']/i.test(s),"wrong canonical");if(production&&["/about/","/privacy/","/sources/","/terms/","/credits/","/contact/"].includes(path))require(s.includes("mailto:"+policy.contactEmail),"missing approved contact");
  const csp=Object.fromEntries((r.headers.get("content-security-policy")||"").split(";").map(v=>v.trim()).filter(Boolean).map(v=>{const [k,...values]=v.split(/\s+/);return [k,values.join(" ")];}));
  for(const [k,v] of Object.entries({"default-src":"'self'","script-src":"'self'","connect-src":"'self'","style-src":"'self'","object-src":"'none'","base-uri":"'none'","frame-ancestors":"'none'","form-action":"'none'"}))require(csp[k]===v,"unsafe or missing CSP "+k);
  require((r.headers.get("x-content-type-options")||"").toLowerCase()==="nosniff","missing nosniff");require(r.headers.get("referrer-policy")==="strict-origin-when-cross-origin","unexpected referrer policy");
- const scripts=[...s.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)].map(x=>x[0]);const workspace=routes.some(x=>x.path===path);require(workspace?scripts.length===1&&scripts[0]==='<script type="module" src="/assets/app.mjs"></script>':scripts.length===0,"unexpected executable script in preview");
+ const allScripts=[...s.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)].map(x=>x[0]);const ld=allScripts.filter(x=>x.startsWith('<script type="application/ld+json">'));require(ld.length===(production&&isIndexable?1:0),"structured data mismatch");if(ld.length){const graph=JSON.parse(ld[0].slice('<script type="application/ld+json">'.length,-9));require(graph["@graph"][0].url===origin+path,"structured URL mismatch");}const scripts=allScripts.filter(x=>!ld.includes(x));const workspace=routes.some(x=>x.path===path);require(workspace?scripts.length===1&&scripts[0]==='<script type="module" src="/assets/app.mjs"></script>':scripts.length===0,"unexpected executable script in preview");
  })));
  // A valid HTML shell is insufficient if its backing data was lost or served by a fallback.
  const json=(r,s)=>{require(r.status===200,"HTTP "+r.status);require(/application\/json/i.test(r.headers.get("content-type")||""),"not JSON data");return JSON.parse(s);};
