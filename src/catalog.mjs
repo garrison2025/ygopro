@@ -1,9 +1,10 @@
 import {slug} from "./routes.mjs";
-export const themeNote=scope=>({"buster-blader":"Buster Blader names and the Destruction Sword family.","d-d-d":"D/D and D/D/D archetype labels.","zombie":"Zombie-type monster pool, not a single archetype."})[scope]||"Exact API archetype label.";
+export const themeNote=scope=>({"buster-blader":"Buster Blader names and the Destruction Sword family.","d-d-d":"D/D and D/D/D archetype labels.","zombie":"Zombie-type monster pool, not a single archetype.","hero":"HERO family: Elemental, Destiny, Vision, Masked, Evil and Xtra HERO labels."})[scope]||"Exact API archetype label.";
 export function matchesTheme(c,scope){
  const a=slug(c.archetype||"");
  if(scope==="buster-blader")return a==="buster-blader"||a==="destruction-sword"||/\bbuster blader\b/i.test(c.name||"");
  if(scope==="d-d-d")return a==="d-d"||a==="d-d-d";
+ if(scope==="hero")return ["hero","elemental-hero","destiny-hero","vision-hero","masked-hero","evil-hero","xtra-hero","contrast-hero"].includes(a);
  if(scope==="zombie")return String(c.race).toLowerCase()==="zombie"&&/monster/i.test(c.type||"");
  return a===scope;
 }

@@ -1,9 +1,11 @@
+import {applyPrintingCorrections} from "../src/printing-corrections.mjs";
 import {readFile,mkdir,writeFile} from "node:fs/promises";
 import {load} from "cheerio";
 import {routes} from "../src/routes.mjs";
 import {productInfo,productReleases,setSummary} from "../src/collection.mjs";
 import {lookupKey} from "../src/tool-depth.mjs";
 const {cards}=JSON.parse(await readFile("data/cards.json","utf8"));
+applyPrintingCorrections(cards,{strict:true});
 const names=new Map();for(const c of cards){const k=lookupKey(c.name),ids=names.get(k)||new Set();ids.add(c.id);names.set(k,ids);}
 const reports=[];
 for(const route of routes.filter(r=>r.kind==="set")){
@@ -21,9 +23,9 @@ for(const route of routes.filter(r=>r.kind==="set")){
   if(found.size<10)throw Error("Card-list selector returned too few unique names: "+found.size);
   const recorded=new Set(existing.rows.filter(x=>!x.membershipOnly).map(x=>x.id)),missing=[],unmatched=[],ambiguous=[],matched=new Set();
   for(const [key,name] of found){const aliasId=key===lookupKey('Layer 19 "Sudden Incursion! Super Quantum Black!!"')?98349765:null;const ids=[...(names.get(key)||[])];if(!ids.length&&aliasId&&cards.some(c=>c.id===aliasId))ids.push(aliasId);if(ids.length!==1){(ids.length?ambiguous:unmatched).push({name,ids});continue;}matched.add(ids[0]);if(!recorded.has(ids[0]))missing.push({name,id:ids[0]});}
-  Object.assign(report,{officialNames:found.size,matchedIdentities:matched.size,missingMembership:missing,unmatched,ambiguous,recordedOutsideOfficial:[...recorded].filter(id=>!matched.has(id)),countMatchesPublished:p?.setSize==null?null:found.size===p.setSize,readyForManualReview:!unmatched.length&&!ambiguous.length&&(p?.officialDatabaseSize??p?.setSize)!=null&&found.size===(p.officialDatabaseSize??p.setSize)});
+  Object.assign(report,{officialNames:found.size,matchedIdentities:matched.size,missingMembership:missing,unmatched,ambiguous,recordedOutsideOfficial:[...recorded].filter(id=>!matched.has(id)),countMatchesPublished:p?.setSize==null?null:found.size===p.setSize,countMatchesReference:(p?.officialDatabaseSize??p?.setSize)==null?null:found.size===(p.officialDatabaseSize??p.setSize),readyForManualReview:!unmatched.length&&!ambiguous.length&&(p?.officialDatabaseSize??p?.setSize)!=null&&found.size===(p.officialDatabaseSize??p.setSize)});
  }catch(error){report.error=String(error.message||error);}
- reports.push(report);console.log("SET_SOURCE_AUDIT",JSON.stringify({scope,recorded:existing.cards,officialNames:report.officialNames??null,missingMembership:report.missingMembership?.length??null,error:report.error??null}));
+ reports.push(report);console.log("SET_SOURCE_AUDIT",JSON.stringify({scope,recorded:existing.cards,officialNames:report.officialNames??null,missingMembership:report.missingMembership?.length??null,unmatched:report.unmatched?.length??null,ambiguous:report.ambiguous?.length??null,recordedOutsideOfficial:report.recordedOutsideOfficial?.length??null,error:report.error??null}));
 }
 await mkdir("reports",{recursive:true});await writeFile("reports/official-set-audit.json",JSON.stringify(reports,null,2));
 if(reports.some(x=>x.error))process.exitCode=1;

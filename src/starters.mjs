@@ -18,15 +18,15 @@ export function starterFor(scope,catalog,formatData,seed=null,options={}){
  const support=order(supportNames.map(n=>byName.get(n)).filter(c=>c&&!isExtra(c)&&!matchesTheme(c,scope)));
  const deck={main:[],extra:[],side:[]},used=new Map(),usedNames=new Map();
  function add(c,z){if(!c||used.get(c.id)>=cap(c)||deck[z].length>=(z==="main"?size:15))return false;const key=constructionKey(c,c.id);if((usedNames.get(key)||0)>=3)return false;deck[z].push(c.id);usedNames.set(key,(usedNames.get(key)||0)+1);used.set(c.id,(used.get(c.id)||0)+1);return true;}
- // Diverse theme core, up to two copies each initially; do not invent synergy.
- for(let round=0;round<2;round++)for(const c of mainTheme)if(deck.main.length<target)add(c,"main");
+ // Honor the requested theme-copy target before filling with generic support. Do not infer combo synergy.
+ for(let round=0;round<3;round++)for(const c of mainTheme)if(deck.main.length<target)add(c,"main");
  for(const c of support)if(deck.main.length<size)add(c,"main");
  for(let round=0;round<3;round++)for(const c of [...mainTheme,...support])if(deck.main.length<size)add(c,"main");
  for(const c of extraTheme)add(c,"extra");
  const check=inspectDeck(deck,map,"TCG",formatData);
  const themed=deck.main.filter(id=>matchesTheme(map.get(id),scope)).length+deck.extra.filter(id=>matchesTheme(map.get(id),scope)).length;
  if(deck.main.length!==size||!themed||check.issues.length||check.unknown.length)return {scope,ready:false,reason:"Insufficient eligible copies or failed snapshot checks; reduce size, adjust theme or disable owned-only mode.",mainTheme:mainTheme.length,extraTheme:extraTheme.length};
- return {scope,ready:true,kind:"generated-practice",format:"TCG",deck,themeCopies:themed,themeMain:deck.main.filter(id=>matchesTheme(map.get(id),scope)).length,themePool:theme.length,checkedAgainst:local?"TCG pool and selected local restrictions":"bundled API TCG pool and restriction snapshot",competitiveReviewed:false,...(seed!==null?{seed}:{})};
+ return {scope,ready:true,kind:"generated-practice",format:"TCG",deck,themeCopies:themed,themeMain:deck.main.filter(id=>matchesTheme(map.get(id),scope)).length,themePool:theme.length,themeTarget:target,themeTargetMet:deck.main.filter(id=>matchesTheme(map.get(id),scope)).length>=target,checkedAgainst:local?"TCG pool and selected local restrictions":"bundled API TCG pool and restriction snapshot",competitiveReviewed:false,...(seed!==null?{seed}:{})};
 }
 export function generateStarters(catalog,data){return routes.filter(r=>r.kind==="theme").map(r=>starterFor(r.scope,catalog,data));}
 export function namedDeck(deck,cards){return Object.fromEntries(["main","extra","side"].map(z=>[z,[...counts(deck[z])].map(([id,n])=>({id,n,name:cards.get(id)?.name||"#"+id}))]));}

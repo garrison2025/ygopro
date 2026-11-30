@@ -82,3 +82,6 @@ main p a,main li a,.task-guide a,.status a{ text-decoration:underline;text-under
 
 /* Compact points filters keep live results near the first viewport, with historical imports below the table. */
 .point-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;align-items:end}.point-filters>label{min-width:0;margin:0}.point-filters>label:first-child{grid-column:span 2}.point-filters input:not([type=checkbox]),.point-filters select{min-width:0;width:100%}.points-panel #rule-archive{margin-top:12px}@media(max-width:600px){.point-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}.point-filters>label:first-child{grid-column:1/-1}.point-filters>label:has(input[type=checkbox]){grid-column:1/-1}}
+
+/* Stable results viewport while the points snapshot loads; keep search and pagination usable. */
+.points-panel #rows{min-block-size:420px}.points-panel #point-add-status{min-block-size:1.5em}.points-panel #rows .deckrow{min-height:36px}@media(max-width:600px){.points-panel #rows{min-block-size:480px}.points-panel #rows .deckrow{min-height:40px}}

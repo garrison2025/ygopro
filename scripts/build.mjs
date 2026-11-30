@@ -7,6 +7,7 @@ import {pageContent,contentHTML,staticDirectory} from "../src/page-content.mjs";
 import {releasePolicy,seoHead,sitemap,structuredData,breadcrumbHTML} from "../src/release.mjs";
 import {formatPath,dataPaths} from "../src/data-plan.mjs";
 import {normalize} from "../src/engine.mjs";
+import {applyPrintingCorrections} from "../src/printing-corrections.mjs";
 import {preferredTCGSnapshot,withTCGSnapshot} from "../src/rules.mjs";
 import {workspaceNotice} from "../src/workspace-notice.mjs";
 import {writeBrandAssets,originalImagePaths} from "./brand-assets.mjs";
@@ -32,6 +33,7 @@ try{await cp("data/formats.json",out+"/data/formats.json");}catch(err){if(err.co
 const snapshot=JSON.parse(await readFile(out+"/data/cards.json","utf8"));
 // The bundled snapshot is normalized once at build time; local user imports still use runtime normalization.
 snapshot.cards=normalize(snapshot.cards);
+if(snapshot.cards.length)console.log("Verified printing corrections",JSON.stringify(applyPrintingCorrections(snapshot.cards,{strict:true})));
 // Public catalog uses factual fields only; never publish arbitrary upstream metadata,
 // artwork URLs, descriptions or embedded card images in the distributed snapshot.
 const publicCardKeys=new Set(["id","name","type","race","attribute","atk","def","level","archetype","sets","ban"]);
@@ -80,7 +82,7 @@ for(const r of pages){
  const dir=out+r.path;await mkdir(dir,{recursive:true});
  const title=(meta.get(r.path)?.title||r.title+" | {Brand}").replace("{Brand}",brand);
  const description=pageContent(r,context)?.[0]||({"/":"Card Workshop: build, test and explore Yu-Gi-Oh! decks with independent browser-based tools.","/about/":"About the independent Card Workshop fan toolkit and its limitations.","/privacy/":"How Card Workshop handles local decks, collections and imported files.","/sources/":"Card Workshop data sources, historical restriction snapshots and artwork limitations."})[r.path]||r.title;
- const preloads=routes.includes(r)?'<link rel="modulepreload" href="/assets/workspace.mjs">'+dataPaths(r.kind,r.scope).map(p=>'<link rel="preload" as="fetch" crossorigin="anonymous" href="'+e(p)+'">').join(""):"";
+ const preloads=routes.includes(r)?'<link rel="modulepreload" href="/assets/workspace.mjs">'+dataPaths(r.kind,r.scope).map(p=>'<link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="low" href="'+e(p)+'">').join(""):"";
  const head=seoHead(policy,r.path,title,description)+structuredData(policy,r.path,title,description,brand,r)+preloads;
  await writeFile(dir+"index.html",'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+'<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css">'+head+(policy.origin?'<meta property="og:image" content="'+e(policy.origin)+'/assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Card Workshop original toolkit identity">':"")+'</head><body class="page-'+e(r.kind)+'"><a class="skip" href="#main">Skip to content</a>'+header(r.path)+'<div class="site-shell">'+rail(r.path)+'<main id="main">'+breadcrumbHTML(r)+body(r)+'<footer><span>Independent '+(policy.mode==="preview"?"development preview":"fan toolkit")+' · No affiliation</span><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/credits/">Credits</a><a href="/sources/">Sources</a><a href="/contact/">Contact</a><a href="/changelog/">Changelog</a></footer></main></div>'+ (routes.includes(r)?'<script type="module" src="/assets/app.mjs"></script>':'')+'</body></html>');
 }
