@@ -133,7 +133,7 @@ jobs:
           trap 'rm -rf "$tmp"' EXIT
           git init -q "$tmp/status"
           git -C "$tmp/status" remote add origin "$(git remote get-url origin)"
-          # Private repository: install checkout credentials before fetching.
+          # Install checkout credentials for the authenticated heartbeat push.
           auth=$(git config --local --get http.https://github.com/.extraheader || true)
           if [ -n "$auth" ]; then git -C "$tmp/status" config http.https://github.com/.extraheader "$auth"; fi
           git -C "$tmp/status" fetch -q origin main
