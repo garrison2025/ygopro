@@ -40,3 +40,4 @@ jobs:
         run: |
           node scripts/wait-preview.mjs https://ygopro.pages.dev "$EXPECTED_SHA"
           node scripts/verify-deployed-manifest.mjs https://ygopro.pages.dev "$EXPECTED_SHA"
+          node scripts/verify-preview.mjs https://ygopro.pages.dev "$EXPECTED_SHA"

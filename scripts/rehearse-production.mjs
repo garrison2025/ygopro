@@ -4,6 +4,7 @@ import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {spawnSync} from "node:child_process";
 import {routes} from "../src/routes.mjs";
+import {verifyReleaseManifest} from "./release-manifest.mjs";
 const temp=await mkdtemp(join(tmpdir(),"cw-release-"));
 const origin="https://example.com",allowed=["/","/deck-builder/","/decks/"],paths=["/",...routes.map(r=>r.path),"/about/","/privacy/","/sources/","/terms/","/credits/","/contact/","/changelog/"];
 const run=(mode,cwd,overrides={})=>{const env={...process.env,RELEASE_MODE:mode};delete env.RELEASE_POLICY_FILE;Object.assign(env,overrides);return spawnSync(process.execPath,["scripts/build.mjs"],{cwd,env,encoding:"utf8"});};
@@ -13,7 +14,7 @@ try{
  for(const p of ["src","scripts","research","data","release-policy.json"])await cp(resolve(p),join(temp,p),{recursive:true});
  success("preview",temp);
  const dist=join(temp,"dist"),infoPath=join(dist,"build-info.json");
- const before=await readFile(infoPath,"utf8");const blocked=run("production",temp);
+ const before=await readFile(infoPath,"utf8"),backup=join(temp,"accepted-preview");await cp(dist,backup,{recursive:true});const prior=await verifyReleaseManifest(backup);const blocked=run("production",temp);
  assert.notEqual(blocked.status,0);assert.match(blocked.stderr,/explicit reviewed release policy required/);assert.equal(await readFile(infoPath,"utf8"),before);
  const fixture={mode:"production",productionOrigin:origin,approvedIndexPaths:allowed,contactEmail:"contact@example.com",sourceReview:"operator-reviewed",approvalNote:"CI fixture only; never deploy"};
  const external=join(temp,"external-policy.json");await writeFile(external,JSON.stringify(fixture));const override=run("production",temp,{RELEASE_POLICY_FILE:external});assert.notEqual(override.status,0);assert.equal(await readFile(infoPath,"utf8"),before);
@@ -24,5 +25,12 @@ try{
  for(const path of paths){const html=await readFile(join(dist,path,"index.html"),"utf8");assert.ok(html.includes('<link rel="canonical" href="'+origin+path+'">'),path);assert.ok(html.includes('<meta name="robots" content="'+(allowed.includes(path)?"index,follow":"noindex,nofollow")+'">'),path);assert.ok(html.includes("Independent fan toolkit"),path);assert.doesNotMatch(html,/Independent development preview|enabled in this preview/);const json=html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);assert.equal(Boolean(json),allowed.includes(path),path);if(json)assert.equal(JSON.parse(json[1])["@graph"][0].url,origin+path);}
  for(const p of ["/about/","/privacy/","/sources/","/terms/","/credits/","/contact/"])assert.ok((await readFile(join(dist,p,"index.html"),"utf8")).includes('mailto:contact@example.com'),p);
  console.log("Isolated production fixture:",paths.length,"HTML pages;",allowed.length,"approved index routes; blocked unapproved production and external policy override.");
+ const candidate=await verifyReleaseManifest(dist);assert.notDeepEqual(candidate.entries,prior.entries);
+ // Simulate a partial rollback of the real generated HTML and require detection.
+ await cp(join(backup,"index.html"),join(dist,"index.html"));await assert.rejects(verifyReleaseManifest(dist),/manifest mismatch/);
+ await rm(dist,{recursive:true,force:true});await cp(backup,dist,{recursive:true});
+ const restored=await verifyReleaseManifest(dist);assert.deepEqual(restored,prior);assert.equal(await readFile(infoPath,"utf8"),before);
+ await assert.rejects(stat(join(dist,"sitemap.xml")),{code:"ENOENT"});
+ console.log("FULL_BUILD_ROLLBACK",JSON.stringify({verifiedFiles:restored.files,restoredMode:JSON.parse(before).mode,partialRestoreRejected:true,completeRestoreVerified:true,scope:"isolated actual builds, not Cloudflare dashboard"}));
 }finally{await rm(temp,{recursive:true,force:true});}
 success("preview",process.cwd());const info=JSON.parse(await readFile("dist/build-info.json","utf8"));assert.equal(info.mode,"preview");assert.equal(info.indexable,0);await assert.rejects(stat("dist/sitemap.xml"),{code:"ENOENT"});assert.ok((await readFile("dist/_headers","utf8")).includes("X-Robots-Tag: noindex"));assert.doesNotMatch(await readFile("dist/index.html","utf8"),/example\.com|application\/ld\+json|rel="canonical"/);console.log("Normal output remains preview; production fixture never entered project dist.");
