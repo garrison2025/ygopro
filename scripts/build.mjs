@@ -28,7 +28,7 @@ const pagesGate=process.env.CF_PAGES==="1";
 const gate=(args,env=process.env)=>{const r=spawnSync(process.execPath,args,{env,stdio:"inherit"});if(r.error)throw r.error;if(r.status!==0)throw Error("Cloudflare build gate failed: "+args.join(" "));};
 if(pagesGate){
  gate(["--test"]);
- if(rawPolicy.mode==="preview"){
+ {
   const env={...process.env,GITHUB_SHA:process.env.CF_PAGES_COMMIT_SHA};
   delete env.CF_PAGES;delete env.CF_PAGES_BRANCH;delete env.RELEASE_MODE;
   gate(["scripts/rehearse-production.mjs"],env);
@@ -122,7 +122,7 @@ if(pagesGate){
  gate(["scripts/check-coverage.mjs"]);
  // Only record checks after the subprocesses have successfully exited.
  const info=JSON.parse(await readFile(out+"/build-info.json","utf8"));
- info.staticGate={unitTests:"passed",htmlAndManifest:"passed",catalogAndCoverage:"passed",productionRehearsal:rawPolicy.mode==="preview"?"passed":"not-run",browserAndLighthouse:"separate GitHub checks"};
+ info.staticGate={unitTests:"passed",htmlAndManifest:"passed",catalogAndCoverage:"passed",productionRehearsal:"passed",browserAndLighthouse:"separate GitHub checks"};
  await writeFile(out+"/build-info.json",JSON.stringify(info,null,2));
  await writeReleaseManifest(out,sha);
  console.log("CLOUDFLARE_STATIC_GATE_PASSED",sha);

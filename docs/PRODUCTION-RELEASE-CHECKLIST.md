@@ -51,3 +51,6 @@ The custom domain passed 90 HTTP checks and 123 public manifest hashes at commit
 
 ## Independent static build gate — 2026-11-30
 GitHub email confirmed 100% of this private account's included monthly Actions minutes used; PR #71 jobs failed before runner steps. Do not purchase extra minutes or expose the private repository. Cloudflare's existing Git-integrated Pages build now executes unit tests, isolated production rehearsal (while preview policy is active), HTML/manifest checks, catalog and coverage audits; any failure prevents deployment. On success the manifest includes a build-info staticGate record. This is not a browser/Lighthouse or actual deployed HTTP test; retain the separate GitHub suites. No new scheduled job, Worker or service. See https://developers.cloudflare.com/pages/configuration/build-configuration/ .
+
+### Production policy transition regression
+The isolated release rehearsal now tests a synthetic blocked preview, an approved synthetic production fixture and the actual repository policy separately, without overwriting the real dist directory. This prevents the old preview-only assertion from failing when the reviewed policy eventually changes to production. The existing Pages gate executes this rehearsal for both modes. No authorization, indexing or advertising is enabled by this change.

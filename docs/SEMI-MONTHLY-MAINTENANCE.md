@@ -22,3 +22,6 @@ The single scheduled workflow runs on days 1 and 16; other workflows are event-d
 
 ## Free-quota boundary (2026-11-30)
 The owner's GitHub notification confirmed the account reached 100% of included monthly Actions minutes during development. Private repositories share account-level quota; no-charge recurring operation is contingent on available included usage. Do not enable paid overages or make the repository public. Keep the existing twice-monthly GitHub schedule; Cloudflare's already-configured build can independently reject broken static deployments, but cannot replace a blocked scheduled data refresh or browser suite. Avoid repeatedly rerunning startup failures. Check https://github.com/settings/billing after quota renewal. No external scheduler added.
+
+### Reduce account-wide Actions usage
+Maintenance runs on the existing 1st/16th schedule or explicit workflow_dispatch, not incidental configuration pushes. Superseded verification runs on the same ref are canceled; documentation-only changes do not start static/browser jobs. All test suites remain available, and candidate publication still performs full checks. The first scheduled run is not yet observed; GitHub's 2026-11-30 usage alert says included minutes reset on 2026-12-01. Do not assume the reset precedes a particular UTC cron execution.

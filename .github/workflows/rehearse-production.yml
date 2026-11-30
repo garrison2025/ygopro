@@ -10,6 +10,9 @@ on:
       - 'release-policy.json'
       - '.github/workflows/rehearse-production.yml'
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
