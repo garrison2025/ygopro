@@ -234,5 +234,6 @@
       "path": "/card-sets/the-chronicles-deck-spirit-charmers-all-foil-edition/",
       "count": 50
     }
-  ]
+  ],
+  "status": "historical snapshot; regenerate with node scripts/check-coverage.mjs; do not use for current acceptance"
 }
