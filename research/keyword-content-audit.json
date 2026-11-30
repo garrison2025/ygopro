@@ -3,11 +3,11 @@
   "method": "Editorial task-to-implemented-feature audit of all original terms; not exact-string keyword stuffing, independent search ranking, or final per-keyword SERP acceptance. Scope of evidence includes PR 28, pending exact-head test.",
   "counts": {
     "core-task": 69,
-    "conditional": 33,
+    "conditional": 31,
     "data-limited": 67,
     "set-checklist": 25,
     "practice-task": 130,
-    "dated-reference": 4
+    "dated-reference": 6
   },
   "rows": [
     {
@@ -2534,11 +2534,11 @@
       "keyword": "gagaga deck 2026",
       "path": "/decks/gagaga/",
       "role": "primary",
-      "coverage": "conditional",
-      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; exact practice composition, matching-theme draw probability and dated reference where available",
-      "limitation": "Specific year or pure competitive composition not verified",
+      "coverage": "dated-reference",
+      "evidence": "Original editable practice template, exact card quantities, opening-hand calculation, theme-specific practice notes and dated AMER TCG reference checked by the build. Official 2026 reference observed November 29, 2026.",
+      "limitation": "2026 practice/reference intent only; not a ranked or tournament-tested deck, not a live official legality claim.",
       "serp": "original US sample retained; independent exact current US rank not measured",
-      "optimization": "reference-only unless qualified intent independently verified"
+      "optimization": "Publish the dated practice task; retain the original keyword and disclose limits."
     },
     {
       "keyword": "gladiator beast deck 2026",
@@ -2674,11 +2674,11 @@
       "keyword": "infernity deck 2026",
       "path": "/decks/infernity/",
       "role": "primary",
-      "coverage": "conditional",
-      "evidence": "Editable practice list, exact Main/Extra/Side card names and probability example; exact practice composition, matching-theme draw probability and dated reference where available",
-      "limitation": "Specific year or pure competitive composition not verified",
+      "coverage": "dated-reference",
+      "evidence": "Original editable practice template, exact card quantities, opening-hand calculation, theme-specific practice notes and dated AMER TCG reference checked by the build. Official 2026 reference observed November 29, 2026.",
+      "limitation": "2026 practice/reference intent only; not a ranked or tournament-tested deck, not a live official legality claim.",
       "serp": "original US sample retained; independent exact current US rank not measured",
-      "optimization": "reference-only unless qualified intent independently verified"
+      "optimization": "Publish the dated practice task; retain the original keyword and disclose limits."
     },
     {
       "keyword": "kewl tune deck",
