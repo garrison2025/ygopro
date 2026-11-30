@@ -10,11 +10,13 @@ import {auditDeployedManifest} from "./verify-deployed-manifest.mjs";
 import {verifyReleaseManifest} from "./release-manifest.mjs";
 const temp=await mkdtemp(join(tmpdir(),"cw-release-"));
 const origin="https://example.com",allowed=initialIndexCandidates,paths=["/",...routes.map(r=>r.path),"/about/","/privacy/","/sources/","/terms/","/credits/","/contact/","/changelog/"];
-const run=(mode,cwd,overrides={})=>{const env={...process.env,RELEASE_MODE:mode,CF_PAGES_COMMIT_SHA:process.env.CF_PAGES_COMMIT_SHA||process.env.GITHUB_SHA||"a".repeat(40)};delete env.RELEASE_POLICY_FILE;Object.assign(env,overrides);return spawnSync(process.execPath,["scripts/build.mjs"],{cwd,env,encoding:"utf8"});};
+const run=(mode,cwd,overrides={})=>{const env={...process.env,RELEASE_MODE:mode,CF_PAGES_COMMIT_SHA:process.env.CF_PAGES_COMMIT_SHA||process.env.GITHUB_SHA||"a".repeat(40)};delete env.RELEASE_POLICY_FILE;delete env.CF_PAGES;delete env.CF_PAGES_BRANCH;Object.assign(env,overrides);return spawnSync(process.execPath,["scripts/build.mjs"],{cwd,env,encoding:"utf8"});};
 const success=(mode,cwd)=>{const x=run(mode,cwd);console.log(x.stdout);assert.equal(x.status,0,x.stderr);};
 try{
  // All fixture outputs are isolated, including interrupted or failed runs.
  for(const p of ["src","scripts","research","data","release-policy.json"])await cp(resolve(p),join(temp,p),{recursive:true});
+ const actualPolicy=JSON.parse(await readFile(join(temp,"release-policy.json"),"utf8"));
+ await writeFile(join(temp,"release-policy.json"),JSON.stringify({...actualPolicy,mode:"preview",sourceReview:"pending",approvedIndexPaths:[]}));
  success("preview",temp);
  const dist=join(temp,"dist"),infoPath=join(dist,"build-info.json");
  const before=await readFile(infoPath,"utf8"),backup=join(temp,"accepted-preview");await cp(dist,backup,{recursive:true});const prior=await verifyReleaseManifest(backup);const blocked=run("production",temp);
@@ -40,5 +42,12 @@ assert.notDeepEqual(candidate.entries,prior.entries);
  const restored=await verifyReleaseManifest(dist);assert.deepEqual(restored,prior);assert.equal(await readFile(infoPath,"utf8"),before);
  await assert.rejects(stat(join(dist,"sitemap.xml")),{code:"ENOENT"});
  console.log("FULL_BUILD_ROLLBACK",JSON.stringify({verifiedFiles:restored.files,restoredMode:JSON.parse(before).mode,partialRestoreRejected:true,completeRestoreVerified:true,scope:"isolated actual builds, not Cloudflare dashboard"}));
+ // Test the real repository policy separately. The fixture never replaces real output.
+ await writeFile(join(temp,"release-policy.json"),JSON.stringify(actualPolicy));
+ success(actualPolicy.mode,temp);
+ const actual=JSON.parse(await readFile(infoPath,"utf8"));assert.equal(actual.mode,actualPolicy.mode);assert.equal(actual.indexable,actualPolicy.mode==="production"?actualPolicy.approvedIndexPaths.length:0);
+ if(actualPolicy.mode==="preview"){await assert.rejects(stat(join(dist,"sitemap.xml")),{code:"ENOENT"});assert.ok((await readFile(join(dist,"_headers"),"utf8")).includes("X-Robots-Tag: noindex"));assert.doesNotMatch(await readFile(join(dist,"index.html"),"utf8"),/application\/ld\+json|rel="canonical"/);}
+ else{const x=await readFile(join(dist,"sitemap.xml"),"utf8");assert.deepEqual([...x.matchAll(/<loc>(.*?)<\/loc>/g)].map(v=>v[1]).sort(),actualPolicy.approvedIndexPaths.map(p=>actualPolicy.productionOrigin+p).sort());}
+ await verifyReleaseManifest(dist);
+ console.log("REPOSITORY_POLICY_REHEARSAL",JSON.stringify({mode:actual.mode,indexable:actual.indexable,isolated:true}));
 }finally{await rm(temp,{recursive:true,force:true});}
-success("preview",process.cwd());const info=JSON.parse(await readFile("dist/build-info.json","utf8"));assert.equal(info.mode,"preview");assert.equal(info.indexable,0);await assert.rejects(stat("dist/sitemap.xml"),{code:"ENOENT"});assert.ok((await readFile("dist/_headers","utf8")).includes("X-Robots-Tag: noindex"));assert.doesNotMatch(await readFile("dist/index.html","utf8"),/example\.com|application\/ld\+json|rel="canonical"/);console.log("Normal output remains preview; production fixture never entered project dist.");

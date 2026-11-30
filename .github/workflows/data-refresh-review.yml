@@ -3,17 +3,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '31 2 1,16 * *'
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/data-refresh-review.yml'
-      - 'scripts/plan-maintenance.mjs'
-      - 'maintenance-policy.json'
-      - 'release-policy.json'
-      - 'scripts/verify-release.mjs'
-      - 'scripts/maintenance-rarity.mjs'
-      - 'scripts/monitor-maintenance-sources.mjs'
-      - 'scripts/review-rule-refresh.mjs'
 permissions:
   contents: write
   issues: write
