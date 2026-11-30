@@ -1,3 +1,4 @@
+import {createHash} from "node:crypto";
 import {readFile,mkdir,writeFile} from "node:fs/promises";
 import {pathToFileURL} from "node:url";
 import {validEffectiveDate} from "../src/digital-rules.mjs";
@@ -61,12 +62,13 @@ export async function reviewRuleRefresh(request=fetch,today=new Date().toISOStri
   const baseline=(archive.snapshots||[]).filter(x=>x.format===format&&x.region===region&&x.sourceType==="community"&&x.effective<=today).sort((a,b)=>b.effective.localeCompare(a.effective))[0];
   try{const entries=await json("https://api.github.com/repos/"+repo+"/contents/data/"+folder+"?ref=master"),{active,future}=datedVectors(entries,today);
    if(!active||!baseline)throw Error("Missing active or baseline vector");
-   const readVector=async item=>validateVector(await json("https://raw.githubusercontent.com/"+repo+"/master/data/"+folder+"/"+item.date+".vector.json"),format,item.date);
+   const readVector=async item=>{const url="https://raw.githubusercontent.com/"+repo+"/master/data/"+folder+"/"+item.date+".vector.json";const res=await request(url,{signal:AbortSignal.timeout(90000)});if(!res.ok)throw Error("HTTP "+res.status);const bytes=Buffer.from(await res.arrayBuffer());const hash=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");if(item.sha&&hash!==item.sha)throw Error("Vector blob mismatch");return validateVector(JSON.parse(bytes.toString("utf8")),format,item.date);};
    const prev=await readVector({date:baseline.effective});
    for(const item of [active,...future]){
     const next=await readVector(item),diff=vectorDiff(prev,next),sameDate=item.date===baseline.effective;
     const reconciliation=lookup?reconcileVector(next,lookup,known):null;
-    report.regional.push({format,region,effective:item.date,state:item.date>today?"future":"effective",source:"https://github.com/"+repo+"/blob/master/data/"+folder+"/"+item.name,blob:item.sha,baseline:baseline.effective,sameDate,baselineBlobMatches:sameDate?baseline.sourceBlob===item.sha:null,rows:Object.keys(next).length,changes:diff,reconciliation,automaticActivation:false});
+    if(reconciliation?.ready&&new Set(reconciliation.matched.map(x=>x.id)).size!==reconciliation.matched.length)reconciliation.ready=false;
+    report.regional.push({format,region,effective:item.date,state:item.date>today?"future":"effective",source:"https://github.com/"+repo+"/blob/master/data/"+folder+"/"+item.name,blob:item.sha,baseline:baseline.effective,sameDate,baselineBlobMatches:sameDate?baseline.sourceBlob===item.sha:null,archivedBlobMatches:(archive.snapshots||[]).some(x=>x.format===format&&x.region===region&&x.effective===item.date&&x.sourceBlob===item.sha&&x.ready&&x.sourceType==="community"),rows:Object.keys(next).length,changes:diff,reconciliation,automaticActivation:false});
    }
   }catch(e){report.regional.push({format,region,error:String(e.message)});}
  }
