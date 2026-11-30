@@ -6,11 +6,11 @@ import {sourceCommit} from "./audit-yaml-yugi.mjs";
 export const regulationCommit="8b1a4adc64e18cc956881830dd530d6c2ac52863";
 export const snapshots=[
  ["TCG","EMEA+OC","tcg","2026-10-19"],
- ["OCG","Japan","ocg","2026-10-01"],
- ["Master Duel","digital","master-duel","2026-11-24"],
+ ["OCG","JP","ocg","2026-10-01"],
+ ["Master Duel","GLOBAL","master-duel","2026-11-24"],
  ["GOAT","historical TCG reference","tcg","2005-03-01"],
  ["Edison","historical TCG reference","tcg","2010-03-01"],
- ["Genesys","TCG observation","genesys","2026-11-30"]
+ ["Genesys","TCG source (region unconfirmed)","genesys","2026-11-30"]
 ];
 const status=["Forbidden","Limited","Semi-Limited"];
 export function reconcileVector(raw,candidate,vector,{format,date}){
