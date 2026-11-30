@@ -7,13 +7,17 @@ on:
       - 'tests/audit-yaml-yugi.test.mjs'
       - 'scripts/reconcile-yaml-yugi.mjs'
       - 'tests/reconcile-yaml-yugi.test.mjs'
+      - 'scripts/community-candidate*.mjs'
+      - 'tests/community-candidate.test.mjs'
+      - 'src/catalog.mjs'
       - '.github/workflows/yaml-yugi-source-audit.yml'
 permissions:
   contents: read
 jobs:
   coverage:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # Playwright 1.56.1 supports Ubuntu 24.04, not the rolling 26.04 runner.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,7 +25,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/audit-yaml-yugi.test.mjs tests/reconcile-yaml-yugi.test.mjs
+      - run: node --test tests/audit-yaml-yugi.test.mjs tests/reconcile-yaml-yugi.test.mjs tests/community-candidate.test.mjs
       - uses: actions/checkout@v4
         with:
           repository: DawnbrandBots/yaml-yugi
@@ -35,10 +39,32 @@ jobs:
           test "$(git -C upstream-yaml-yugi rev-parse HEAD)" = "79726100fad83724bdce94fb7688f1a3d4781d57"
           node scripts/audit-yaml-yugi.mjs upstream-yaml-yugi
           node scripts/reconcile-yaml-yugi.mjs upstream-yaml-yugi
+      - uses: actions/checkout@v4
+        with:
+          repository: DawnbrandBots/yaml-yugipedia
+          ref: 8b403c0a196b2155af08a0986d6dbc04dfec0070
+          path: upstream-yugipedia
+          persist-credentials: false
+          sparse-checkout: |
+            wikitext/Tokens
+            wikitext/Skill_Cards
+            wikitext/Yu-Gi-Oh!_Duel_Links_Skills
+            wikitext/Yu-Gi-Oh!_Duel_Links_cards
+            README.md
+      - run: |
+          test "$(git -C upstream-yugipedia rev-parse HEAD)" = "8b403c0a196b2155af08a0986d6dbc04dfec0070"
+          npm run build
+          node scripts/community-candidate.mjs upstream-yaml-yugi upstream-yugipedia "$RUNNER_TEMP/community-candidate"
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install chromium --with-deps
+      - run: node scripts/community-candidate-browser.mjs "$RUNNER_TEMP/community-candidate"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: yaml-yugi-coverage
           path: |
             reports/yaml-yugi-coverage.json
             reports/yaml-yugi-reconciliation.json
+            reports/community-candidate.json
+            reports/community-candidate-browser.json
           retention-days: 14
