@@ -3,7 +3,28 @@ import {counts,isExtra,exportYDK,rng,shuffled,constructionKey} from "./engine.mj
 import {inspectDeck} from "./rules.mjs";
 import {routes} from "./routes.mjs";
 // Original editable practice priorities, not copied tournament lists or a win-rate model.
-const coreNames=Object.freeze({
+export const coreNames=Object.freeze({
+ "artmage":["Medius the Pure","Artmage Academic Arcane Arts Acropolis","Artmage Movement -Pedigree-","Artmage Graflare","Artmage Power Patron"],
+ "buster-blader":["Buster Blader","Buster Whelp of the Destruction Swordsman","Destruction Sword Memories","Prologue of the Destruction Swordsman","Dragon Buster Destruction Sword"],
+ "chaos":["Chaos Space","Black Dragon Collapserpent","White Dragon Wyverburster","Chaos Dragon Levianeer","The Chaos Creator"],
+ "d-d-d":["D/D Savant Kepler","D/D Savant Copernicus","D/D Swirl Slime","D/D Gryphon","Dark Contract with the Gate"],
+ "darklord":["Darklord Ixchel","Darklord Nasten","Darklord Superbia","Banishment of the Darklords","Darklord Contact"],
+ "doomz":["DoomZ VII Seven - Elara","DoomZ XII Twelve - Drastrius","DoomZ Destruction"],
+ "dracotail":["Dracotail Faimena","Dracotail Lukias","Dracotail Mululu","Dracotail Urgula","Dracotail Sting","Dracotail Flame"],
+ "enneacraft":["Enneacraft - Reverth","Enneacraft - Release","Enneacraft - Rebirth"],
+ "exodia":["Exodia the Forbidden One","Right Arm of the Forbidden One","Left Arm of the Forbidden One","Right Leg of the Forbidden One","Left Leg of the Forbidden One","Sangan"],
+ "gagaga":["Gagaga Magician","Gagaga Girl","Gagaga Sister","Gagaga Revenge","Onomatopaira"],
+ "gladiator-beast":["Gladiator Beast Augustus","Gladiator Beast Bestiari","Gladiator Beast Andal","Gladiator Beast Attorix","Gladiator Beast United","Test Tiger"],
+ "hecahands":["Hecahands Ibel","Hecahands Yadel","Hecahands Xeno"],
+ "infernity":["Infernity Archfiend","Infernity Necromancer","Infernity Launcher","Infernity Mirage","Infernity Barrier"],
+ "kewl-tune":["Kewl Tune Cue","Kewl Tune Clip","Kewl Tune Mix","Kewl Tune Synchro"],
+ "magnet-warrior":["Alpha The Electromagnet Warrior","Beta The Electromagnet Warrior","Gamma The Electromagnet Warrior","Delta The Magnet Warrior","Magnet Induction"],
+ "mitsurugi":["Mitsurugi no Mikoto, Saji","Mitsurugi no Mikoto, Kusanagi","Mitsurugi no Mikoto, Aramasa","Mitsurugi Ritual","Mitsurugi Prayers"],
+ "predaplant":["Predaplant Ophrys Scorpio","Predaplant Darlingtonia Cobra","Predaplant Byblisp","Predaplant Bufolicula","Predapractice"],
+ "radiant-typhoon":["Radiant Typhoon Chant","Radiant Typhoon Vision","Mystical Space Typhoon"],
+ "shining-sarcophagus":["Shining Sarcophagus","Gandora-G the Dragon of Destruction","Silent Magician Zero","Silent Swordsman Zero","Tricolore Gadget"],
+ "six-samurai":["Legendary Six Samurai - Kageki","Legendary Six Samurai - Kizan","Kagemusha of the Six Samurai","Shien's Smoke Signal","Six Samurai United"],
+ "yummy":["Cupsy ☆ Yummy","Cooky ☆ Yummy","Lollipo ☆ Yummy","Yummy☆Surprise"],
  "blue-eyes":["Sage with Eyes of Blue","Blue-Eyes White Dragon","The White Stone of Ancients","Bingo Machine, Go!!!","Melody of Awakening Dragon"],
  "dark-magician":["Magician's Rod","Dark Magician","Magicians' Souls","Illusion of Chaos","Soul Servant","Dark Magical Circle","Eternal Soul"],
  "ancient-gear":["Ancient Gear Wyvern","Ancient Gear Fortress","Ancient Gear Catapult","Ancient Gear Fusion"],
@@ -37,6 +58,9 @@ export function starterFor(scope,catalog,formatData,seed=null,options={}){
  const theme=cards.filter(c=>matchesTheme(c,scope)).sort((a,b)=>a.name.localeCompare(b.name,"en")||a.id-b.id);
  const mainTheme=order(theme.filter(c=>!isExtra(c))),extraTheme=order(theme.filter(isExtra));
  const priorities=(coreNames[scope]||[]).map(n=>cards.find(c=>c.name===n)).filter(c=>c&&!isExtra(c));
+ // Exact-name candidates that do not exist in the active snapshot are omitted, never invented.
+ const namedPriorityCount=priorities.length;
+ if(!priorities.length){for(const c of mainTheme.filter(c=>/Spell Card/i.test(c.type)).slice(0,3))priorities.push(c);if(!priorities.length&&mainTheme.length)priorities.push(mainTheme[0]);}
  const byName=new Map(cards.map(c=>[c.name,c]));
  const support=order(supportNames.map(n=>byName.get(n)).filter(c=>c&&!isExtra(c)&&!matchesTheme(c,scope)));
  const deck={main:[],extra:[],side:[]},used=new Map(),usedNames=new Map();
@@ -51,7 +75,7 @@ export function starterFor(scope,catalog,formatData,seed=null,options={}){
  const check=inspectDeck(deck,map,"TCG",formatData);
  const themed=deck.main.filter(id=>matchesTheme(map.get(id),scope)).length+deck.extra.filter(id=>matchesTheme(map.get(id),scope)).length;
  if(deck.main.length!==size||!themed||check.issues.length||check.unknown.length)return {scope,ready:false,reason:"Insufficient eligible copies or failed snapshot checks; reduce size, adjust theme or disable owned-only mode.",mainTheme:mainTheme.length,extraTheme:extraTheme.length};
- return {scope,ready:true,kind:"generated-practice",format:"TCG",deck,themeCopies:themed,themeMain:deck.main.filter(id=>matchesTheme(map.get(id),scope)).length,themePool:theme.length,priorityCore:priorities.filter(c=>deck.main.includes(c.id)).map(c=>c.id),themeTarget:target,themeTargetMet:deck.main.filter(id=>matchesTheme(map.get(id),scope)).length>=target,checkedAgainst:local?"TCG pool and selected local restrictions":"bundled API TCG pool and restriction snapshot",competitiveReviewed:false,...(seed!==null?{seed}:{})};
+ return {scope,ready:true,kind:"generated-practice",format:"TCG",deck,themeCopies:themed,themeMain:deck.main.filter(id=>matchesTheme(map.get(id),scope)).length,themePool:theme.length,priorityBasis:namedPriorityCount?"named-candidates":"theme-fallback",priorityCore:priorities.filter(c=>deck.main.includes(c.id)).map(c=>c.id),themeTarget:target,themeTargetMet:deck.main.filter(id=>matchesTheme(map.get(id),scope)).length>=target,checkedAgainst:local?"TCG pool and selected local restrictions":"bundled API TCG pool and restriction snapshot",competitiveReviewed:false,...(seed!==null?{seed}:{})};
 }
 export function generateStarters(catalog,data){return routes.filter(r=>r.kind==="theme").map(r=>starterFor(r.scope,catalog,data));}
 export function namedDeck(deck,cards){return Object.fromEntries(["main","extra","side"].map(z=>[z,[...counts(deck[z])].map(([id,n])=>({id,n,name:cards.get(id)?.name||"#"+id}))]));}

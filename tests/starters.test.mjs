@@ -15,3 +15,5 @@ test("configurable practice generator honors size, owned copies and selected ban
 });
 
 test("default theme priorities use real eligible cards and honor ownership",async()=>{const {cards}=JSON.parse(await readFile("data/cards.json","utf8")),data=JSON.parse(await readFile("data/formats.json","utf8"));for(const scope of ["blue-eyes","dark-magician","hero","sky-striker","yubel"]){const a=starterFor(scope,cards,data);assert.ok(a.ready,scope);assert.ok(a.priorityCore.length>0,scope);assert.ok(a.priorityCore.every(id=>a.deck.main.includes(id)));assert.equal(a.competitiveReviewed,false);}});
+
+test("all forty theme profiles are configured and priorities are actual main-deck cards",async()=>{const {coreNames}=await import("../src/starters.mjs");const {cards}=JSON.parse(await readFile("data/cards.json","utf8")),data=JSON.parse(await readFile("data/formats.json","utf8"));const rows=generateStarters(cards,data);assert.equal(Object.keys(coreNames).length,40);for(const r of rows){assert.ok(r.ready,r.scope);assert.ok(r.priorityCore.length>0,r.scope);assert.ok(r.priorityCore.every(id=>r.deck.main.includes(id)),r.scope);}});
