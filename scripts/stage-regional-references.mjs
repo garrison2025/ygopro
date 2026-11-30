@@ -16,3 +16,10 @@ export function stageRegionalReferences(archive,report,known,approved=false){
  }
  return {archive:next,added,review,approved};
 }
+
+export function preferredMasterDuelReference(archive,current,today,approved){
+ if(!approved||!validEffectiveDate(today))return null;
+ const row=archive.snapshots.filter(s=>s.format==="Master Duel"&&s.region==="GLOBAL"&&s.sourceType==="community"&&s.referenceOnly&&s.ready&&s.effective<=today&&s.effective>current.effective&&s.rows?.length===s.sourceRows).sort((a,b)=>b.effective.localeCompare(a.effective))[0];
+ if(!row||new Set(row.rows.map(x=>x.id)).size!==row.sourceRows||row.rows.some(x=>!["Forbidden","Limited","Semi-Limited"].includes(x.status)))return null;
+ return {effective:row.effective,restrictions:Object.fromEntries(row.rows.map(x=>[x.id,x.status])),sourceRows:row.sourceRows,unmatched:[],ambiguous:[],source:row.source,identitySource:row.identitySource,officialVerified:false};
+}

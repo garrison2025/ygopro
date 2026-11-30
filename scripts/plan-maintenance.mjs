@@ -3,7 +3,7 @@ import {pathToFileURL} from "node:url";
 import {canonicalCatalog,reviewCatalog} from "./review-data-refresh.mjs";
 import {apiFormats} from "../src/rules.mjs";
 import {targets} from "./review-rule-refresh.mjs";
-import {stageRegionalReferences,vectorSource} from "./stage-regional-references.mjs";
+import {stageRegionalReferences,vectorSource,preferredMasterDuelReference} from "./stage-regional-references.mjs";
 export const catalogSource="https://db.ygoprodeck.com/api/v7/cardinfo.php";
 const allowed=Object.keys(apiFormats);
 const validId=id=>Number.isSafeInteger(id)&&id>0;
@@ -57,6 +57,8 @@ export async function main(){
  const regional=stageRegionalReferences(await read("data/regional-rules.json"),rules,new Set((result.nextCards||oldCatalog).cards.map(c=>c.id)),release.sourceReview==="operator-reviewed"&&policy.approvedAutomaticSources.includes(vectorSource)&&policy.approvedAutomaticSources.includes(catalogSource));
  await writeFile("reports/data-refresh/regional-candidates.json",JSON.stringify({approved:regional.approved,added:regional.added,review:regional.review},null,2));
  if(regional.approved&&regional.added.length&&(result.action==="publish"||result.reasons.every(x=>x==="Dated rule changes need source and region review"))){await writeFile("data/regional-rules.json",JSON.stringify(regional.archive));result.action="publish";result.nextCards??=oldCatalog;result.nextFormats??=oldFormats;}
+ const currentMD=await read("data/master-duel.json"),md=preferredMasterDuelReference(regional.archive,currentMD,rules?.today,regional.approved);
+ if(md&&(result.action==="publish"||result.action==="unchanged"||result.reasons.every(x=>x==="Dated rule changes need source and region review"))){await writeFile("data/master-duel.json",JSON.stringify(md,null,2));result.action="publish";result.nextCards??=oldCatalog;result.nextFormats??=oldFormats;result.masterDuelUpdate=md.effective;}
  result.regionalReview=!!(result.regionalReview||regional.review.length||regional.added.length&&!regional.approved);
  const {nextCards,nextFormats,...summary}=result;
  await mkdir("reports/data-refresh",{recursive:true});await writeFile("reports/data-refresh/maintenance.json",JSON.stringify(summary,null,2));
