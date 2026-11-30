@@ -51,7 +51,10 @@ export function parseNamedRestrictions(text,catalog,format,effective){const allo
 export const skillProfiles=Object.freeze([
  {id:"balance",name:"Balance",source:"https://www.duellinksmeta.com/skills/Balance",description:"At least six Main Deck cards of each of Monster, Spell and Trap."},
  {id:"starter-hand",name:"Starter Hand",source:"https://www.duellinksmeta.com/skills/Starter%20Hand",description:"More Main Deck monsters than spells and traps combined; one each of the four Hand monsters; Xyz-only Extra Deck."},
- {id:"gathering",name:"Gathering of Cards",source:"https://www.duellinksmeta.com/skills/Gathering%20of%20Cards",description:"At least ten LIGHT Warrior monsters in Main Deck."}
+ {id:"gathering",name:"Gathering of Cards",source:"https://www.duellinksmeta.com/skills/Gathering%20of%20Cards",description:"At least ten LIGHT Warrior monsters in Main Deck."},
+ {id:"blue-eyes-dimension",name:"Blue-Eyes Dimension",source:"https://www.duellinksmeta.com/skills/Blue-Eyes%20Dimension",description:"Initial Main Deck includes nine or more Blue-Eyes monster copies; summon restrictions are not simulated."},
+ {id:"hero-alliance",name:"HERO Alliance",source:"https://www.duellinksmeta.com/skills/HERO%20Alliance",description:"Main Deck: ten or more HERO monster copies, all Elemental HERO. Extra Deck: five or more Fusion monsters; Fusion monsters must be from the Elemental HERO, Neos or Neo-Spacian groups."},
+ {id:"favorite-duel",name:"Favorite Duel",source:"https://www.duellinksmeta.com/skills/Favorite%20Duel",description:"At least four differently named Elemental HERO Normal Monsters in the starting deck. Summon limitations during play are not evaluated."}
 ]);
 export function skillCheck(deck,cards,key){
  const profile=skillProfiles.find(x=>x.id===key);if(!profile)return {status:"not-selected",issues:[],unknown:0};
@@ -67,5 +70,16 @@ export function skillCheck(deck,cards,key){
   for(const c of extra)if(c?.type&&!/Xyz Monster/i.test(c.type))issues.push(c.name+": Extra Deck must contain only Xyz monsters.");
  }
  if(key==="gathering"){const known=main.filter(c=>type(c)==="Monster"&&c.attribute==="LIGHT"&&c.race==="Warrior").length,unknown=main.filter(c=>!type(c)||type(c)==="Monster"&&(!c.attribute||!c.race)).length;min("LIGHT Warrior monsters",known,10,unknown);if(unknown)uncertain.push("Some monster attributes or types are unknown.");}
- return {status:issues.length?"not-met":uncertain.length||unknownMain||(key==="starter-hand"&&unknownExtra)?"unknown":"met",issues,uncertain,unknown:unknownMain+unknownExtra,profile};
+ const named=(c,pattern)=>type(c)==="Monster"&&pattern.test(c.name||"");
+ if(key==="blue-eyes-dimension")min("Blue-Eyes monster copies",main.filter(c=>named(c,/\bBlue-Eyes\b/i)).length,9,unknownMain);
+ if(key==="hero-alliance"){
+  const heroes=main.filter(c=>named(c,/\bHERO\b/));
+  min("HERO monster copies",heroes.length,10,unknownMain);
+  for(const c of heroes)if(!/\bElemental HERO\b/.test(c.name))issues.push(c.name+": not an Elemental HERO.");
+  const fusion=extra.filter(c=>/Fusion Monster/i.test(c?.type||""));
+  min("Fusion monster copies",fusion.length,5,unknownExtra);
+  for(const c of fusion)if(!/\b(Elemental HERO|Neos|Neo-Spacian)\b/.test(c.name||""))issues.push(c.name+": outside the selected Fusion groups.");
+ }
+ if(key==="favorite-duel"){const names=new Set(main.filter(c=>/Normal Monster/i.test(c?.type||"")&&named(c,/\bElemental HERO\b/)).map(c=>c.name));min("Different Elemental HERO Normal Monsters",names.size,4,unknownMain);}
+ return {status:issues.length?"not-met":uncertain.length||unknownMain||(["starter-hand","hero-alliance"].includes(key)&&unknownExtra)?"unknown":"met",issues,uncertain,unknown:unknownMain+unknownExtra,profile};
 }
