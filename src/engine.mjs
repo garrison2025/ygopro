@@ -74,3 +74,11 @@ export function parseEffectOverlay(raw,known){
  return {texts,unmatched,empty};
 }
 export function officialCardURL(card){const u=new URL("https://www.db.yugioh-card.com/yugiohdb/card_search.action");u.searchParams.set("request_locale","en");u.searchParams.set("ope","1");u.searchParams.set("stype","1");u.searchParams.set("keyword",card.name);return u.href;}
+
+// Game stats: -1 is the source's variable/unknown sentinel, not an actual number.
+export function cardStat(card,field){
+ if(!/Monster/i.test(card?.type||"")||field==="def"&&/Link Monster/i.test(card.type))return null;
+ const value=card[field];return Number.isFinite(value)&&value>=0?value:value===-1&&["atk","def"].includes(field)?"?":null;
+}
+export function cardStatNumber(card,field){const value=cardStat(card,field);return typeof value==="number"?value:null;}
+export function cardStatText(card,field,label){const value=cardStat(card,field);return value===null?"":label+" "+value;}

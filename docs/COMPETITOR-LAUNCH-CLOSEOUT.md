@@ -19,7 +19,7 @@ Scope: Card Workshop / ygopro; 20 core tools, 55 long-tail tools, 328 mapped ter
 3. If API-specific terms conflict with website restrictions or are unclear, use the official support channel (https://app.ygoprodeck.com/help/) for a narrow clarification. Do not assume a reply or silence authorizes use. If not resolved, exclude or replace that affected distributed source; re-run functional checks before claiming parity.
 4. Owner confirms source-specific decision and index allowlist; first release without ads on verified custom origin. Ads need a separate actual provider and privacy review. Preserve current preview until prerequisites met.
 
-### Ready-to-send inquiry (not sent)
+### Original draft retained for context (superseded by sent inquiry)
 Subject: YGOPRODeck API v7 factual-data use in an independent free deck tool
 
 Hi Alan, we operate an independent Yu-Gi-Oh! fan utility at https://ygopro.pages.dev/. We use the documented v7 API with periodic local caching, rate limits and attribution. We distribute only normalized factual fields (names, IDs, types, stats, set codes/rarities and format labels), not official artwork or full card effect text, and do not scrape your website. The tool will remain free, with possible display advertising on a future custom domain. Does your API policy permit this specific cached factual-data use on a public ad-supported website, and are there additional attribution or redistribution conditions we should follow? Thank you.
@@ -47,3 +47,6 @@ For physical-device feedback, report only reproducible issues; ordinary improvem
 
 ## Current evidence
 Main ad45111 exact deployment audit 46356810546; static 46356810518; browser 46356810513. PR #55 exact head d9f7d17 static 127/127, compatibility 242/242, Lighthouse and browser all passed. Final domain, approved contact, source decision and initial index allowlist are still pending. No change to release-policy.json; no ads, tracking or paid dependency.
+
+## Outreach status — 2026-11-30
+The project owner and prior project record report that the focused API inquiry was sent to admin@ygoprodeck.com, subject “YGOPRODeck API v7 – cached factual data use on a free ad-supported tool”. Do not send again. No reply or grant has been verified in this change. Public distribution, indexing and advertising remain subject to the existing source-specific release gate.
