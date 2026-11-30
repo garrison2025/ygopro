@@ -20,7 +20,7 @@ for(const route of routes.filter(r=>r.kind==="set")){
   }
   if(found.size<10)throw Error("Card-list selector returned too few unique names: "+found.size);
   const recorded=new Set(existing.rows.filter(x=>!x.membershipOnly).map(x=>x.id)),missing=[],unmatched=[],ambiguous=[],matched=new Set();
-  for(const [key,name] of found){const ids=[...(names.get(key)||[])];if(ids.length!==1){(ids.length?ambiguous:unmatched).push({name,ids});continue;}matched.add(ids[0]);if(!recorded.has(ids[0]))missing.push({name,id:ids[0]});}
+  for(const [key,name] of found){const aliasId=key===lookupKey('Layer 19 "Sudden Incursion! Super Quantum Black!!"')?98349765:null;const ids=[...(names.get(key)||[])];if(!ids.length&&aliasId&&cards.some(c=>c.id===aliasId))ids.push(aliasId);if(ids.length!==1){(ids.length?ambiguous:unmatched).push({name,ids});continue;}matched.add(ids[0]);if(!recorded.has(ids[0]))missing.push({name,id:ids[0]});}
   Object.assign(report,{officialNames:found.size,matchedIdentities:matched.size,missingMembership:missing,unmatched,ambiguous,recordedOutsideOfficial:[...recorded].filter(id=>!matched.has(id)),countMatchesPublished:p?.setSize==null?null:found.size===p.setSize,readyForManualReview:!unmatched.length&&!ambiguous.length&&(p?.officialDatabaseSize??p?.setSize)!=null&&found.size===(p.officialDatabaseSize??p.setSize)});
  }catch(error){report.error=String(error.message||error);}
  reports.push(report);console.log("SET_SOURCE_AUDIT",JSON.stringify({scope,recorded:existing.cards,officialNames:report.officialNames??null,missingMembership:report.missingMembership?.length??null,error:report.error??null}));
