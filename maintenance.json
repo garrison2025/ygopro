@@ -1,0 +1,80 @@
+{
+  "action": "review",
+  "reasons": [
+    "Dated rule changes need source and region review"
+  ],
+  "changes": {
+    "catalog": {
+      "added": 0,
+      "removed": 0,
+      "changed": 0
+    },
+    "pools": [],
+    "regional": [
+      {
+        "format": "TCG",
+        "region": "EMEA+OC",
+        "effective": "2026-10-19",
+        "state": "effective",
+        "changes": 0
+      },
+      {
+        "format": "OCG",
+        "region": "JP",
+        "effective": "2026-10-01",
+        "state": "effective",
+        "changes": 0
+      },
+      {
+        "format": "OCG",
+        "region": "AE",
+        "effective": "2026-10-01",
+        "state": "effective",
+        "changes": 0
+      },
+      {
+        "format": "OCG",
+        "region": "CN",
+        "effective": "2026-07-01",
+        "state": "effective",
+        "changes": 0
+      },
+      {
+        "format": "Master Duel",
+        "region": "GLOBAL",
+        "effective": "2026-11-24",
+        "state": "effective",
+        "changes": 0
+      },
+      {
+        "format": "Master Duel",
+        "region": "GLOBAL",
+        "effective": "2026-12-04",
+        "state": "future",
+        "changes": 6
+      },
+      {
+        "format": "Genesys",
+        "region": "TCG source (region unconfirmed)",
+        "effective": "2026-11-29",
+        "state": "effective",
+        "changes": 0
+      },
+      {
+        "format": "Genesys",
+        "region": "JP",
+        "effective": "2026-10-01",
+        "state": "effective",
+        "changes": 0
+      },
+      {
+        "format": "Genesys",
+        "region": "JP",
+        "effective": "2026-12-01",
+        "state": "future",
+        "changes": 531
+      }
+    ]
+  },
+  "regionalReview": true
+}

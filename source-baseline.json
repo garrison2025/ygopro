@@ -1,0 +1,66 @@
+{
+  "skill:balance": {
+    "hash": "f990d35b22f4db21d2c024cbd0a239b45709078e4fcf6d928b04a5c4fb36c3af"
+  },
+  "skill:starter-hand": {
+    "hash": "aeaaf0f5fdb1fc54d8d61177df57168299e838f4bbd3ee0d215f1cde640a3c43"
+  },
+  "skill:gathering": {
+    "hash": "be9b7ce05ddeba6019b1400c466f4b2dd0ea2fded4d68e9af0a8aeac6c94c870"
+  },
+  "skill:blue-eyes-dimension": {
+    "hash": "72712c0b5925dffca67740d5f6e982b5328ee60992cc3c047903338bdbb7c2bf"
+  },
+  "skill:hero-alliance": {
+    "hash": "4331f52f75183c1352558a03a8ea8ffd27d87c8b70d43789acc456967b500196"
+  },
+  "skill:favorite-duel": {
+    "hash": "dc314e1a128ca572434f1f2c2872a5a2048339be319b13bdf511e98caca9c890"
+  },
+  "skill:precious-dark": {
+    "hash": "4055471138774657fc446809eef490d3f15e90124b0b869c6243d40ffa0c84dc"
+  },
+  "skill:precious-light": {
+    "hash": "7c77f9f9a610e49868750c853df0d5920fdefacc45e18e5a325761b9b0f4163f"
+  },
+  "skill:icejade-ripple": {
+    "hash": "2fe44e1d4eb24ed73eac150ac168c11fd05c804128ad6952227ca0e58054579b"
+  },
+  "skill:eye-united-dragon": {
+    "hash": "1d66dde4203f51652bd25f90878bdc22af71fe41af0417dad68a4e0c295a700a"
+  },
+  "skill:starlight-drive": {
+    "hash": "85e35ad6300e238dfb7f1d203e492ad4b43506b2a2791ffb3b3d01e36fa2cf54"
+  },
+  "skill:stardust-acceleration": {
+    "hash": "989df38dd94c636f6cc3fc2fbd415c1369543ff598a039e36bc687b6451cef7f"
+  },
+  "skill:shooting-star-road": {
+    "hash": "95111f211ca8d35cac7395ae8e12539b05fe5bb3b3b82065a699a76ad7d80c68"
+  },
+  "dl-banlist": {
+    "hash": "2cea4e89aa9814a4f0900d0920efe4177d25cd0ef3886925b9ad3575afe6a0d2"
+  },
+  "tcg-amer": {
+    "hash": "0afe075137944cad2c591101bd9b936bbfaac13c5def17b46c02e51e327e2259"
+  },
+  "genesys": {
+    "hash": "8ca247cfb8bbc2801840af29ce339b824443523bb25139da94a208789713311b"
+  },
+  "official-products": {
+    "hash": "acecb99e323853beee5ebb26ac14cf9ef368855823baaf2608144e2ae82a574f"
+  },
+  "dl-boxes": {
+    "hash": "a4d2cda90863eb71d7c0b28e8f72fbf1d37fa9485a68a72eec394fb42475a1c9"
+  },
+  "api-terms": {
+    "hash": "bcad9a64a3668d61c2e72161f6546ee12cea1ab5dc9f4bb8dbbe740c87da01b5"
+  },
+  "vector-terms": {
+    "hash": "891fb495f93c04a2ae22ce9f775d1e902d7ee0511f0245a86568181dd42f4cc9"
+  },
+  "api-sets": {
+    "hash": "e09c5069c6ad263c3fc3f7ddff040edb1f0c49c4ce07253ee3def32661693cf7",
+    "count": 1039
+  }
+}
