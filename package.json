@@ -7,7 +7,8 @@
     "test": "node --test",
     "sync:data": "node scripts/sync.mjs",
     "preview": "npx --yes serve dist",
-    "review:data": "node scripts/review-data-refresh.mjs"
+    "review:data": "node scripts/review-data-refresh.mjs",
+    "review:rules": "node scripts/review-rule-refresh.mjs"
   },
   "engines": {
     "node": ">=22"
