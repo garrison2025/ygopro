@@ -1,0 +1,49 @@
+# Practical launch closeout — 2026-11-30
+
+Scope: Card Workshop / ygopro; 20 core tools, 55 long-tail tools, 328 mapped terms. This records actual competitor evidence and a zero-fixed-cost release path, not a grant of rights, a real-device test report, or a new approval to index or monetize.
+
+| Item | Evidence | Decision |
+|---|---|---|
+| Search intent | 20 core intent families reviewed; all 328 terms mapped and classified. | No mandatory full fresh 328-query US rank export before first indexing. Keep unresolved ranks marked unknown. |
+| Actual device | 242/242 automated browser/viewport scenarios; 150 route checks; Lighthouse gate; latest deployed preview audited. | Keep existing gates. Optional physical-device smoke test; no paid certification dependency. |
+| Rights | Free public API with local cache instructions; competitor precedent; API commercial redistribution scope not explicit. | Field-level review, minimal factual records and attribution. Resolve specific conflicting terms before affected commercial distribution. No blanket manufacturer letter requirement or permission claim. |
+
+## Source precedent and decision tree
+- Yugioh Decks: https://www.yugiohdecks.net/about/ — public explanation of periodic free API snapshot and bundled data, unofficial fan project.
+- YGO-Decklab: https://ygo-decklab.com/en/terms and https://ygo-decklab.com/en/pricing — declared public API source and commercial offerings. No inference of its private license.
+- YGOPRODeck: https://ygoprodeck.com/api-guide/ — public access, caching and rate limit; https://ygoprodeck.com/card-database.php?archetype=Live+Twin — website-use restrictions must be reconciled with API reuse.
+- YAML Yugi data is not licensed by its software AGPL merely because it is public. Keep separate source review; do not mirror text/art. YgoMaster historical data is user-import only. See research/commercial-source-review.md.
+
+1. Retain independent UI and minimal factual metadata; exclude official artwork, logos, card backs, complete effect prose, copied website layout and proprietary competitor extracts.
+2. Review the relevant source terms and exact fields, including separate community source data. An applicable clear permission or other justified legal basis is sufficient; do not require every rights holder to send a general letter.
+3. If API-specific terms conflict with website restrictions or are unclear, use the official support channel (https://app.ygoprodeck.com/help/) for a narrow clarification. Do not assume a reply or silence authorizes use. If not resolved, exclude or replace that affected distributed source; re-run functional checks before claiming parity.
+4. Owner confirms source-specific decision and index allowlist; first release without ads on verified custom origin. Ads need a separate actual provider and privacy review. Preserve current preview until prerequisites met.
+
+### Ready-to-send inquiry (not sent)
+Subject: YGOPRODeck API v7 factual-data use in an independent free deck tool
+
+Hi Alan, we operate an independent Yu-Gi-Oh! fan utility at https://ygopro.pages.dev/. We use the documented v7 API with periodic local caching, rate limits and attribution. We distribute only normalized factual fields (names, IDs, types, stats, set codes/rarities and format labels), not official artwork or full card effect text, and do not scrape your website. The tool will remain free, with possible display advertising on a future custom domain. Does your API policy permit this specific cached factual-data use on a public ad-supported website, and are there additional attribution or redistribution conditions we should follow? Thank you.
+
+## Search operations, no paid SERP service required
+- Preserve original research/keyword-content-audit.json and all 328 keyword owners; 33 conditional and 67 data-limited terms are not guaranteed intent matches.
+- Initial quality gate: page-by-page primary intent, real functionality, unique static explanation, source/date, canonical and internal links. Google technical requirements: https://developers.google.com/search/docs/essentials/technical.
+- After verified domain and approved indexing, submit sitemap, inspect canonical/index status, then use Search Console Performance, country United States, web search, query + landing page; compare 28-day periods once sufficient data exists. https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console and https://support.google.com/webmasters/answer/10268906. Report actual impressions, clicks, CTR and average position; not a competitor top-10 SERP export. No rank claimed for absent query rows. Exact rank export optional only for specific later decisions.
+
+## Optional physical-device smoke check (not yet run)
+Use the live site https://ygopro.pages.dev/ on Android Chrome or iOS Safari, no paid account required if a physical phone is available. Record date, device model, OS/browser, build-info commit, pass/fail and screenshots. A free BrowserStack trial is an alternative if available (https://www.browserstack.com/users/sign_up); no enrollment or paid plan has been created. Do not report desktop viewport emulation as physical hardware.
+
+| Test | Expected |
+|---|---|
+| Home and navigation | No horizontal scroll; tools can be reached using touch |
+| Deck Builder | Search a card, add/remove, undo, refresh to verify saved copy |
+| Deck Tester | Draw a hand, move a card, undo |
+| Pack Simulator | Open a set, view pulls and export |
+| Card Database | Open detail and return to results |
+| Genesys | Search points and add eligible card; no unknown-value zero assumption |
+| Master Duel | Open crafting panel, edit owned copies; preserve local data |
+| Card Maker | Export original PNG locally |
+
+For physical-device feedback, report only reproducible issues; ordinary improvements after launch can use real-user evidence. Never claim field CWV or device certification from automated tests.
+
+## Current evidence
+Main ad45111 exact deployment audit 46356810546; static 46356810518; browser 46356810513. PR #55 exact head d9f7d17 static 127/127, compatibility 242/242, Lighthouse and browser all passed. Final domain, approved contact, source decision and initial index allowlist are still pending. No change to release-policy.json; no ads, tracking or paid dependency.
