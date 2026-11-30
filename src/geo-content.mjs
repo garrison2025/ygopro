@@ -20,7 +20,7 @@ export function sourceFacts(r,ctx){
  else if(r.scope==="GOAT")add("Historical GOAT pool: "+(fmt.GOAT?.ids?.length||0)+" recorded IDs; original 2005 rules are separate from modern TCG.","https://www.goatformat.com/basics.html","GOAT rules reference");
  else if(r.scope==="Edison")add("Frozen March 2010 format; historical rulings and errata are not certified.","https://www.edisonformat.com/banlist.html","Edison restriction reference");
  else if(r.kind==="tester")add("Exact hypergeometric opening-hand probability without replacement. Manual field actions do not execute game effects.",rulebook,"Game rules reference");
- else if(r.kind==="pack"||r.kind==="draft")add("Original equal-weight training model using recorded printings; manufacturer odds and collation are not verified.",api,"Printing data source documentation");
+ else if(r.kind==="pack"||r.kind==="draft")add("Training models use recorded printings and selected sampling settings; manufacturer odds and collation are not verified.",api,"Printing data source documentation");
  else if(r.kind==="maker"||r.kind==="banmaker")add("Original browser-based workspace; user-created outputs are not official cards or official restrictions.",rulebook,"Game rules reference");
  else add("Bundled catalog: "+ctx.cards.length+" card records. Directory membership is not competitive performance.",api,"Catalog API documentation");
  return {facts,sources:unique(sources)};

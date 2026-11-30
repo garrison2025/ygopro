@@ -1,3 +1,4 @@
+import {spawnSync} from "node:child_process";
 import {mkdir,writeFile,readFile,cp,rm,readdir,stat} from "node:fs/promises";
 import {routes} from "../src/routes.mjs";
 import {header,rail,home,pageHeading} from "../src/shell.mjs";
@@ -22,6 +23,17 @@ if(meta.size!==75||routes.some(r=>!meta.has(r.path)))throw Error("V2 route mappi
 const pages=[{path:"/",title:"Build. Test. Refine.",kind:"home",scope:""},...routes,{path:"/about/",title:"About Duel Card Tools",kind:"about",scope:""},{path:"/privacy/",title:"Privacy",kind:"privacy",scope:""},{path:"/sources/",title:"Data sources & rights",kind:"sources",scope:""},{path:"/terms/",title:"Terms of Use",kind:"terms",scope:""},{path:"/credits/",title:"Credits & Attributions",kind:"credits",scope:""},{path:"/contact/",title:"Contact & Corrections",kind:"contact",scope:""},{path:"/changelog/",title:"Changelog",kind:"changelog",scope:""}];
 const rawPolicy=JSON.parse(await readFile("release-policy.json","utf8"));const policy=releasePolicy(rawPolicy,pages.map(r=>r.path),buildReleaseMode(rawPolicy,process.env));
 if(process.env.RELEASE_POLICY_FILE)throw Error("External release policy overrides are not supported");
+// Pages' existing Git-integrated build is an independent, fail-closed static gate.
+const pagesGate=process.env.CF_PAGES==="1";
+const gate=(args,env=process.env)=>{const r=spawnSync(process.execPath,args,{env,stdio:"inherit"});if(r.error)throw r.error;if(r.status!==0)throw Error("Cloudflare build gate failed: "+args.join(" "));};
+if(pagesGate){
+ gate(["--test"]);
+ if(rawPolicy.mode==="preview"){
+  const env={...process.env,GITHUB_SHA:process.env.CF_PAGES_COMMIT_SHA};
+  delete env.CF_PAGES;delete env.CF_PAGES_BRANCH;delete env.RELEASE_MODE;
+  gate(["scripts/rehearse-production.mjs"],env);
+ }
+}
 const out="dist";
 await rm(out,{recursive:true,force:true});await mkdir(out+"/assets",{recursive:true});await writeBrandAssets(out);
 for(const f of ["app.mjs","catalog-worker.mjs","simulation-worker.mjs","engine.mjs","routes.mjs","rules.mjs","catalog.mjs","playtest.mjs","analysis-tools.mjs","starters.mjs","event-decks.mjs","competitive-references.mjs","historical.mjs","digital-rules.mjs","collection.mjs","artwork.mjs","data-plan.mjs","versioned-data.mjs","points-workspace.mjs","genesys-announcements.mjs","tool-depth.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
@@ -102,3 +114,16 @@ const manifest=await writeReleaseManifest(out,sha);console.log("Release manifest
 let files=0;async function walk(dir){for(const f of await readdir(dir)){const p=dir+"/"+f,s=await stat(p);if(s.isDirectory())await walk(p);else{files++;if(/\.(?:png|jpe?g|webp|gif|avif|svg|bmp|ico)$/i.test(f)&&!originalImagePaths.has(p.slice(out.length)))throw Error("Unreviewed image asset in public distribution: "+p);if(s.size>20*1024*1024)throw Error("File budget exceeded: "+p);}}}await walk(out);if(files>15000)throw Error("File count budget exceeded");const sizes=Object.fromEntries(await Promise.all(["/data/cards.json","/data/formats.json","/data/starters.json","/data/regional-rules.json","/data/directory-index.json","/data/point-cards.json",...Object.keys(formatSnapshot.formats||{}).map(formatPath).filter(Boolean)].map(async p=>[p,(await stat(out+p)).size])));
 const loadReport=routes.map(r=>{const paths=dataPaths(r.kind,r.scope);const previous=sizes["/data/cards.json"]+sizes["/data/formats.json"]+(["decks","archetypes"].includes(r.kind)?sizes["/data/starters.json"]:0);return {path:r.path,files:paths,previousRawBytes:previous,rawBytes:paths.reduce((n,p)=>n+(sizes[p]||0),0)};});await mkdir("reports",{recursive:true});await writeFile("reports/data-loading.json",JSON.stringify({sizes,routes:loadReport},null,2));console.log("Route data budget",JSON.stringify({sizes,examples:loadReport.filter(r=>["/card-maker/","/formats/","/decks/","/deck-builder/","/pack-simulator/","/genesys-points-list/"].includes(r.path))}));
 console.log(routes.length+" planned routes; "+files+" built files; "+policy.mode+"; "+policy.index.size+" indexable routes.");
+
+if(pagesGate){
+ gate(["--check","src/app.mjs"]);
+ gate(["scripts/check-dist.mjs"]);
+ gate(["scripts/check-catalog.mjs"]);
+ gate(["scripts/check-coverage.mjs"]);
+ // Only record checks after the subprocesses have successfully exited.
+ const info=JSON.parse(await readFile(out+"/build-info.json","utf8"));
+ info.staticGate={unitTests:"passed",htmlAndManifest:"passed",catalogAndCoverage:"passed",productionRehearsal:rawPolicy.mode==="preview"?"passed":"not-run",browserAndLighthouse:"separate GitHub checks"};
+ await writeFile(out+"/build-info.json",JSON.stringify(info,null,2));
+ await writeReleaseManifest(out,sha);
+ console.log("CLOUDFLARE_STATIC_GATE_PASSED",sha);
+}
