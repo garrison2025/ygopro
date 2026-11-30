@@ -22,6 +22,7 @@ export function constructionKey(card,id){const name=typeof card?.name==="string"
 export function constructionCounts(ids,cards){const m=new Map();for(const id of ids){const key=constructionKey(cards.get(id),id);m.set(key,(m.get(key)||0)+1);}return m;}
 const groupIndexes=new WeakMap();
 export function constructionGroups(ids,cards){
+ if(!ids.length)return []; // An empty deck does not require a catalog-wide identity index.
  let members=groupIndexes.get(cards);if(!members){members=new Map();for(const [id,c] of cards){const key=constructionKey(c,id),a=members.get(key)||[];a.push([id,c]);members.set(key,a);}groupIndexes.set(cards,members);}
  return [...constructionCounts(ids,cards)].map(([key,n])=>({key,n,members:members.get(key)||[],name:key.startsWith("name:")?key.slice(5):"#"+key.slice(3)}));
 }
@@ -62,4 +63,14 @@ export function parseNamedDeck(text,catalog){
 
 // Only for user-imported data; the public build does not bundle card effect text.
 export function localCardText(raw){const arr=Array.isArray(raw)?raw:raw?.data;if(!Array.isArray(arr))return new Map();const out=new Map();for(const c of arr){const id=Number(c?.id),v=c?.desc??c?.effectText;if(Number.isSafeInteger(id)&&id>0&&typeof v==="string"&&v.trim()&&v.length<=12000&&!out.has(id))out.set(id,v.trim());}return out;}
+// An effect-only overlay preserves the loaded catalog and all format pools.
+export function parseEffectOverlay(raw,known){
+ const rows=Array.isArray(raw)?raw:raw?.cards??raw?.data;if(!Array.isArray(rows)||rows.length>30000)throw Error("Expected a card text array (maximum 30,000 rows).");
+ const texts=new Map(),seen=new Set();let unmatched=0,empty=0;
+ for(const row of rows){const id=Number(row?.id),value=row?.desc??row?.effectText;if(!Number.isSafeInteger(id)||id<=0||seen.has(id))throw Error("Invalid or duplicate card text ID: "+row?.id);seen.add(id);
+ if(value==null||typeof value==="string"&&!value.trim()){empty++;continue;}if(typeof value!=="string"||value.length>12000)throw Error("Invalid or oversized card text: "+id);
+ if(!known.has(id)){unmatched++;continue;}texts.set(id,value.trim());}
+ if(!texts.size)throw Error("No matching non-empty card text records.");
+ return {texts,unmatched,empty};
+}
 export function officialCardURL(card){const u=new URL("https://www.db.yugioh-card.com/yugiohdb/card_search.action");u.searchParams.set("request_locale","en");u.searchParams.set("ope","1");u.searchParams.set("stype","1");u.searchParams.set("keyword",card.name);return u.href;}

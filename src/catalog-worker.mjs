@@ -12,6 +12,13 @@ export function prepareCatalog(raw){
  return {cards,byId};
 }
 
+// Bound each structured-clone task instead of transferring a multi-megabyte
+// array and a duplicate Map in one message.
+export function* catalogBatches(cards,size=384){
+ if(!Array.isArray(cards)||!Number.isSafeInteger(size)||size<1)throw Error("Invalid catalog batch");
+ for(let i=0;i<cards.length;i+=size)yield cards.slice(i,i+size);
+}
+
 if(typeof self!=="undefined"&&typeof self.addEventListener==="function"){
  self.addEventListener("message",async event=>{
   try{
@@ -20,7 +27,8 @@ if(typeof self!=="undefined"&&typeof self.addEventListener==="function"){
    const response=await fetch(url,{cache:"force-cache"});
    if(!response.ok)throw Error("Catalog unavailable ("+response.status+").");
    const prepared=prepareCatalog(await response.json());
-   self.postMessage({ok:true,cards:prepared.cards,byId:prepared.byId});
+   for(const cards of catalogBatches(prepared.cards))self.postMessage({ok:true,kind:"batch",cards});
+   self.postMessage({ok:true,kind:"done",count:prepared.cards.length});
   }catch(error){self.postMessage({ok:false,error:String(error?.message||error)});}
  });
 }

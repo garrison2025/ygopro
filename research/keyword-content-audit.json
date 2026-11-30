@@ -515,7 +515,7 @@
       "path": "/genesys-deck-builder/",
       "role": "primary",
       "coverage": "data-limited",
-      "evidence": "Independent format pool, known point total and selected local version; precise dated event reference links into the matching format workspace, with confirmation and YDK export",
+      "evidence": "Independent format pool, known point total and selected local version; precise dated event reference links into the matching format workspace, with confirmation and YDK export; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -525,7 +525,7 @@
       "path": "/genesys-deck-builder/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Independent format pool, known point total and selected local version; precise dated event reference links into the matching format workspace, with confirmation and YDK export",
+      "evidence": "Independent format pool, known point total and selected local version; precise dated event reference links into the matching format workspace, with confirmation and YDK export; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -535,7 +535,7 @@
       "path": "/genesys-points-list/",
       "role": "primary",
       "coverage": "data-limited",
-      "evidence": "API lookup and two dated regional/source points references, 1,865 records, local version comparison; selectable dated source link and full paginated lookup, not truncated at 200",
+      "evidence": "API lookup and two dated regional/source points references, 1,865 records, local version comparison; selectable dated source link and full paginated lookup, not truncated at 200; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -545,7 +545,7 @@
       "path": "/genesys-points-list/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "API lookup and two dated regional/source points references, 1,865 records, local version comparison; selectable dated source link and full paginated lookup, not truncated at 200",
+      "evidence": "API lookup and two dated regional/source points references, 1,865 records, local version comparison; selectable dated source link and full paginated lookup, not truncated at 200; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -555,7 +555,7 @@
       "path": "/genesys-points-list/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "API lookup and two dated regional/source points references, 1,865 records, local version comparison; selectable dated source link and full paginated lookup, not truncated at 200",
+      "evidence": "API lookup and two dated regional/source points references, 1,865 records, local version comparison; selectable dated source link and full paginated lookup, not truncated at 200; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -565,7 +565,7 @@
       "path": "/banlist/",
       "role": "primary",
       "coverage": "data-limited",
-      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation",
+      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "Existing-page task evidence strengthened; preserve original intent classification and exact keyword map"
@@ -575,7 +575,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation",
+      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "Existing-page task evidence strengthened; preserve original intent classification and exact keyword map"
@@ -585,7 +585,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation",
+      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "Existing-page task evidence strengthened; preserve original intent classification and exact keyword map"
@@ -595,7 +595,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation",
+      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "Existing-page task evidence strengthened; preserve original intent classification and exact keyword map"
@@ -605,7 +605,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation",
+      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "Existing-page task evidence strengthened; preserve original intent classification and exact keyword map"
@@ -615,7 +615,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation",
+      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "Existing-page task evidence strengthened; preserve original intent classification and exact keyword map"
@@ -625,7 +625,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation",
+      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "Existing-page task evidence strengthened; preserve original intent classification and exact keyword map"
@@ -635,7 +635,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation",
+      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "Existing-page task evidence strengthened; preserve original intent classification and exact keyword map"
@@ -645,7 +645,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation",
+      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "Existing-page task evidence strengthened; preserve original intent classification and exact keyword map"
@@ -655,7 +655,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation",
+      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "Existing-page task evidence strengthened; preserve original intent classification and exact keyword map"
@@ -665,7 +665,7 @@
       "path": "/banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation",
+      "evidence": "Default official-page-observed AMER 2026-10-19 list, 256/256 matched records (observed Nov 29); historical and region-specific references and local rule activation; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "Existing-page task evidence strengthened; preserve original intent classification and exact keyword map"
@@ -675,7 +675,7 @@
       "path": "/master-duel-deck-builder/",
       "role": "primary",
       "coverage": "data-limited",
-      "evidence": "Digital card pool, restrictions and 13,993 API rarity records with default CP estimates; persistent per-card digital ownership and craftability observations, with unknown status explicit.",
+      "evidence": "Digital card pool, restrictions and 13,993 API rarity records with default CP estimates; persistent per-card digital ownership and craftability observations, with unknown status explicit.; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Craftability not independently confirmed; no live in-game account integration",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -685,7 +685,7 @@
       "path": "/master-duel-deck-builder/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Digital card pool, restrictions and 13,993 API rarity records with default CP estimates; persistent per-card digital ownership and craftability observations, with unknown status explicit.",
+      "evidence": "Digital card pool, restrictions and 13,993 API rarity records with default CP estimates; persistent per-card digital ownership and craftability observations, with unknown status explicit.; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Craftability not independently confirmed; no live in-game account integration",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -695,7 +695,7 @@
       "path": "/master-duel-deck-builder/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Digital card pool, restrictions and 13,993 API rarity records with default CP estimates; persistent per-card digital ownership and craftability observations, with unknown status explicit.",
+      "evidence": "Digital card pool, restrictions and 13,993 API rarity records with default CP estimates; persistent per-card digital ownership and craftability observations, with unknown status explicit.; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Craftability not independently confirmed; no live in-game account integration",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -705,7 +705,7 @@
       "path": "/master-duel-banlist/",
       "role": "primary",
       "coverage": "data-limited",
-      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -715,7 +715,7 @@
       "path": "/master-duel-banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -725,7 +725,7 @@
       "path": "/master-duel-banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -735,7 +735,7 @@
       "path": "/master-duel-banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -745,7 +745,7 @@
       "path": "/master-duel-banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -755,7 +755,7 @@
       "path": "/master-duel-banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -835,7 +835,7 @@
       "path": "/duel-links-deck-builder/",
       "role": "primary",
       "coverage": "data-limited",
-      "evidence": "Speed Duel API pool, 273 dated reference rows, 208 matched shared-group checks, local import; selected construction-only Skill checks and local unlocked Extra Deck slot settings.",
+      "evidence": "Speed Duel API pool, 273 dated reference rows, 208 matched shared-group checks, local import; selected construction-only Skill checks and local unlocked Extra Deck slot settings.; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "65 source rows not in latest API pool, Skills/account unlocks/Rush Duel not evaluated; no full legality certification",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -845,7 +845,7 @@
       "path": "/duel-links-deck-builder/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Speed Duel API pool, 273 dated reference rows, 208 matched shared-group checks, local import; selected construction-only Skill checks and local unlocked Extra Deck slot settings.",
+      "evidence": "Speed Duel API pool, 273 dated reference rows, 208 matched shared-group checks, local import; selected construction-only Skill checks and local unlocked Extra Deck slot settings.; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "65 source rows not in latest API pool, Skills/account unlocks/Rush Duel not evaluated; no full legality certification",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -855,7 +855,7 @@
       "path": "/ocg-banlist/",
       "role": "primary",
       "coverage": "data-limited",
-      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -865,7 +865,7 @@
       "path": "/ocg-banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -875,7 +875,7 @@
       "path": "/ocg-banlist/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200",
+      "evidence": "Dated mapped community restrictions, region/date lookup, comparison and local import; selectable dated source link and full paginated lookup, not truncated at 200; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; dated rules are not automatically certified",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -1115,7 +1115,7 @@
       "path": "/card-database/",
       "role": "primary",
       "coverage": "data-limited",
-      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters",
+      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; effect-only local overlay preserves factual catalog",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -1125,7 +1125,7 @@
       "path": "/card-database/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters",
+      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; effect-only local overlay preserves factual catalog",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -1135,7 +1135,7 @@
       "path": "/card-database/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters",
+      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; effect-only local overlay preserves factual catalog",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -1145,7 +1145,7 @@
       "path": "/card-database/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters",
+      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; effect-only local overlay preserves factual catalog",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -1155,7 +1155,7 @@
       "path": "/card-database/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters",
+      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; effect-only local overlay preserves factual catalog",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -1165,7 +1165,7 @@
       "path": "/card-database/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters",
+      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; effect-only local overlay preserves factual catalog",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -1175,7 +1175,7 @@
       "path": "/card-database/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters",
+      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; effect-only local overlay preserves factual catalog",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -1185,7 +1185,7 @@
       "path": "/card-database/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters",
+      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; effect-only local overlay preserves factual catalog",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -1195,7 +1195,7 @@
       "path": "/card-database/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters",
+      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; effect-only local overlay preserves factual catalog",
       "limitation": "Current independent data or complete historical coverage remains limited",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -1205,7 +1205,7 @@
       "path": "/card-database/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters",
+      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; effect-only local overlay preserves factual catalog",
       "limitation": "Bundled catalog not certified exhaustive",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -1215,7 +1215,7 @@
       "path": "/card-database/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters",
+      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; effect-only local overlay preserves factual catalog",
       "limitation": "Bundled catalog not certified exhaustive",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -1225,7 +1225,7 @@
       "path": "/card-database/",
       "role": "support",
       "coverage": "data-limited",
-      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters",
+      "evidence": "Punctuation/diacritic tolerant card lookup, checked name aliases, opt-in user-local effect search and advanced metadata filters; read-only scheduled source/pool review, separate future-effective snapshots and explicit unresolved identities; effect-only local overlay preserves factual catalog",
       "limitation": "Bundled catalog not certified exhaustive",
       "serp": "original US sample retained; independent exact current US rank not measured",
       "optimization": "qualified source-limited task; disclose coverage"
@@ -3291,5 +3291,5 @@
       "optimization": "practice list; avoid current meta claim"
     }
   ],
-  "note": "Content evidence refreshed against final-depth branch; 328 exact original entries and classifications retained. Optimization decisions are not US Google ranking measurements. See final-search-intent-evidence.md and final-feature-acceptance.md. Directory and observed official restriction view updated; original classifications deliberately retained pending current US SERP and complete data verification. Generator constraints and actionable assessment enhanced; no classification or SERP claim changed. Tournament directory direct loading and deferred search alias indexing implemented; full historical references remain data-limited. Digital Skill construction subset and two source-linked base product recipes added; no claim of full in-game data or independent ranking. X-Saber community 40/15 recipe added; Neuron user list is not publisher certification. Historical YDK file import and two source-specific historical records added; original keyword classifications unchanged."
+  "note": "Content evidence refreshed against final-depth branch; 328 exact original entries and classifications retained. Optimization decisions are not US Google ranking measurements. See final-search-intent-evidence.md and final-feature-acceptance.md. Directory and observed official restriction view updated; original classifications deliberately retained pending current US SERP and complete data verification. Generator constraints and actionable assessment enhanced; no classification or SERP claim changed. Tournament directory direct loading and deferred search alias indexing implemented; full historical references remain data-limited. Digital Skill construction subset and two source-linked base product recipes added; no claim of full in-game data or independent ranking. X-Saber community 40/15 recipe added; Neuron user list is not publisher certification. Historical YDK file import and two source-specific historical records added; original keyword classifications unchanged. Data-maintenance pass adds weekly review reporting and session-only effect overlay; source-limited keyword classifications are unchanged."
 }
