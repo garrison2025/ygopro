@@ -62,4 +62,14 @@ export function parseNamedDeck(text,catalog){
 
 // Only for user-imported data; the public build does not bundle card effect text.
 export function localCardText(raw){const arr=Array.isArray(raw)?raw:raw?.data;if(!Array.isArray(arr))return new Map();const out=new Map();for(const c of arr){const id=Number(c?.id),v=c?.desc??c?.effectText;if(Number.isSafeInteger(id)&&id>0&&typeof v==="string"&&v.trim()&&v.length<=12000&&!out.has(id))out.set(id,v.trim());}return out;}
+// An effect-only overlay preserves the loaded catalog and all format pools.
+export function parseEffectOverlay(raw,known){
+ const rows=Array.isArray(raw)?raw:raw?.cards??raw?.data;if(!Array.isArray(rows)||rows.length>30000)throw Error("Expected a card text array (maximum 30,000 rows).");
+ const texts=new Map(),seen=new Set();let unmatched=0,empty=0;
+ for(const row of rows){const id=Number(row?.id),value=row?.desc??row?.effectText;if(!Number.isSafeInteger(id)||id<=0||seen.has(id))throw Error("Invalid or duplicate card text ID: "+row?.id);seen.add(id);
+ if(value==null||typeof value==="string"&&!value.trim()){empty++;continue;}if(typeof value!=="string"||value.length>12000)throw Error("Invalid or oversized card text: "+id);
+ if(!known.has(id)){unmatched++;continue;}texts.set(id,value.trim());}
+ if(!texts.size)throw Error("No matching non-empty card text records.");
+ return {texts,unmatched,empty};
+}
 export function officialCardURL(card){const u=new URL("https://www.db.yugioh-card.com/yugiohdb/card_search.action");u.searchParams.set("request_locale","en");u.searchParams.set("ope","1");u.searchParams.set("stype","1");u.searchParams.set("keyword",card.name);return u.href;}
