@@ -21,6 +21,20 @@ export function activeDigitalRestrictions(pool,today=new Date().toISOString().sl
  return r;
 }
 // Exact names found outside the dated API pool are restriction references only.
+export const duelLinksExternalReferences=Object.freeze({
+ "Unsinkable Titanica":"https://www.duellinksmeta.com/cards/Unsinkable%20Titanica",
+ "Imitation":"https://www.duellinksmeta.com/cards/Imitation",
+ "Synch Realm (Duel Links)":"https://ftp.yugipedia.com/wiki/Synchronized_Realm_(Duel_Links)",
+ "Kiteroid":"https://www.duellinksmeta.com/cards/Kiteroid"
+});
+export function duelLinksReferenceRows(pool,cards){
+ const outside=duelLinksOutsideReferences(pool,cards);
+ return [...(pool.rows||[]).map(x=>({name:x.sourceName,status:x.status,identity:"matched",id:x.id})),...(pool.unmatched||[]).map(x=>{
+  const ids=(x.outsidePool||[]).filter(c=>outside.get(c.id)===x.status);
+  const link=duelLinksExternalReferences[x.name];
+  return {name:x.name,status:x.status,identity:ids.length?"outside":link?"external":"unresolved",...(ids.length?{id:ids[0].id}:{}),...(link?{link}:{})};
+ })];
+}
 export function duelLinksOutsideReferences(pool,cards){
  if(pool?.userProvided||pool?.coverage!=="partial")return new Map();
  const norm=s=>String(s||"").normalize("NFKC").replace(/\s*\(Duel Links\)$/i,"").replaceAll("’","'").trim().toLowerCase();
