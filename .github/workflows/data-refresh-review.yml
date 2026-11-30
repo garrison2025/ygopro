@@ -123,17 +123,19 @@ jobs:
           set -euo pipefail
           tmp=$(mktemp -d)
           trap 'rm -rf "$tmp"' EXIT
-          git clone -q --no-checkout "$(git remote get-url origin)" "$tmp/status"
-          # Use checkout credentials already configured by actions/checkout.
+          git init -q "$tmp/status"
+          git -C "$tmp/status" remote add origin "$(git remote get-url origin)"
+          # Private repository: install checkout credentials before fetching.
           auth=$(git config --local --get http.https://github.com/.extraheader || true)
           if [ -n "$auth" ]; then git -C "$tmp/status" config http.https://github.com/.extraheader "$auth"; fi
+          git -C "$tmp/status" fetch -q origin main
+          if git -C "$tmp/status" ls-remote --exit-code --heads origin maintenance-status >/dev/null; then git -C "$tmp/status" fetch -q origin maintenance-status:refs/remotes/origin/maintenance-status; fi
           git -C "$tmp/status" config user.name 'github-actions[bot]'
           git -C "$tmp/status" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if git -C "$tmp/status" show-ref --verify --quiet refs/remotes/origin/maintenance-status; then
             git -C "$tmp/status" checkout -q -b maintenance-status origin/maintenance-status
           else
-            git -C "$tmp/status" checkout -q --orphan maintenance-status
-            git -C "$tmp/status" rm -rf --ignore-unmatch .
+            git -C "$tmp/status" symbolic-ref HEAD refs/heads/maintenance-status
           fi
           if [ -f reports/data-refresh/source-baseline.json ]; then cp reports/data-refresh/source-baseline.json "$tmp/status/"; fi
           if [ -f reports/data-refresh/maintenance.json ]; then cp reports/data-refresh/maintenance.json "$tmp/status/"; fi
