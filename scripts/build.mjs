@@ -1,8 +1,10 @@
+import {spawnSync} from "node:child_process";
 import {mkdir,writeFile,readFile,cp,rm,readdir,stat} from "node:fs/promises";
 import {routes} from "../src/routes.mjs";
 import {header,rail,home,pageHeading} from "../src/shell.mjs";
 import {generateStarters} from "../src/starters.mjs";
 import {catalogDirectory} from "../src/catalog.mjs";
+import {sourceFacts,seoDescription} from "../src/geo-content.mjs";
 import {pageContent,contentHTML,staticDirectory} from "../src/page-content.mjs";
 import {buildReleaseMode,releasePolicy,seoHead,sitemap,structuredData,breadcrumbHTML} from "../src/release.mjs";
 import {formatPath,dataPaths} from "../src/data-plan.mjs";
@@ -21,6 +23,17 @@ if(meta.size!==75||routes.some(r=>!meta.has(r.path)))throw Error("V2 route mappi
 const pages=[{path:"/",title:"Build. Test. Refine.",kind:"home",scope:""},...routes,{path:"/about/",title:"About Duel Card Tools",kind:"about",scope:""},{path:"/privacy/",title:"Privacy",kind:"privacy",scope:""},{path:"/sources/",title:"Data sources & rights",kind:"sources",scope:""},{path:"/terms/",title:"Terms of Use",kind:"terms",scope:""},{path:"/credits/",title:"Credits & Attributions",kind:"credits",scope:""},{path:"/contact/",title:"Contact & Corrections",kind:"contact",scope:""},{path:"/changelog/",title:"Changelog",kind:"changelog",scope:""}];
 const rawPolicy=JSON.parse(await readFile("release-policy.json","utf8"));const policy=releasePolicy(rawPolicy,pages.map(r=>r.path),buildReleaseMode(rawPolicy,process.env));
 if(process.env.RELEASE_POLICY_FILE)throw Error("External release policy overrides are not supported");
+// Pages' existing Git-integrated build is an independent, fail-closed static gate.
+const pagesGate=process.env.CF_PAGES==="1";
+const gate=(args,env=process.env)=>{const r=spawnSync(process.execPath,args,{env,stdio:"inherit"});if(r.error)throw r.error;if(r.status!==0)throw Error("Cloudflare build gate failed: "+args.join(" "));};
+if(pagesGate){
+ gate(["--test"]);
+ if(rawPolicy.mode==="preview"){
+  const env={...process.env,GITHUB_SHA:process.env.CF_PAGES_COMMIT_SHA};
+  delete env.CF_PAGES;delete env.CF_PAGES_BRANCH;delete env.RELEASE_MODE;
+  gate(["scripts/rehearse-production.mjs"],env);
+ }
+}
 const out="dist";
 await rm(out,{recursive:true,force:true});await mkdir(out+"/assets",{recursive:true});await writeBrandAssets(out);
 for(const f of ["app.mjs","catalog-worker.mjs","simulation-worker.mjs","engine.mjs","routes.mjs","rules.mjs","catalog.mjs","playtest.mjs","analysis-tools.mjs","starters.mjs","event-decks.mjs","competitive-references.mjs","historical.mjs","digital-rules.mjs","collection.mjs","artwork.mjs","data-plan.mjs","versioned-data.mjs","points-workspace.mjs","genesys-announcements.mjs","tool-depth.mjs","style.css"])await cp("src/"+f,out+"/assets/"+f);
@@ -63,7 +76,7 @@ console.log("Practice deck coverage",starters.filter(x=>x.ready).length+"/"+star
 if(snapshot.cards.length&&formatSnapshot.formats?.TCG&&starters.some(x=>!x.ready))throw Error("Practice deck generation incomplete");
 const stats={formats:Object.keys(formatSnapshot.formats||{}).length,cards:snapshot.cards.length,sets:new Set(snapshot.cards.flatMap(c=>c.sets.map(s=>s.name))).size};
 const links=rs=>rs.map(r=>'<a class="tool-link" href="'+e(r.path)+'">'+e(r.title)+'</a>').join("");
-const context={cards:snapshot.cards,byId:new Map(snapshot.cards.map(c=>[c.id,c])),starters,directoryIndex};
+const context={cards:snapshot.cards,byId:new Map(snapshot.cards.map(c=>[c.id,c])),starters,directoryIndex,formats:formatSnapshot.formats,regional:regional.snapshots||[]};
 
 const contactLink=policy.contact?'<!--email_off--><a href="mailto:'+e(policy.contact)+'">'+e(policy.contact)+'</a><!--/email_off-->':"";
 const contactHTML=policy.contact?'<p>Contact: '+contactLink+'</p>':'<p>Public contact details will be provided with the formal release.</p>';
@@ -82,11 +95,13 @@ function body(r){
 }
 for(const r of pages){
  const dir=out+r.path;await mkdir(dir,{recursive:true});
- const title=(meta.get(r.path)?.title||r.title+" | {Brand}").replace("{Brand}",brand);
- const description=pageContent(r,context)?.[0]||({"/":"Duel Card Tools: build, test and explore Yu-Gi-Oh! decks with independent browser-based tools.","/about/":"About the independent Duel Card Tools fan toolkit and its limitations.","/privacy/":"How Duel Card Tools handles local decks, collections and imported files.","/sources/":"Duel Card Tools data sources, historical restriction snapshots and artwork limitations."})[r.path]||r.title;
+ const title=(r.path==="/"? "Yu-Gi-Oh! Deck Builder, Card Database & Free Duel Tools | {Brand}":meta.get(r.path)?.title||r.title+" | {Brand}").replace("{Brand}",brand);
+ const baseDescription=pageContent(r,context)?.[0]||({"/":"Free Yu-Gi-Oh! deck builder, opening hand tester, card database, pack simulator and format tools. Build, test and collect locally in your browser.","/about/":"About the independent Duel Card Tools fan toolkit and its limitations.","/privacy/":"How Duel Card Tools handles local decks, collections and imported files.","/sources/":"Duel Card Tools data sources, historical restriction snapshots and artwork limitations."})[r.path]||r.title;
  // Keep first paint independent of large catalog transfers. Route data fetches start in the workspace after paint.
  const preloads="";
- const head=seoHead(policy,r.path,title,description)+structuredData(policy,r.path,title,description,brand,r)+preloads;
+ const description=seoDescription(r,baseDescription);
+ const citations=routes.includes(r)?sourceFacts(r,context).sources.map(s=>s.url):[];
+ const head=seoHead(policy,r.path,title,description)+structuredData(policy,r.path,title,description,brand,r,citations)+preloads;
  await writeFile(dir+"index.html",'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+'<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css">'+head+(policy.origin?'<meta property="og:image" content="'+e(policy.origin)+'/assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Duel Card Tools original toolkit identity">':"")+'</head><body class="page-'+e(r.kind)+'"><a class="skip" href="#main">Skip to content</a>'+header(r.path)+'<div class="site-shell">'+rail(r.path)+'<main id="main">'+breadcrumbHTML(r)+body(r)+'<footer><span>Independent '+(policy.mode==="preview"?"development preview":"fan toolkit")+' · No affiliation</span><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/credits/">Credits</a><a href="/sources/">Sources</a><a href="/contact/">Contact</a><a href="/changelog/">Changelog</a></footer></main></div>'+ (routes.includes(r)?'<script type="module" src="/assets/app.mjs"></script>':'')+'</body></html>');
 }
 const xml=sitemap(policy);if(xml)await writeFile(out+"/sitemap.xml",xml);
@@ -99,3 +114,16 @@ const manifest=await writeReleaseManifest(out,sha);console.log("Release manifest
 let files=0;async function walk(dir){for(const f of await readdir(dir)){const p=dir+"/"+f,s=await stat(p);if(s.isDirectory())await walk(p);else{files++;if(/\.(?:png|jpe?g|webp|gif|avif|svg|bmp|ico)$/i.test(f)&&!originalImagePaths.has(p.slice(out.length)))throw Error("Unreviewed image asset in public distribution: "+p);if(s.size>20*1024*1024)throw Error("File budget exceeded: "+p);}}}await walk(out);if(files>15000)throw Error("File count budget exceeded");const sizes=Object.fromEntries(await Promise.all(["/data/cards.json","/data/formats.json","/data/starters.json","/data/regional-rules.json","/data/directory-index.json","/data/point-cards.json",...Object.keys(formatSnapshot.formats||{}).map(formatPath).filter(Boolean)].map(async p=>[p,(await stat(out+p)).size])));
 const loadReport=routes.map(r=>{const paths=dataPaths(r.kind,r.scope);const previous=sizes["/data/cards.json"]+sizes["/data/formats.json"]+(["decks","archetypes"].includes(r.kind)?sizes["/data/starters.json"]:0);return {path:r.path,files:paths,previousRawBytes:previous,rawBytes:paths.reduce((n,p)=>n+(sizes[p]||0),0)};});await mkdir("reports",{recursive:true});await writeFile("reports/data-loading.json",JSON.stringify({sizes,routes:loadReport},null,2));console.log("Route data budget",JSON.stringify({sizes,examples:loadReport.filter(r=>["/card-maker/","/formats/","/decks/","/deck-builder/","/pack-simulator/","/genesys-points-list/"].includes(r.path))}));
 console.log(routes.length+" planned routes; "+files+" built files; "+policy.mode+"; "+policy.index.size+" indexable routes.");
+
+if(pagesGate){
+ gate(["--check","src/app.mjs"]);
+ gate(["scripts/check-dist.mjs"]);
+ gate(["scripts/check-catalog.mjs"]);
+ gate(["scripts/check-coverage.mjs"]);
+ // Only record checks after the subprocesses have successfully exited.
+ const info=JSON.parse(await readFile(out+"/build-info.json","utf8"));
+ info.staticGate={unitTests:"passed",htmlAndManifest:"passed",catalogAndCoverage:"passed",productionRehearsal:rawPolicy.mode==="preview"?"passed":"not-run",browserAndLighthouse:"separate GitHub checks"};
+ await writeFile(out+"/build-info.json",JSON.stringify(info,null,2));
+ await writeReleaseManifest(out,sha);
+ console.log("CLOUDFLARE_STATIC_GATE_PASSED",sha);
+}
