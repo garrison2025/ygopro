@@ -5,6 +5,8 @@ on:
   pull_request:
     paths:
       - 'scripts/verify-preview.mjs'
+      - 'scripts/verify-release.mjs'
+      - 'release-policy.json'
       - 'scripts/verify-deployed-manifest.mjs'
       - 'tests/verify-deployed-manifest.test.mjs'
       - 'scripts/wait-preview.mjs'
@@ -39,4 +41,4 @@ jobs:
         env:
           EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event_name == 'push' && github.sha || inputs.expected_sha }}
         run: |
-          node scripts/wait-preview.mjs https://ygopro.pages.dev "$EXPECTED_SHA"
+          if [ -f scripts/verify-release.mjs ]; then node scripts/verify-release.mjs "$EXPECTED_SHA"; else node scripts/wait-preview.mjs https://ygopro.pages.dev "$EXPECTED_SHA"; fi

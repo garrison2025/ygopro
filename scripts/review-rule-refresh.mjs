@@ -37,6 +37,11 @@ export function reconcileVector(vector,lookup,known){
  }
  return {matched,unmatched,ambiguous,outsideCatalog,ready:!unmatched.length&&!ambiguous.length&&!outsideCatalog.length};
 }
+export function equivalentMappedSnapshot(snapshot,reconciliation,format){
+ if(!snapshot?.ready||!reconciliation?.ready||!Array.isArray(snapshot.rows)||snapshot.rows.length!==reconciliation.matched.length)return false;
+ const m=new Map(snapshot.rows.map(x=>[x.id,format==="Genesys"?x.points:x.status]));
+ return m.size===snapshot.rows.length&&new Set(reconciliation.matched.map(x=>x.id)).size===m.size&&reconciliation.matched.every(x=>m.get(x.id)===(format==="Genesys"?x.value:["Forbidden","Limited","Semi-Limited"][x.value]));
+}
 export function poolDifference(previous,raw,known,format){
  if(!Array.isArray(raw?.data)||raw.data.length<100)throw Error("Incomplete format pool");
  const ids=raw.data.map(c=>Number(c.id));
@@ -68,7 +73,9 @@ export async function reviewRuleRefresh(request=fetch,today=new Date().toISOStri
     const next=await readVector(item),diff=vectorDiff(prev,next),sameDate=item.date===baseline.effective;
     const reconciliation=lookup?reconcileVector(next,lookup,known):null;
     if(reconciliation?.ready&&new Set(reconciliation.matched.map(x=>x.id)).size!==reconciliation.matched.length)reconciliation.ready=false;
-    report.regional.push({format,region,effective:item.date,state:item.date>today?"future":"effective",source:"https://github.com/"+repo+"/blob/master/data/"+folder+"/"+item.name,blob:item.sha,baseline:baseline.effective,sameDate,baselineBlobMatches:sameDate?baseline.sourceBlob===item.sha:null,archivedBlobMatches:(archive.snapshots||[]).some(x=>x.format===format&&x.region===region&&x.effective===item.date&&x.sourceBlob===item.sha&&x.ready&&x.sourceType==="community"),rows:Object.keys(next).length,changes:diff,reconciliation,automaticActivation:false});
+    const archived=(archive.snapshots||[]).find(x=>x.format===format&&x.region===region&&x.effective===item.date&&x.sourceType==="community");
+    const equivalentRows=equivalentMappedSnapshot(archived,reconciliation,format);
+    report.regional.push({format,region,effective:item.date,equivalentRows,state:item.date>today?"future":"effective",source:"https://github.com/"+repo+"/blob/master/data/"+folder+"/"+item.name,blob:item.sha,baseline:baseline.effective,sameDate,baselineBlobMatches:sameDate?baseline.sourceBlob===item.sha:null,archivedBlobMatches:(archive.snapshots||[]).some(x=>x.format===format&&x.region===region&&x.effective===item.date&&x.sourceBlob===item.sha&&x.ready&&x.sourceType==="community"),rows:Object.keys(next).length,changes:diff,reconciliation,automaticActivation:false});
    }
   }catch(e){report.regional.push({format,region,error:String(e.message)});}
  }

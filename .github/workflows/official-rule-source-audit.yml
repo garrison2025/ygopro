@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/audit-official-rule-sources.mjs'
+      - 'scripts/audit-upcoming-rules.mjs'
       - '.github/workflows/official-rule-source-audit.yml'
   workflow_dispatch:
 permissions:
@@ -10,7 +11,7 @@ permissions:
 jobs:
   review:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,9 +19,12 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --package-lock=false cheerio@1.1.2
       - run: node scripts/audit-official-rule-sources.mjs
+      - run: node scripts/audit-upcoming-rules.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: official-rule-source-audit
-          path: reports/official-rule-source-audit.json
+          path: |
+            reports/official-rule-source-audit.json
+            reports/upcoming-rule-audit.json
           if-no-files-found: ignore

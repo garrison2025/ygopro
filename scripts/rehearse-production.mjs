@@ -4,10 +4,12 @@ import {tmpdir} from "node:os";
 import {join,resolve} from "node:path";
 import {spawnSync} from "node:child_process";
 import {routes} from "../src/routes.mjs";
+import {auditPreview} from "./verify-preview.mjs";
+import {auditDeployedManifest} from "./verify-deployed-manifest.mjs";
 import {verifyReleaseManifest} from "./release-manifest.mjs";
 const temp=await mkdtemp(join(tmpdir(),"cw-release-"));
 const origin="https://example.com",allowed=["/","/deck-builder/","/decks/"],paths=["/",...routes.map(r=>r.path),"/about/","/privacy/","/sources/","/terms/","/credits/","/contact/","/changelog/"];
-const run=(mode,cwd,overrides={})=>{const env={...process.env,RELEASE_MODE:mode};delete env.RELEASE_POLICY_FILE;Object.assign(env,overrides);return spawnSync(process.execPath,["scripts/build.mjs"],{cwd,env,encoding:"utf8"});};
+const run=(mode,cwd,overrides={})=>{const env={...process.env,RELEASE_MODE:mode,CF_PAGES_COMMIT_SHA:process.env.CF_PAGES_COMMIT_SHA||process.env.GITHUB_SHA||"a".repeat(40)};delete env.RELEASE_POLICY_FILE;Object.assign(env,overrides);return spawnSync(process.execPath,["scripts/build.mjs"],{cwd,env,encoding:"utf8"});};
 const success=(mode,cwd)=>{const x=run(mode,cwd);console.log(x.stdout);assert.equal(x.status,0,x.stderr);};
 try{
  // All fixture outputs are isolated, including interrupted or failed runs.
@@ -25,7 +27,12 @@ try{
  for(const path of paths){const html=await readFile(join(dist,path,"index.html"),"utf8");assert.ok(html.includes('<link rel="canonical" href="'+origin+path+'">'),path);assert.ok(html.includes('<meta name="robots" content="'+(allowed.includes(path)?"index,follow":"noindex,nofollow")+'">'),path);assert.ok(html.includes("Independent fan toolkit"),path);assert.doesNotMatch(html,/Independent development preview|enabled in this preview/);const json=html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);assert.equal(Boolean(json),allowed.includes(path),path);if(json)assert.equal(JSON.parse(json[1])["@graph"][0].url,origin+path);}
  for(const p of ["/about/","/privacy/","/sources/","/terms/","/credits/","/contact/"])assert.ok((await readFile(join(dist,p,"index.html"),"utf8")).includes('mailto:contact@example.com'),p);
  console.log("Isolated production fixture:",paths.length,"HTML pages;",allowed.length,"approved index routes; blocked unapproved production and external policy override.");
- const candidate=await verifyReleaseManifest(dist);assert.notDeepEqual(candidate.entries,prior.entries);
+ const httpFixture=async url=>{const p=new URL(url).pathname,filepath=join(dist,p.endsWith("/")?p+"index.html":p);try{const b=await readFile(filepath),html=p.endsWith("/"),headers={"content-type":html?"text/html":p.endsWith(".json")?"application/json":"text/plain","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin","content-security-policy":"default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"};return new Response(b,{headers});}catch(e){if(e.code==="ENOENT")return new Response("",{status:404});throw e;}};
+ // The isolated build has no git metadata; supply its generated commit for the manifest and HTTP audit.
+ const deployedInfo=JSON.parse(await readFile(infoPath,"utf8"));
+ const candidate=await verifyReleaseManifest(dist);
+ assert.match(deployedInfo.commit,/^[a-f0-9]{40}$/);{const probe=await auditPreview(origin,deployedInfo.commit,httpFixture,fixture);assert.equal(probe.passed,probe.total,JSON.stringify(probe.results.filter(x=>!x.ok)));const manifest=await auditDeployedManifest(origin,deployedInfo.commit,httpFixture,fixture);assert.equal(manifest.passed,manifest.checked);console.log("PRODUCTION_HTTP_FIXTURE",JSON.stringify({routes:probe.total,passed:probe.passed,files:manifest.checked,hashPassed:manifest.passed}));}
+assert.notDeepEqual(candidate.entries,prior.entries);
  // Simulate a partial rollback of the real generated HTML and require detection.
  await cp(join(backup,"index.html"),join(dist,"index.html"));await assert.rejects(verifyReleaseManifest(dist),/manifest mismatch/);
  await rm(dist,{recursive:true,force:true});await cp(backup,dist,{recursive:true});
