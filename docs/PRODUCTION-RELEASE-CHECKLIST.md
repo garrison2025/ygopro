@@ -40,3 +40,6 @@ For this already-built site, exhaustive pre-launch US ranking collection and pai
 
 ## Owner-confirmed domain (2026-11-30)
 Brand: Duel Card Tools. Owner confirmed purchase and binding of https://duelcardtools.com and public contact contact@duelcardtools.com. Preview mode remains noindex until the source review and index allowlist are approved. Both Pages preview origin and configured custom domain must pass exact-commit verification. DNS/TLS and actual email receipt are separate operational checks. Existing local backup schemas and storage keys remain unchanged; browsers do not share storage across origins, so export a backup before changing origin. Configure www and pages.dev canonical redirects at Cloudflare only after production launch is approved.
+
+### Custom-domain edge correction
+The first custom-domain audit reached the expected build but failed six contact-link checks while pages.dev passed. Public contact anchors are explicitly excluded from Cloudflare email obfuscation using email_off comments. Do not weaken CSP or manifest checks. If Cloudflare still transforms HTML, disable Email Address Obfuscation and any HTML-transforming settings for this host through the zone dashboard. DNS MX/SPF and www entry are logged as diagnostics, not a claim of mailbox receipt. No production indexing or advertising is enabled.

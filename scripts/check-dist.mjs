@@ -54,3 +54,5 @@ for(const [path,phrases] of Object.entries(trustChecks)){const h=await readFile(
 assert.ok((await stat("dist/assets/catalog-worker.mjs")).isFile());
 console.log("Public trust pages and off-main-thread catalog worker checks passed:",Object.keys(trustChecks).length,"trust pages; 75 tool routes.");
 
+
+if(policy.contact){for(const p of ["/about/","/privacy/","/sources/","/terms/","/credits/","/contact/"]){const h=await readFile("dist"+p+"index.html","utf8");assert.ok(h.includes('<!--email_off--><a href="mailto:'+policy.contact+'">'+policy.contact+'</a><!--/email_off-->'),p+" contact link must remain unmodified at Cloudflare edge");}}
