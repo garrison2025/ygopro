@@ -3,6 +3,7 @@ import {readFile,mkdir,writeFile} from "node:fs/promises";
 import {pathToFileURL} from "node:url";
 import {validEffectiveDate} from "../src/digital-rules.mjs";
 import {apiFormats} from "../src/rules.mjs";
+import {makeRaritySnapshot,raritySource} from "./maintenance-rarity.mjs";
 import {reviewCatalog,canonicalCatalog} from "./review-data-refresh.mjs";
 const repo="DawnbrandBots/yaml-yugi-limit-regulation";
 export const targets=[["TCG","EMEA+OC","tcg"],["OCG","JP","ocg"],["OCG","AE","ocg-ae"],["OCG","CN","ocg-cn"],["Master Duel","GLOBAL","master-duel"],["Genesys","TCG source (region unconfirmed)","genesys"],["Genesys","JP","ocg-genesys"]];
@@ -62,7 +63,7 @@ export async function reviewRuleRefresh(request=fetch,today=new Date().toISOStri
  const json=async url=>{const res=await request(url,{signal:AbortSignal.timeout(90000),headers:{"User-Agent":"CardWorkshop-source-review/1.0","Accept":"application/json"}});if(!res.ok)throw Error("HTTP "+res.status+" "+url);return res.json();};
  let lookup=null;
  try{lookup=identityLookup(await json("https://db.ygoprodeck.com/api/v7/cardinfo.php?misc=yes"));if(lookup.size<10000)throw Error("Incomplete identity source");}catch(e){report.identityError=String(e.message);lookup=null;}
- for(const [format,slug] of Object.entries(apiFormats)){try{const url=new URL("https://db.ygoprodeck.com/api/v7/cardinfo.php");url.searchParams.set("format",slug);if(format==="Genesys")url.searchParams.set("misc","yes");report.formatPools.push({format,source:url.href,...poolDifference(formatData.formats[format],await json(url.href),known,format)});}catch(e){report.formatPools.push({format,error:String(e.message)});}}
+ for(const [format,slug] of Object.entries(apiFormats)){try{const url=new URL("https://db.ygoprodeck.com/api/v7/cardinfo.php");url.searchParams.set("format",slug);if(format==="Genesys"||format==="Master Duel")url.searchParams.set("misc","yes");const raw=await json(format==="Master Duel"?raritySource:url.href);const diff=poolDifference(formatData.formats[format],raw,known,format);if(format==="Master Duel"){report.masterDuelRarity=makeRaritySnapshot(raw,raw.data.map(c=>Number(c.id)),today);}report.formatPools.push({format,source:format==="Master Duel"?raritySource:url.href,...diff});}catch(e){report.formatPools.push({format,error:String(e.message)});}}
  for(const [format,region,folder] of targets){
   const baseline=(archive.snapshots||[]).filter(x=>x.format===format&&x.region===region&&x.sourceType==="community"&&x.effective<=today).sort((a,b)=>b.effective.localeCompare(a.effective))[0];
   try{const entries=await json("https://api.github.com/repos/"+repo+"/contents/data/"+folder+"?ref=master"),{active,future}=datedVectors(entries,today);

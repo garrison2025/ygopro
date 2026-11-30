@@ -11,6 +11,9 @@ on:
       - 'maintenance-policy.json'
       - 'release-policy.json'
       - 'scripts/verify-release.mjs'
+      - 'scripts/maintenance-rarity.mjs'
+      - 'scripts/monitor-maintenance-sources.mjs'
+      - 'scripts/review-rule-refresh.mjs'
 permissions:
   contents: write
   issues: write
@@ -58,12 +61,12 @@ jobs:
         run: |
           node scripts/plan-maintenance.mjs
           if [ "$CATALOG_OUTCOME" != success ] || [ "$RULE_OUTCOME" != success ]; then
-            git restore -- data/cards.json data/formats.json data/regional-rules.json data/master-duel.json
+            git restore -- data/cards.json data/formats.json data/regional-rules.json data/master-duel.json data/master-duel-rarity.json
             node -e 'const fs=require("fs"),p="reports/data-refresh/maintenance.json",r=JSON.parse(fs.readFileSync(p));r.action="review";r.reasons.push("At least one upstream review did not complete successfully");fs.writeFileSync(p,JSON.stringify(r,null,2))'
           fi
           rights_review=$(node -e 'try{console.log(require("./reports/data-refresh/source-monitor.json").requiresRightsReview!==false)}catch{console.log(true)}')
           if [ "$SOURCE_OUTCOME" != success ] || [ "$rights_review" = true ]; then
-            git restore -- data/cards.json data/formats.json data/regional-rules.json data/master-duel.json
+            git restore -- data/cards.json data/formats.json data/regional-rules.json data/master-duel.json data/master-duel-rarity.json
             node -e 'const fs=require("fs"),p="reports/data-refresh/maintenance.json",r=JSON.parse(fs.readFileSync(p));r.action="review";r.reasons.push("Source rights page changed, failed or is unavailable");fs.writeFileSync(p,JSON.stringify(r,null,2))'
           fi
           action=$(node -p 'require("./reports/data-refresh/maintenance.json").action')
@@ -75,6 +78,7 @@ jobs:
         if: steps.decision.outputs.action == 'publish'
         run: |
           npm test
+          export RELEASE_MODE=$(node -p 'require("./release-policy.json").mode')
           npm run build
           node --check src/app.mjs
           node scripts/check-dist.mjs
@@ -92,7 +96,7 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/cards.json data/formats.json data/regional-rules.json data/master-duel.json
+          git add data/cards.json data/formats.json data/regional-rules.json data/master-duel.json data/master-duel-rarity.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "chore: semi-monthly validated card data additions"
           candidate=$(git rev-parse HEAD)
