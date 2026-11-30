@@ -31,6 +31,20 @@ export function makeCandidate(raw){
  for(const id of dupes)map.delete(id);
  return [...map.values()].sort((a,b)=>a.id-b.id);
 }
+// Source-only facts, not legal deck pools or crafting availability.
+export function independentEvidence(raw,cards,legacyPools={},legacyRarity={}){
+ const valid=new Set(cards.map(c=>c.id)),ids={TCG:new Set(),OCG:new Set(),"Master Duel rarity":new Set()},groups={N:[],R:[],SR:[],UR:[]};
+ const restrictions={TCG:{},OCG:{}},released=new Set(["Forbidden","Limited","Semi-Limited","Unrestricted"]);
+ for(const row of raw){const p=projectCard(row);if(!p||!valid.has(p.id)||/Token|Skill Card/i.test(p.type))continue;
+  if(p.sets.length&&released.has(p.ban.ban_tcg)){ids.TCG.add(p.id);restrictions.TCG[p.id]=p.ban.ban_tcg;}
+  if(Array.isArray(row.sets?.ja)&&row.sets.ja.some(s=>typeof s?.set_number==="string"&&s.set_number.trim()&&typeof s.set_name==="string"&&s.set_name.trim())&&released.has(p.ban.ban_ocg)){ids.OCG.add(p.id);restrictions.OCG[p.id]=p.ban.ban_ocg;}
+  if(p.masterDuelRarity){ids["Master Duel rarity"].add(p.id);groups[p.masterDuelRarity].push(p.id);}
+ }
+ const compare=(set,old)=>{const previous=new Set(old||[]);return {source:set.size,legacy:previous.size,overlap:[...set].filter(id=>previous.has(id)).length,sourceOnly:[...set].filter(id=>!previous.has(id)).length,legacyOnly:[...previous].filter(id=>!set.has(id)).length};};
+ const oldGroup=new Map(Object.entries(legacyRarity).flatMap(([k,v])=>Array.isArray(v)?v.map(id=>[id,k]):[]));
+ const rarityConflicts=Object.entries(groups).flatMap(([k,v])=>v.filter(id=>oldGroup.has(id)&&oldGroup.get(id)!==k).map(id=>({id,source:k,legacy:oldGroup.get(id)})));
+ return {sourceCommit,criteria:{TCG:"English printing and explicit released TCG status",OCG:"Japanese printing and explicit released OCG status",masterDuel:"Explicit N/R/SR/UR rarity only; not membership, craftability or legality certification"},TCG:compare(ids.TCG,legacyPools.TCG?.ids),OCG:{source:ids.OCG.size},masterDuelRarity:{...compare(ids["Master Duel rarity"],legacyPools["Master Duel"]?.ids),counts:Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,v.length])),conflicts:rarityConflicts.length,conflictSamples:rarityConflicts.slice(0,20),craftabilityVerified:0},restrictions:Object.fromEntries(Object.entries(restrictions).map(([k,v])=>[k,Object.fromEntries([...released].map(s=>[s,Object.values(v).filter(x=>x===s).length]))])),productionSwitchApproved:false};
+}
 const read=async path=>JSON.parse(await readFile(path,"utf8"));
 async function main(){
  const [root,wiki,output]=process.argv.slice(2);if(!root||!wiki||!output)throw Error("Expected upstream directories and isolated output directory");
@@ -61,7 +75,9 @@ async function main(){
  const tcg=await read(join(dest,"format-tcg.json")),starters=generateStarters(cards,{formats:{TCG:tcg}});
  await write("starters.json",{starters});
  const setResults=routes.filter(r=>r.kind==="set").map(r=>{const s=setSummary(cards,r.scope);return {scope:r.scope,cards:s.cards,printings:s.printings};});
- const report={sourceCommit,wikiCommit,candidateCards:cards.length,candidateDigest:createHash("sha256").update(JSON.stringify(cards)).digest("hex"),specialReferences:special,unparsedReferenceTitles:rejected,formatCompatibility:formats,starterReady:starters.filter(s=>s.ready).length,featuredSets:setResults,sourceManifest:source,legacyFormatRulesUsedForCompatibilityOnly:true,productionSwitchApproved:false};
+ const legacyPools=(await read("data/formats.json")).formats,legacyRarity=(await read("data/master-duel-rarity.json")).groups;
+ const evidence=independentEvidence(raw,cards,legacyPools,legacyRarity);
+ const report={sourceCommit,wikiCommit,independentEvidence:evidence,candidateCards:cards.length,candidateDigest:createHash("sha256").update(JSON.stringify(cards)).digest("hex"),specialReferences:special,unparsedReferenceTitles:rejected,formatCompatibility:formats,starterReady:starters.filter(s=>s.ready).length,featuredSets:setResults,sourceManifest:source,legacyFormatRulesUsedForCompatibilityOnly:true,productionSwitchApproved:false};
  await mkdir("reports",{recursive:true});await writeFile("reports/community-candidate.json",JSON.stringify(report,null,2));console.log("COMMUNITY_CANDIDATE "+JSON.stringify(report));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await main();
