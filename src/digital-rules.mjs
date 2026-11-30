@@ -16,6 +16,33 @@ export function parseDigitalList(input,format){
  for(const row of input.rows){if(!Number.isSafeInteger(row.id)||row.id<=0||!statuses.includes(row.status)||Object.hasOwn(restrictions,row.id))throw Error("Invalid or duplicate restriction");restrictions[row.id]=row.status;}
  return {effective:input.effective,restrictions,source:"User-provided list",userProvided:true};
 }
+
+// Dated Speed Duel changes only, independently reported by YGOrganization and YgoCombo.
+// No Rush Duel entries or effect text. The delta is not a complete new list.
+export const duelLinksDecember=Object.freeze({effective:"2026-12-01",source:"https://www.ygocombo.com/news/duel-links-banlist-december-2026/",corroboration:"https://ygorganization.com/duel-links-forbidden-limited-list-and-skill-changes-for-november",changes:[
+ ["Mementoal Tecuhtlica - Combined Creation",null,"Limited 1"],["Master of Ham",null,"Limited 1"],["Sinful Spoils of Betrayal - Silvera",null,"Limited 1"],["Number 90: Galaxy-Eyes Photon Lord",null,"Limited 1"],["Photon Jumper","Limited 2","Limited 1"],["Bystial Saronir","Limited 3","Limited 2"],["Mementotlan Bone Party",null,"Limited 3"],["Imsety, Glory of Horus",null,"Limited 3"],["Stand Up Centur-Ion!",null,"Limited 3"],["Centur-Ion Phalanx",null,"Limited 3"],['Therion "Empress" Alasia',"Limited 3",null]
+]});
+export const dlName=s=>String(s||"").normalize("NFKC").replace(/\s*\(Duel Links\)$/i,"").replace(/[’‘]/g,"'").replace(/[–—−]/g,"-").replace(/\s+/g," ").trim().toLowerCase();
+export function duelLinksNameRules(pool){
+ const map=new Map(),conflicts=new Set();
+ if(!pool||pool.userProvided)return map;
+ for(const row of [...(pool.rows||[]),...(pool.unmatched||[])]){const key=dlName(row.sourceName||row.name);if(!key||!["Forbidden","Limited 1","Limited 2","Limited 3"].includes(row.status))continue;if(map.has(key)&&map.get(key)!==row.status)conflicts.add(key);else map.set(key,row.status);}
+ for(const key of conflicts)map.delete(key);return map;
+}
+export function duelLinksSnapshot(base,cards,date=new Date().toISOString().slice(0,10)){
+ if(!base||base.userProvided||base.effective!=="2026-10-08"||!validEffectiveDate(date)||date<base.effective)return base;
+ const useDelta=date>=duelLinksDecember.effective,all=new Map();
+ for(const r of [...(base.rows||[]),...(base.unmatched||[])]){const name=r.sourceName||r.name,key=dlName(name);if(!key||all.has(key))return base;all.set(key,{name,status:r.status,preferred:r.id});}
+ if(useDelta){for(const [name,previous,next] of duelLinksDecember.changes){const key=dlName(name),old=all.get(key);if((old?.status??null)!==previous)return {...base,deltaError:"December changes did not match the pinned baseline; verify in game."};if(next)all.set(key,{name,status:next,preferred:old?.preferred});else all.delete(key);}}
+ const ids=new Set(base.ids||[]),lookup=new Map();for(const [id,c] of cards){const key=dlName(c?.name);if(!key)continue;const arr=lookup.get(key)||[];arr.push({id,name:c.name});lookup.set(key,arr);}
+ const rows=[],unmatched=[],restrictions={},ambiguous=[];
+ for(const [key,r] of all){const candidates=lookup.get(key)||[],inside=candidates.filter(c=>ids.has(c.id));const selected=inside.find(c=>c.id===r.preferred)||(inside.length===1?inside[0]:null);
+ if(selected){rows.push({id:selected.id,status:r.status,sourceName:r.name,catalogName:selected.name});for(const c of inside)restrictions[c.id]=r.status;}
+ else{if(inside.length>1)ambiguous.push({name:r.name,status:r.status,candidates:inside});unmatched.push({name:r.name,status:r.status,candidates:inside,outsidePool:candidates.filter(c=>!ids.has(c.id))});}}
+ const counts=Object.fromEntries(["Forbidden","Limited 1","Limited 2","Limited 3"].map(s=>[s,[...all.values()].filter(x=>x.status===s).length]));
+ return {...base,rows,unmatched,ambiguous,restrictions,counts,sourceRows:all.size,matched:rows.length,coverage:"partial",effective:useDelta?duelLinksDecember.effective:base.effective,source:useDelta?duelLinksDecember.source:base.source,baseEffective:base.effective,derivedFromDelta:useDelta};
+}
+
 export function activeDigitalRestrictions(pool,today=new Date().toISOString().slice(0,10)){
  const r=pool?.restrictions;if(!r||typeof r!=="object"||Array.isArray(r)||!validEffectiveDate(pool.effective)||pool.effective>today)return null;
  return r;
@@ -33,14 +60,15 @@ export function digitalCheck(deck,cards,format,pool,today=new Date().toISOString
  const issues=[],notices=[],usage={1:0,2:0,3:0};const restrictions=activeDigitalRestrictions(pool,today);
  if(deck.side.length)issues.push("Side Deck is not used in standard in-game ranked play.");
  if(format==="Duel Links"&&deck.extra.length>9)issues.push("Extra Deck exceeds the nine unlocked Speed Duel slots.");
- if(format==="Duel Links")notices.push("Speed Duel baseline only; account unlocks, Skills and Rush Duel are not evaluated.");
+ if(format==="Duel Links")notices.push("Speed Duel only; initial deck limits and shared restriction groups. Account unlocks and Skills are checked separately in the builder; Rush Duel is excluded.");
  if(pool?.restrictions&&!restrictions){notices.push("Restriction snapshot is invalid or not yet effective; current restrictions cannot be checked.");return {issues,notices,usage,restrictionsAvailable:false};}
  if(!restrictions){notices.push("No independent restriction list loaded; legality cannot be checked.");return {issues,notices,usage,restrictionsAvailable:false};}
- const outside=format==="Duel Links"?duelLinksOutsideReferences(pool,cards):new Map();const usedOutside=[...new Set([...deck.main,...deck.extra])].filter(id=>outside.has(id));for(const id of usedOutside)notices.push(cards.get(id).name+": dated outside-pool reference "+outside.get(id)+". Not verified available in Speed Duel.");
- for(const g of constructionGroups([...deck.main,...deck.extra],cards)){const order=format==="Master Duel"?{Forbidden:0,Limited:1,"Semi-Limited":2}:{Forbidden:0,"Limited 1":1,"Limited 2":2,"Limited 3":3};const found=g.members.map(([id,c])=>({name:c.name,status:restrictions[id]??outside.get(id)})).filter(x=>Object.hasOwn(order,x.status)).sort((a,b)=>order[a.status]-order[b.status])[0];if(!found)continue;const {name,status:s}=found,n=g.n,cap=order[s];if(s==="Forbidden")issues.push(name+": Forbidden.");else if(format==="Master Duel"){if(n>cap)issues.push(name+": "+s+" (max "+cap+").");}else usage[cap]+=n;}
+ const outside=format==="Duel Links"?duelLinksOutsideReferences(pool,cards):new Map(),named=format==="Duel Links"?duelLinksNameRules(pool):new Map();const usedOutside=[...new Set([...deck.main,...deck.extra])].filter(id=>outside.has(id));for(const id of usedOutside)notices.push(cards.get(id).name+": dated outside-pool reference "+outside.get(id)+". Not verified available in Speed Duel.");
+ for(const g of constructionGroups([...deck.main,...deck.extra],cards)){const order=format==="Master Duel"?{Forbidden:0,Limited:1,"Semi-Limited":2}:{Forbidden:0,"Limited 1":1,"Limited 2":2,"Limited 3":3};const found=g.members.map(([id,c])=>({name:c.name,status:restrictions[id]??outside.get(id)??named.get(dlName(c.name))})).filter(x=>Object.hasOwn(order,x.status)).sort((a,b)=>order[a.status]-order[b.status])[0];if(!found)continue;const {name,status:s}=found,n=g.n,cap=order[s];if(s==="Forbidden")issues.push(name+": Forbidden.");else if(format==="Master Duel"){if(n>cap)issues.push(name+": "+s+" (max "+cap+").");}else usage[cap]+=n;}
  if(format==="Duel Links")for(const cap of [1,2,3])if(usage[cap]>cap)issues.push("Shared Limited "+cap+" group: "+usage[cap]+"/"+cap+".");
+ if(pool.derivedFromDelta)notices.push("October baseline plus 11 dated Speed Duel changes, not a newly certified full list.");if(pool.deltaError)notices.push(pool.deltaError);
  notices.push((pool.userProvided?"User-imported":"Bundled community")+" restriction snapshot effective "+pool.effective+". Verify current in-game list; no certification.");
- if(pool.coverage==="partial")notices.push("Partial coverage: "+pool.matched+" / "+pool.sourceRows+" source records matched. "+pool.unmatched.length+" source cards not matched to the bundled Duel Links pool. "+outside.size+" exact outside-pool identities are reference-only; "+(pool.unmatched.length-outside.size)+" unresolved local identities. Shared counts are lower-bound checks, not a full legality verdict.");else if(pool.unmatched?.length)notices.push(pool.unmatched.length+" unmatched source IDs.");
+ if(pool.coverage==="partial")notices.push("Partial coverage: "+pool.matched+" / "+pool.sourceRows+" source records matched. "+pool.unmatched.length+" source cards not matched to the bundled Duel Links pool. "+outside.size+" exact outside-pool identities are reference-only; "+(pool.unmatched.length-outside.size)+" unresolved local identities. Named restrictions also check exact names in your local catalog; card availability is not inferred. Shared counts are lower-bound checks, not a full legality verdict.");else if(pool.unmatched?.length)notices.push(pool.unmatched.length+" unmatched source IDs.");
  return {issues,notices,usage,restrictionsAvailable:true};
 }
 
@@ -54,9 +82,16 @@ export const skillProfiles=Object.freeze([
  {id:"gathering",name:"Gathering of Cards",source:"https://www.duellinksmeta.com/skills/Gathering%20of%20Cards",description:"At least ten LIGHT Warrior monsters in Main Deck."},
  {id:"blue-eyes-dimension",name:"Blue-Eyes Dimension",source:"https://www.duellinksmeta.com/skills/Blue-Eyes%20Dimension",description:"Initial Main Deck includes nine or more Blue-Eyes monster copies; summon restrictions are not simulated."},
  {id:"hero-alliance",name:"HERO Alliance",source:"https://www.duellinksmeta.com/skills/HERO%20Alliance",description:"Main Deck: ten or more HERO monster copies, all Elemental HERO. Extra Deck: five or more Fusion monsters; Fusion monsters must be from the Elemental HERO, Neos or Neo-Spacian groups."},
- {id:"favorite-duel",name:"Favorite Duel",source:"https://www.duellinksmeta.com/skills/Favorite%20Duel",description:"At least four differently named Elemental HERO Normal Monsters in the starting deck. Summon limitations during play are not evaluated."}
+ {id:"favorite-duel",name:"Favorite Duel",source:"https://www.duellinksmeta.com/skills/Favorite%20Duel",description:"At least four differently named Elemental HERO Normal Monsters in the starting deck. Summon limitations during play are not evaluated."},
+ {id:"precious-dark",name:"Precious Cards of the Dark",source:"https://www.duellinksmeta.com/skills/Precious%20Cards%20of%20the%20Dark",description:"Selected activation prerequisite: at least six DARK monster copies in the Main Deck."},
+ {id:"precious-light",name:"Precious Cards of the Light",source:"https://www.duellinksmeta.com/skills/Precious%20Cards%20of%20the%20Light",description:"Selected activation prerequisite: at least six LIGHT monster copies in the Main Deck."},
+ {id:"icejade-ripple",name:"Icejade Ripple",source:"https://www.duellinksmeta.com/skills/Icejade%20Ripple",description:"Selected activation prerequisite: at least nine Icejade monster copies in the Main Deck. Summon restrictions are not simulated."},
+ {id:"eye-united-dragon",name:"The Eye of the United Dragon",source:"https://www.duellinksmeta.com/skills/The%20Eye%20of%20the%20United%20Dragon",description:"Selected activation prerequisite: 15 Main Deck copies named Dark Magician or mentioning it. Unknown card text remains unknown; import your permitted local effect text."},
+ {id:"starlight-drive",name:"Starlight Drive",source:"https://www.duellinksmeta.com/skills/Starlight%20Drive",description:"Selected activation prerequisite: at least seven Tuners in the Main Deck."},
+ {id:"stardust-acceleration",name:"Stardust Acceleration",source:"https://www.duellinksmeta.com/skills/Stardust%20Acceleration",description:"Selected activation prerequisite: Stardust Dragon in the initial Extra Deck. In-duel summon restrictions are not evaluated."},
+ {id:"shooting-star-road",name:"Shooting Star Road",source:"https://www.duellinksmeta.com/skills/Shooting%20Star%20Road",description:"Initial Main Deck: eight Junk/Synchron monster copies; initial Extra Deck: Shooting Star Dragon and four Junk/Synchron/Stardust monster copies."}
 ]);
-export function skillCheck(deck,cards,key){
+export function skillCheck(deck,cards,key,texts=new Map()){
  const profile=skillProfiles.find(x=>x.id===key);if(!profile)return {status:"not-selected",issues:[],unknown:0};
  const main=deck.main.map(id=>cards.get(id)),extra=deck.extra.map(id=>cards.get(id));
  const type=c=>/Monster/i.test(c?.type||"")?"Monster":/Spell Card/i.test(c?.type||"")?"Spell":/Trap Card/i.test(c?.type||"")?"Trap":null;
@@ -71,6 +106,12 @@ export function skillCheck(deck,cards,key){
  }
  if(key==="gathering"){const known=main.filter(c=>type(c)==="Monster"&&c.attribute==="LIGHT"&&c.race==="Warrior").length,unknown=main.filter(c=>!type(c)||type(c)==="Monster"&&(!c.attribute||!c.race)).length;min("LIGHT Warrior monsters",known,10,unknown);if(unknown)uncertain.push("Some monster attributes or types are unknown.");}
  const named=(c,pattern)=>type(c)==="Monster"&&pattern.test(c.name||"");
+ if(["precious-dark","precious-light"].includes(key)){const attribute=key==="precious-dark"?"DARK":"LIGHT",n=main.filter(c=>type(c)==="Monster"&&c.attribute===attribute).length,u=main.filter(c=>!type(c)||type(c)==="Monster"&&!c.attribute).length;min(attribute+" monster copies",n,6,u);}
+ if(key==="icejade-ripple")min("Icejade monster copies",main.filter(c=>named(c,/\bIcejade\b/i)).length,9,unknownMain);
+ if(key==="starlight-drive")min("Main Deck Tuner copies",main.filter(c=>/\bTuner\b/i.test(c?.type||"")).length,7,unknownMain);
+ if(key==="stardust-acceleration")min("Stardust Dragon in Extra Deck",extra.filter(c=>c?.name==="Stardust Dragon").length,1,unknownExtra);
+ if(key==="shooting-star-road"){min("Junk/Synchron Main Deck monsters",main.filter(c=>named(c,/\b(Junk|Synchron)\b/i)).length,8,unknownMain);min("Shooting Star Dragon in Extra Deck",extra.filter(c=>c?.name==="Shooting Star Dragon").length,1,unknownExtra);min("Junk/Synchron/Stardust Extra Deck monsters",extra.filter(c=>named(c,/\b(Junk|Synchron|Stardust)\b/i)).length,4,unknownExtra);}
+ if(key==="eye-united-dragon"){let n=0,u=0;for(const id of deck.main){const c=cards.get(id);if(c?.name==="Dark Magician")n++;else if(!c||!texts.has(id))u++;else if(/"Dark Magician"|“Dark Magician”/i.test(texts.get(id)))n++;}min("Dark Magician or mentioning cards",n,15,u);}
  if(key==="blue-eyes-dimension")min("Blue-Eyes monster copies",main.filter(c=>named(c,/\bBlue-Eyes\b/i)).length,9,unknownMain);
  if(key==="hero-alliance"){
   const heroes=main.filter(c=>named(c,/\bHERO\b/));
@@ -81,11 +122,24 @@ export function skillCheck(deck,cards,key){
   for(const c of fusion)if(!/\b(Elemental HERO|Neos|Neo-Spacian)\b/.test(c.name||""))issues.push(c.name+": outside the selected Fusion groups.");
  }
  if(key==="favorite-duel"){const names=new Set(main.filter(c=>/Normal Monster/i.test(c?.type||"")&&named(c,/\bElemental HERO\b/)).map(c=>c.name));min("Different Elemental HERO Normal Monsters",names.size,4,unknownMain);}
- return {status:issues.length?"not-met":uncertain.length||unknownMain||(["starter-hand","hero-alliance"].includes(key)&&unknownExtra)?"unknown":"met",issues,uncertain,unknown:unknownMain+unknownExtra,profile};
+ return {status:issues.length?"not-met":uncertain.length||unknownMain||(["starter-hand","hero-alliance","stardust-acceleration","shooting-star-road"].includes(key)&&unknownExtra)?"unknown":"met",issues,uncertain,unknown:unknownMain+unknownExtra,profile};
 }
 
 export function duelLinksReferenceRows(pool,cards){
  const outside=duelLinksOutsideReferences(pool,cards);
  const links={"Unsinkable Titanica":"https://www.duellinksmeta.com/cards/Unsinkable%20Titanica","Imitation":"https://www.duellinksmeta.com/cards/Imitation","Synch Realm (Duel Links)":"https://ftp.yugipedia.com/wiki/October_8%2C_2026_Lists","Kiteroid":"https://www.duellinksmeta.com/cards/Kiteroid"};
  return [...(pool?.rows||[]).map(r=>({name:r.sourceName,status:r.status,identity:"matched",id:r.id})),...(pool?.unmatched||[]).map(r=>{const id=r.outsidePool?.length===1?r.outsidePool[0].id:null;return {name:r.name,status:r.status,identity:outside.has(id)?"outside-pool":"unresolved",id:outside.has(id)?id:null,source:links[r.name]||null};})];
+}
+
+export const duelLinksNameOnlyCards=Object.freeze(["Unsinkable Titanica","Imitation","Synch Realm (Duel Links)","Kiteroid"]);
+export function duelLinksNameOnlyCheck(deck,cards,pool,additional={},today=new Date().toISOString().slice(0,10)){
+ const base=digitalCheck(deck,cards,"Duel Links",pool,today),usage={...base.usage},issues=[],unknown=[],rows=[];
+ const names=base.restrictionsAvailable?duelLinksNameRules(pool):new Map();
+ for(const name of duelLinksNameOnlyCards){const n=additional[name]??0;if(!Number.isInteger(n)||n<0||n>3)throw Error("Use 0–3 additional copies per name.");
+ const key=dlName(name),existing=[...deck.main,...deck.extra].filter(id=>dlName(cards.get(id)?.name)===key).length,status=names.get(key)||null;
+ rows.push({name,n,existing,status});if(!n)continue;if(existing+n>3)issues.push(name+": combined count "+(existing+n)+"/3.");
+ if(!status)unknown.push(name);else if(status==="Forbidden")issues.push(name+": Forbidden.");else usage[Number(status.slice(-1))]+=n;
+ }
+ if(base.restrictionsAvailable)for(const cap of [1,2,3])if(usage[cap]>cap)issues.push("Shared Limited "+cap+" group: "+usage[cap]+"/"+cap+".");
+ return {rows,usage,issues,unknown,restrictionsAvailable:base.restrictionsAvailable};
 }

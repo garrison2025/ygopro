@@ -1,5 +1,5 @@
 import {counts,zones,structuralCheck,constructionGroups} from "./engine.mjs";
-import {digitalCheck,activeDigitalRestrictions} from "./digital-rules.mjs";
+import {digitalCheck,activeDigitalRestrictions,duelLinksNameRules,dlName} from "./digital-rules.mjs";
 export function preferredTCGSnapshot(rows,today=new Date().toISOString().slice(0,10)){return rows.filter(x=>x.format==="TCG"&&x.region==="AMER"&&x.officialCompared&&x.ready&&x.referenceOnly&&x.rows?.length===x.sourceRows&&x.effective<=today).sort((a,b)=>b.effective.localeCompare(a.effective))[0]||null;}
 export function withTCGSnapshot(pool,row,user=false){return row?{...pool,localRestrictions:Object.fromEntries(row.rows.map(x=>[x.id,x.status])),ruleRegion:row.region,ruleEffective:row.effective,ruleSource:user?"user":"official-reference"}:pool;}
 const pointEligible=c=>Boolean(c&&typeof c.type==="string"&&c.type&&!/Link|Pendulum|Token|Skill Card/i.test(c.type));
@@ -42,6 +42,6 @@ export function inspectDeck(deck,cards,format,data,cap=100){
  }
  return {...result,issues:[...new Set(issues)],notices,points,digital,complete:false};
 }
-export function poolCards(catalog,data,format,today=new Date().toISOString().slice(0,10)){const p=data?.formats?.[format];if(!p)return [];const ids=new Set(p.ids);const restrictions=format==="Edison"?p.restrictions:["Master Duel","Duel Links"].includes(format)?activeDigitalRestrictions(p,today):null;return catalog.filter(c=>ids.has(c.id)&&restrictions?.[c.id]!=="Forbidden"&&p.localRestrictions?.[c.id]!=="Forbidden");}
+export function poolCards(catalog,data,format,today=new Date().toISOString().slice(0,10)){const p=data?.formats?.[format];if(!p)return [];const ids=new Set(p.ids);const restrictions=format==="Edison"?p.restrictions:["Master Duel","Duel Links"].includes(format)?activeDigitalRestrictions(p,today):null;const names=format==="Duel Links"&&restrictions?duelLinksNameRules(p):new Map();return catalog.filter(c=>ids.has(c.id)&&restrictions?.[c.id]!=="Forbidden"&&(format!=="Duel Links"||names.get(dlName(c.name))!=="Forbidden")&&p.localRestrictions?.[c.id]!=="Forbidden");}
 
 export function genesysCoverage(pool,cards,values){const eligible=[...new Set(pool?.ids||[])].filter(id=>pointEligible(cards.get(id)));const known=eligible.filter(id=>values.has(id));return {eligible,known:known.length,zero:known.filter(id=>values.get(id)===0).length,unknown:eligible.length-known.length};}
