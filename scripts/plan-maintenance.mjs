@@ -3,6 +3,7 @@ import {pathToFileURL} from "node:url";
 import {canonicalCatalog,reviewCatalog} from "./review-data-refresh.mjs";
 import {apiFormats} from "../src/rules.mjs";
 import {targets} from "./review-rule-refresh.mjs";
+import {stageRegionalReferences,vectorSource} from "./stage-regional-references.mjs";
 export const catalogSource="https://db.ygoprodeck.com/api/v7/cardinfo.php";
 const allowed=Object.keys(apiFormats);
 const validId=id=>Number.isSafeInteger(id)&&id>0;
@@ -27,9 +28,9 @@ export function planMaintenance({release,policy,oldCatalog,oldFormats,candidate,
  for(const [format,region] of targets)if(!rules.regional.some(row=>row.format===format&&row.region===region&&(row.state==="effective"||row.error)))reasons.push("Missing current "+format+" / "+region+" report");
  for(const row of rules.regional){
   if(row.error){reasons.push(row.format+" / "+row.region+" source unavailable");continue;}
-  if(!Array.isArray(row.changes)||!row.sameDate||row.baselineBlobMatches===false||row.changes.length){changes.regional.push({format:row.format,region:row.region,effective:row.effective,state:row.state,changes:row.changes?.length??null});}
+  if(!Array.isArray(row.changes)||row.baselineBlobMatches===false||(!row.archivedBlobMatches&&(!row.sameDate||row.changes.length))){changes.regional.push({format:row.format,region:row.region,effective:row.effective,state:row.state,changes:row.changes?.length??null});}
  }
- if(changes.regional.length)reasons.push("Dated rule changes need source and region review");
+ const regionalReview=changes.regional.length>0;
  if(delta.added.length){
   try{
    if(!candidate||candidate.source!==catalogSource||report.source!==catalogSource)throw Error("Missing matching candidate source");
@@ -41,16 +42,22 @@ export function planMaintenance({release,policy,oldCatalog,oldFormats,candidate,
  }
  const known=new Set(nextCards.cards.map(c=>c.id));
  if(allowed.some(f=>!Array.isArray(nextFormats.formats?.[f]?.ids)||nextFormats.formats[f].ids.some(id=>!known.has(id))))reasons.push("Candidate pool contains unknown identities");
- const hasChanges=changes.catalog.added+changes.catalog.removed+changes.catalog.changed>0||changes.pools.length>0||changes.regional.length>0;
- if(!hasChanges&&!reasons.length)return {action:"unchanged",reasons:[],changes};
+ const hasChanges=changes.catalog.added+changes.catalog.removed+changes.catalog.changed>0||changes.pools.length>0;
+ if(!hasChanges&&!reasons.length)return {action:regionalReview?"review":"unchanged",reasons:regionalReview?["Dated rule changes need source and region review"]:[],changes};
  if(release?.sourceReview!=="operator-reviewed"||!policy?.approvedAutomaticSources?.includes(catalogSource)||policy.autoPublishAdditions!==true)reasons.push("Automatic source reuse approval is not recorded");
  if(reasons.length)return {action:"review",reasons:[...new Set(reasons)],changes};
- return {action:"publish",reasons:[],changes,nextCards,nextFormats};
+ return {action:"publish",reasons:[],changes,nextCards,nextFormats,regionalReview};
 }
 export async function main(){
  const read=async path=>JSON.parse(await readFile(path,"utf8"));
  const optional=async path=>{try{return await read(path);}catch(e){if(e.code==="ENOENT")return null;throw e;}};
- const result=planMaintenance({release:await read("release-policy.json"),policy:await read("maintenance-policy.json"),oldCatalog:await read("data/cards.json"),oldFormats:await read("data/formats.json"),candidate:await optional("reports/data-refresh/candidate-cards.json"),report:await optional("reports/data-refresh/report.json"),rules:await optional("reports/data-refresh/rules.json")});
+ const release=await read("release-policy.json"),policy=await read("maintenance-policy.json"),oldCatalog=await read("data/cards.json"),oldFormats=await read("data/formats.json"),rules=await optional("reports/data-refresh/rules.json");
+ const result=planMaintenance({release,policy,oldCatalog,oldFormats,candidate:await optional("reports/data-refresh/candidate-cards.json"),report:await optional("reports/data-refresh/report.json"),rules});
+ await mkdir("reports/data-refresh",{recursive:true});
+ const regional=stageRegionalReferences(await read("data/regional-rules.json"),rules,new Set((result.nextCards||oldCatalog).cards.map(c=>c.id)),release.sourceReview==="operator-reviewed"&&policy.approvedAutomaticSources.includes(vectorSource)&&policy.approvedAutomaticSources.includes(catalogSource));
+ await writeFile("reports/data-refresh/regional-candidates.json",JSON.stringify({approved:regional.approved,added:regional.added,review:regional.review},null,2));
+ if(regional.approved&&regional.added.length&&(result.action==="publish"||result.reasons.every(x=>x==="Dated rule changes need source and region review"))){await writeFile("data/regional-rules.json",JSON.stringify(regional.archive));result.action="publish";result.nextCards??=oldCatalog;result.nextFormats??=oldFormats;}
+ result.regionalReview=!!(result.regionalReview||regional.review.length||regional.added.length&&!regional.approved);
  const {nextCards,nextFormats,...summary}=result;
  await mkdir("reports/data-refresh",{recursive:true});await writeFile("reports/data-refresh/maintenance.json",JSON.stringify(summary,null,2));
  if(result.action==="publish"){for(const [path,data] of [["data/cards.json",nextCards],["data/formats.json",nextFormats]]){const payload=JSON.stringify(data);if(Buffer.byteLength(payload)>20*1024*1024)throw Error("Candidate exceeds budget");await writeFile(path,payload);}}

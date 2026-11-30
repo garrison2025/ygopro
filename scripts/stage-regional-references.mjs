@@ -1,0 +1,18 @@
+import {targets} from "./review-rule-refresh.mjs";
+import {validEffectiveDate} from "../src/digital-rules.mjs";
+export const vectorSource="https://github.com/DawnbrandBots/yaml-yugi-limit-regulation";
+export function stageRegionalReferences(archive,report,known,approved=false){
+ const next=structuredClone(archive),added=[],review=[];
+ for(const row of report?.regional||[]){
+  if(row.error){review.push({format:row.format,region:row.region,reason:row.error});continue;}
+  const target=targets.find(([f,r])=>f===row.format&&r===row.region);
+  if(!target||!validEffectiveDate(row.effective)||!(/^[0-9a-f]{40}$/.test(row.blob||""))||row.source!==vectorSource+"/blob/master/data/"+target[2]+"/"+row.effective+".vector.json"){review.push({format:row.format,region:row.region,reason:"Invalid source identity"});continue;}
+  const old=next.snapshots.find(x=>x.format===row.format&&x.region===row.region&&x.effective===row.effective&&x.sourceType==="community");
+  if(old){if(old.sourceBlob!==row.blob)review.push({format:row.format,region:row.region,reason:"Existing dated source changed"});continue;}
+  const m=row.reconciliation?.matched;
+  if(!row.reconciliation?.ready||!Array.isArray(m)||m.length!==row.rows||m.length<1||new Set(m.map(x=>x.id)).size!==m.length||m.some(x=>!known.has(x.id)||!Number.isSafeInteger(x.value)||x.value<0||(row.format!=="Genesys"&&x.value>2))){review.push({format:row.format,region:row.region,reason:"Incomplete or ambiguous mapping"});continue;}
+  const candidate={format:row.format,region:row.region,effective:row.effective,source:row.source,sourceBlob:row.blob,sourceRows:row.rows,ready:true,unmatched:[],ambiguous:[],absent:[],rows:m.map(x=>({id:x.id,...(row.format==="Genesys"?{points:x.value}:{status:["Forbidden","Limited","Semi-Limited"][x.value]})})),identitySource:"https://db.ygoprodeck.com/api/v7/cardinfo.php?misc=yes",officialVerified:false,completeClaim:false,sourceType:"community",referenceOnly:true};
+  added.push(candidate);if(approved)next.snapshots.push(candidate);
+ }
+ return {archive:next,added,review,approved};
+}
