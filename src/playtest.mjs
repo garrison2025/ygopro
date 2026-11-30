@@ -5,6 +5,19 @@ export function beginTest(deck,n,seed){if(!Number.isInteger(n)||n<0||n>6)throw E
 export function moveCard(state,from,index,to){if(!boardZones.includes(from)||!boardZones.includes(to)||from===to||!Number.isInteger(index)||index<0||index>=state[from].length)return null;const next=structuredClone(state);next[to].push(next[from].splice(index,1)[0]);return next;}
 export function shufflePile(state,seed){return {...structuredClone(state),pile:shuffled(state.pile,rng(seed))};}
 export function printPool(catalog,key,rarity=""){if(!key)return catalog.map(c=>({id:c.id,rarity:"Unspecified",code:""}));const result=[],seen=new Set();for(const c of catalog)for(const s of c.sets){if(setKey(s.name)!==key||rarity&&(s.rarity||"Unspecified")!==rarity)continue;const row={id:c.id,rarity:s.rarity||"Unspecified",code:s.code||""};const k=JSON.stringify(row);if(!seen.has(k)){seen.add(k);result.push(row)}}return result;}
+// Only the verified Retro Pack 2 duplicate name/code/rarity pair is collapsed.
+export function trainingPrintPool(catalog,key,rarity=""){
+ const rows=printPool(catalog,key,rarity);
+ if(key!=="retro-pack-2")return rows;
+ const canonical=new Map(),out=[];
+ for(const row of rows){if(![27911549,27911550].includes(row.id)||!row.code||row.code.toUpperCase()!=="RP02-EN002"){out.push(row);continue;}
+  const signature=row.code.toUpperCase()+"|"+row.rarity;
+  const previous=canonical.get(signature);
+  if(!previous){const copy={...row,variantIds:[row.id]};canonical.set(signature,copy);out.push(copy);}
+  else{previous.variantIds.push(row.id);previous.id=Math.min(previous.id,row.id);}
+ }
+ return out;
+}
 export function simulatePrints(pool,size,number,seed){return packs(pool,size,number,seed).map(batch=>batch.map(row=>({...row})));}
 export function rarityCounts(rows){const m=new Map();for(const row of rows)m.set(row.rarity,(m.get(row.rarity)||0)+1);return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));}
 

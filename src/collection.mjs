@@ -1,7 +1,14 @@
 import {setKey,officialSetMembership} from "./catalog.mjs";
 import {printPool,rarityCounts} from "./playtest.mjs";
+// Verified identity-count differences; retain raw checklist rows and local ownership.
+export function setReferenceComparison(key,rows){
+ const ids=new Set(rows.map(x=>x.id)),notes=[];let count=ids.size;
+ if(key==="legendary-modern-decks-2026"&&rows.some(x=>x.id===52340445&&x.code==="L26D-ENS36")){count--;notes.push("The English card database excludes the separately recorded Sky Striker Ace Token (L26D-ENS36). The token remains in the physical-product checklist.");}
+ if(key==="retro-pack-2"&&ids.has(27911549)&&ids.has(27911550)){count--;notes.push("Parasite Paracide has two catalog identities (27911549 and 27911550), but is one card name in the official English list. Both identities remain available in the collection.");}
+ return {referenceComparableCards:count,referenceNote:notes.join(" ")};
+}
 export function setSummary(cards,key,owned={}){
- const prints=printPool(cards,key),recorded=new Set(prints.map(x=>x.id)),membership=cards.filter(c=>officialSetMembership(c,key)&&!recorded.has(c.id)).map(c=>({id:c.id,code:"",rarity:"Unverified — official membership only",membershipOnly:true}));const rows=[...prints,...membership],ids=[...new Set(rows.map(x=>x.id))];return {cards:ids.length,recordedCards:recorded.size,membershipOnly:membership.length,printings:prints.length,owned:ids.filter(id=>owned[id]===true||Number.isSafeInteger(owned[id])&&owned[id]>0).length,rarities:rarityCounts(prints),rows};
+ const prints=printPool(cards,key),recorded=new Set(prints.map(x=>x.id)),membership=cards.filter(c=>officialSetMembership(c,key)&&!recorded.has(c.id)).map(c=>({id:c.id,code:"",rarity:"Unverified — official membership only",membershipOnly:true}));const rows=[...prints,...membership],ids=[...new Set(rows.map(x=>x.id))];return {...setReferenceComparison(key,rows),cards:ids.length,recordedCards:recorded.size,membershipOnly:membership.length,printings:prints.length,owned:ids.filter(id=>owned[id]===true||Number.isSafeInteger(owned[id])&&owned[id]>0).length,rarities:rarityCounts(prints),rows};
 }
 export function checklistCSV(rows,cards,owned={}){
  const cell=v=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
