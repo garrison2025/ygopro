@@ -20,3 +20,4 @@ test("production breadcrumbs match visible trail and application facts without r
 
 import {buildReleaseMode} from "../src/release.mjs";
 test("Cloudflare main follows reviewed policy without exposing branch previews",()=>{const p={mode:"production"};assert.equal(buildReleaseMode(p,{CF_PAGES:"1",CF_PAGES_BRANCH:"main"}),"production");assert.equal(buildReleaseMode(p,{CF_PAGES:"1",CF_PAGES_BRANCH:"feature",RELEASE_MODE:"production"}),"preview");assert.equal(buildReleaseMode(p,{}),"preview");assert.equal(buildReleaseMode(p,{RELEASE_MODE:"production"}),"production");});
+test("owner-configured preview contact does not enable indexing or canonical",()=>{const p=releasePolicy({mode:"preview",productionOrigin:"https://duelcardtools.com",contactEmail:"contact@duelcardtools.com",sourceReview:"pending"},["/"]);assert.equal(p.contact,"contact@duelcardtools.com");assert.equal(p.origin,null);assert.equal(p.index.size,0);assert.equal(sitemap(p),null);});

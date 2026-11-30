@@ -7,7 +7,7 @@ export function buildReleaseMode(raw,env={}){
 }
 export function releasePolicy(raw,paths,requestedMode="preview"){
  if(!["preview","production"].includes(requestedMode))throw Error("Unknown release mode");
- if(requestedMode==="preview")return {mode:"preview",origin:null,index:new Set(),contact:null};
+ if(requestedMode==="preview")return {mode:"preview",origin:null,index:new Set(),contact:raw.mode==="preview"&&typeof raw.contactEmail==="string"&&raw.contactEmail.length<=254&&/^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(raw.contactEmail)?raw.contactEmail:null};
  if(raw.mode!=="production"||!raw.productionOrigin||!Array.isArray(raw.approvedIndexPaths)||!raw.approvedIndexPaths.length)throw Error("Production blocked: explicit reviewed release policy required");
  const u=new URL(raw.productionOrigin);if(u.protocol!=="https:"||u.origin!==raw.productionOrigin||u.username||u.password||u.hostname.endsWith(".pages.dev")||u.hostname==="localhost"||!u.hostname.includes("."))throw Error("Use an approved HTTPS custom origin");
  const index=new Set(raw.approvedIndexPaths);if(index.size!==raw.approvedIndexPaths.length||[...index].some(p=>!paths.includes(p)))throw Error("Invalid approved index routes");
@@ -34,7 +34,7 @@ export function breadcrumbHTML(route){
  return '<nav class="breadcrumb" aria-label="Breadcrumb"><ol>'+trail.map((x,i)=>'<li>'+(i===trail.length-1?'<span aria-current="page">'+e(x.name)+'</span>':'<a href="'+e(x.path)+'">'+e(x.name)+'</a>')+'</li>').join("")+'</ol></nav>';
 }
 // Only describe visible pages. No fabricated author, ratings, or review claims.
-export function structuredData(policy,path,title,description,brand="Card Workshop",route=null){
+export function structuredData(policy,path,title,description,brand="Duel Card Tools",route=null){
  if(!policy.origin||!policy.index.has(path))return "";
  const url=policy.origin+path,graph=[{"@type":"WebPage","@id":url+"#page",url,name:title,description,inLanguage:"en",isPartOf:{"@id":policy.origin+"/#website"}}];
  graph.push({"@type":"WebSite","@id":policy.origin+"/#website",url:policy.origin+"/",name:brand,inLanguage:"en"});

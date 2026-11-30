@@ -1,4 +1,4 @@
-# Card Workshop — independent Yu-Gi-Oh! browser toolkit
+# Duel Card Tools — independent Yu-Gi-Oh! browser toolkit
 
 English-first, free, local-first fan tools. Not affiliated with or endorsed by Konami. No ads, paid backend, account system or bundled official artwork are enabled.
 

@@ -1,7 +1,7 @@
 import {createHash} from "node:crypto";
 import {pathToFileURL} from "node:url";
 export async function auditDeployedManifest(origin,commit,request=fetch,policy=null){
- const u=new URL(origin);if(u.origin!==origin||u.protocol!=="https:"||(policy?.mode==="production"?origin!==policy.productionOrigin||u.hostname.endsWith(".pages.dev"):!u.hostname.endsWith(".pages.dev"))||!/^[a-f0-9]{40}$/.test(commit))throw Error("Expected exact Pages origin and commit");
+ const u=new URL(origin);if(u.origin!==origin||u.protocol!=="https:"||(policy?.mode==="production"?origin!==policy.productionOrigin||u.hostname.endsWith(".pages.dev"):!u.hostname.endsWith(".pages.dev")&&origin!==policy?.productionOrigin)||!/^[a-f0-9]{40}$/.test(commit))throw Error("Expected exact Pages origin and commit");
  const options=()=>({redirect:"error",cache:"no-store",signal:AbortSignal.timeout(20000)});
  const res=await request(origin+"/release-manifest.json",options());
  if(!res.ok||!/application\/json/i.test(res.headers.get("content-type")||""))throw Error("Release manifest missing");
