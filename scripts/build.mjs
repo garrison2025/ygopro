@@ -98,7 +98,7 @@ function body(r){
 }
 for(const r of pages){
  const dir=out+r.path;await mkdir(dir,{recursive:true});
- const baseTitle=(r.path==="/"? "Yu-Gi-Oh! Deck Builder, Card Database & Free Duel Tools | {Brand}":meta.get(r.path)?.title||r.title+" | {Brand}").replace("{Brand}",brand);
+ const baseTitle=(r.path==="/"? "Yu-Gi-Oh! Deck Builder & Card Database | {Brand}":meta.get(r.path)?.title||r.title+" | {Brand}").replace("{Brand}",brand);
  const title=seoTitle(r,baseTitle,context,meta.get(r.path)?.primary);
  const baseDescription=pageContent(r,context)?.[0]||({"/":"Free Yu-Gi-Oh! deck builder, opening hand tester, card database, pack simulator and format tools. Build, test and collect locally in your browser.","/about/":"About the independent Duel Card Tools fan toolkit and its limitations.","/privacy/":"How Duel Card Tools handles local decks, collections and imported files.","/sources/":"Duel Card Tools data sources, historical restriction snapshots and artwork limitations."})[r.path]||r.title;
  // Keep first paint independent of large catalog transfers. Route data fetches start in the workspace after paint.

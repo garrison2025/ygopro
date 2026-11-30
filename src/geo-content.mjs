@@ -28,12 +28,20 @@ export function sourceFacts(r,ctx){
 export function sourceFactsHTML(r,ctx){const x=sourceFacts(r,ctx);return '<details class="task-guide" data-source-facts="true"><summary>Data scope, dates &amp; references</summary><ul>'+x.facts.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul><p>'+x.sources.map(s=>'<a href="'+esc(s.url)+'">'+esc(s.label)+'</a>').join(" · ")+' · <a href="/sources/">Source and correction policy</a></p></details>';}
 // Search snippets reflect the actual build rather than generic plan copy.
 export function seoTitle(r,base,ctx,primary=""){
+ if(r.path==="/deck-tester/")return "Yu-Gi-Oh! Deck Tester & Hand Simulator | Duel Card Tools";
+ if(r.kind==="set"){
+  const name=r.title.replace(/ Card List & Set Guide$/,"");
+  if(r.scope==="the-chronicles-deck-spirit-charmers-all-foil-edition")return "Spirit Charmers All Foil Edition Card List | Duel Card Tools";
+  const short=name+" Card List",branded=short+" | Duel Card Tools";
+  return branded.length<=60?branded:short;
+ }
  if(r.kind!=="theme")return base;
  const year=primary.match(/\b(20\d{2})\b/)?.[1],pool=ctx.formats?.TCG;
  const s=ctx.starters?.find(x=>x.scope===r.scope);
  const dateQualified=year&&s?.ready&&pool?.ruleSource==="official-reference"&&pool?.ruleRegion==="AMER"&&pool?.ruleEffective?.startsWith(year+"-")&&s.checkedAgainst==="TCG pool and selected local restrictions";
  const name=r.title.replace(/ Deck Guide & Editable Deck List$/,"");
- return name+" Deck"+(dateQualified?" "+year:"")+" | Editable Practice List | Duel Card Tools";
+ const short=name+" Deck"+(dateQualified?" "+year:""),full=short+" & Practice List | Duel Card Tools";
+ return full.length<=60?full:short+" | Duel Card Tools";
 }
 export function seoDescription(r,base,ctx){
  if(r.kind==="theme"){
