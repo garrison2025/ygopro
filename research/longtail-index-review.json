@@ -1,0 +1,448 @@
+{
+  "schema": 1,
+  "reviewDate": "2026-11-30",
+  "method": "Original keyword content audit plus existing validated 40 practice templates and 15 set inventories; not fresh US SERP or legal clearance. Alternate supported intents are explicit without replacing historical research.",
+  "nonmonetized": true,
+  "rows": [
+    {
+      "path": "/card-sets/alliance-insight/",
+      "originalPrimary": "alliance insight card list",
+      "index": true,
+      "searchIntent": "alliance insight card list",
+      "coverage": "set-checklist",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/card-sets/battles-of-legend-glorious-gallery/",
+      "originalPrimary": "battles of legend glorious gallery card list",
+      "index": true,
+      "searchIntent": "battles of legend glorious gallery card list",
+      "coverage": "set-checklist",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/card-sets/beyond-the-brave/",
+      "originalPrimary": "beyond the brave yugioh card list",
+      "index": true,
+      "searchIntent": "beyond the brave yugioh card list",
+      "coverage": "set-checklist",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/card-sets/blazing-dominion/",
+      "originalPrimary": "blazing dominion card list",
+      "index": true,
+      "searchIntent": "blazing dominion card list",
+      "coverage": "set-checklist",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/card-sets/burst-protocol/",
+      "originalPrimary": "burst protocol card list",
+      "index": true,
+      "searchIntent": "burst protocol card list",
+      "coverage": "set-checklist",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/card-sets/chaos-origins/",
+      "originalPrimary": "chaos origins yugioh card list",
+      "index": true,
+      "searchIntent": "chaos origins yugioh card list",
+      "coverage": "set-checklist",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/card-sets/doom-of-dimensions/",
+      "originalPrimary": "doom of dimensions card list",
+      "index": true,
+      "searchIntent": "doom of dimensions card list",
+      "coverage": "set-checklist",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/card-sets/duelists-advance/",
+      "originalPrimary": "duelist advance card list",
+      "index": true,
+      "searchIntent": "duelist advance card list",
+      "coverage": "set-checklist",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/card-sets/justice-hunters/",
+      "originalPrimary": "justice hunters card list",
+      "index": true,
+      "searchIntent": "justice hunters card list",
+      "coverage": "set-checklist",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/card-sets/legendary-arc-v-decks/",
+      "originalPrimary": "legendary arc v decks card list",
+      "index": true,
+      "searchIntent": "legendary arc v decks card list",
+      "coverage": "set-checklist",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/card-sets/legendary-modern-decks-2026/",
+      "originalPrimary": "legendary modern decks 2026 decklist",
+      "index": true,
+      "searchIntent": "legendary modern decks 2026 card list",
+      "coverage": "set-checklist",
+      "reason": "Use supported evergreen/practical checklist intent; do not claim unsupported primary intent."
+    },
+    {
+      "path": "/card-sets/maze-of-muertos/",
+      "originalPrimary": "maze of muertos card list",
+      "index": true,
+      "searchIntent": "maze of muertos card list",
+      "coverage": "set-checklist",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/card-sets/phantom-revenge/",
+      "originalPrimary": "phantom revenge card list",
+      "index": true,
+      "searchIntent": "phantom revenge card list",
+      "coverage": "set-checklist",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/card-sets/retro-pack-2/",
+      "originalPrimary": "yugioh retro pack 2 card list",
+      "index": true,
+      "searchIntent": "yugioh retro pack 2 card list",
+      "coverage": "set-checklist",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/card-sets/the-chronicles-deck-spirit-charmers-all-foil-edition/",
+      "originalPrimary": "the chronicles deck: spirit charmers card list",
+      "index": true,
+      "searchIntent": "the chronicles deck: spirit charmers card list",
+      "coverage": "set-checklist",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/ancient-gear/",
+      "originalPrimary": "ancient gear deck",
+      "index": true,
+      "searchIntent": "ancient gear deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/artmage/",
+      "originalPrimary": "artmage decklist",
+      "index": true,
+      "searchIntent": "artmage decklist",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/blue-eyes/",
+      "originalPrimary": "blue eyes deck",
+      "index": true,
+      "searchIntent": "blue eyes deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/branded/",
+      "originalPrimary": "branded deck",
+      "index": true,
+      "searchIntent": "branded deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/buster-blader/",
+      "originalPrimary": "buster blader deck 2026",
+      "index": true,
+      "searchIntent": "yu gi oh buster blader deck",
+      "coverage": "practice-task",
+      "reason": "Use supported evergreen/practical checklist intent; do not claim unsupported primary intent."
+    },
+    {
+      "path": "/decks/chaos/",
+      "originalPrimary": "chaos deck",
+      "index": true,
+      "searchIntent": "chaos deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/crystal-beast/",
+      "originalPrimary": "crystal beast deck",
+      "index": true,
+      "searchIntent": "crystal beast deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/cyber-dragon/",
+      "originalPrimary": "cyber dragon deck",
+      "index": true,
+      "searchIntent": "cyber dragon deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/d-d-d/",
+      "originalPrimary": "d/d/d deck",
+      "index": true,
+      "searchIntent": "d/d/d deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/dark-magician/",
+      "originalPrimary": "dark magician deck",
+      "index": true,
+      "searchIntent": "dark magician deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/darklord/",
+      "originalPrimary": "darklord deck 2026",
+      "index": true,
+      "searchIntent": "darklord deck 2026",
+      "coverage": "dated-reference",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/doomz/",
+      "originalPrimary": "doomz deck",
+      "index": true,
+      "searchIntent": "doomz deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/dracotail/",
+      "originalPrimary": "dracotail deck",
+      "index": true,
+      "searchIntent": "dracotail deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/dragonmaid/",
+      "originalPrimary": "dragonmaid deck",
+      "index": true,
+      "searchIntent": "dragonmaid deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/enneacraft/",
+      "originalPrimary": "enneacraft deck",
+      "index": true,
+      "searchIntent": "enneacraft deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/exodia/",
+      "originalPrimary": "exodia deck",
+      "index": true,
+      "searchIntent": "exodia deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/exosister/",
+      "originalPrimary": "exosister deck",
+      "index": true,
+      "searchIntent": "exosister deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/gagaga/",
+      "originalPrimary": "gagaga deck 2026",
+      "index": false,
+      "searchIntent": null,
+      "coverage": "conditional",
+      "reason": "Specific year or pure competitive composition not verified"
+    },
+    {
+      "path": "/decks/gladiator-beast/",
+      "originalPrimary": "gladiator beast deck 2026",
+      "index": true,
+      "searchIntent": "gladiator beast deck",
+      "coverage": "practice-task",
+      "reason": "Use supported evergreen/practical checklist intent; do not claim unsupported primary intent."
+    },
+    {
+      "path": "/decks/hecahands/",
+      "originalPrimary": "hecahands deck 2026",
+      "index": true,
+      "searchIntent": "hecahands deck 2026",
+      "coverage": "dated-reference",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/hero/",
+      "originalPrimary": "yu gi oh deck hero",
+      "index": true,
+      "searchIntent": "yu gi oh deck hero",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/infernity/",
+      "originalPrimary": "infernity deck 2026",
+      "index": false,
+      "searchIntent": null,
+      "coverage": "conditional",
+      "reason": "Specific year or pure competitive composition not verified"
+    },
+    {
+      "path": "/decks/kewl-tune/",
+      "originalPrimary": "kewl tune deck",
+      "index": true,
+      "searchIntent": "kewl tune deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/lightsworn/",
+      "originalPrimary": "lightsworn deck",
+      "index": true,
+      "searchIntent": "lightsworn deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/lunalight/",
+      "originalPrimary": "lunalight deck",
+      "index": true,
+      "searchIntent": "lunalight deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/magnet-warrior/",
+      "originalPrimary": "magnet warrior deck",
+      "index": true,
+      "searchIntent": "magnet warrior deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/mitsurugi/",
+      "originalPrimary": "mitsurugi deck",
+      "index": true,
+      "searchIntent": "mitsurugi deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/predaplant/",
+      "originalPrimary": "predaplant deck",
+      "index": true,
+      "searchIntent": "predaplant deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/purrely/",
+      "originalPrimary": "purrely deck",
+      "index": true,
+      "searchIntent": "purrely deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/radiant-typhoon/",
+      "originalPrimary": "radiant typhoon deck list",
+      "index": true,
+      "searchIntent": "radiant typhoon deck list",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/raidraptor/",
+      "originalPrimary": "raidraptor deck",
+      "index": true,
+      "searchIntent": "raidraptor deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/shining-sarcophagus/",
+      "originalPrimary": "shining sarcophagus deck",
+      "index": true,
+      "searchIntent": "shining sarcophagus deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/six-samurai/",
+      "originalPrimary": "six samurai deck",
+      "index": true,
+      "searchIntent": "six samurai deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/sky-striker/",
+      "originalPrimary": "sky striker deck",
+      "index": true,
+      "searchIntent": "sky striker deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/toon/",
+      "originalPrimary": "yugioh toon deck",
+      "index": true,
+      "searchIntent": "yugioh toon deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/traptrix/",
+      "originalPrimary": "traptrix deck",
+      "index": true,
+      "searchIntent": "traptrix deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/witchcrafter/",
+      "originalPrimary": "witchcraft deck",
+      "index": true,
+      "searchIntent": "witchcraft deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/yubel/",
+      "originalPrimary": "yubel deck",
+      "index": true,
+      "searchIntent": "yubel deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/yummy/",
+      "originalPrimary": "yummy deck",
+      "index": true,
+      "searchIntent": "yummy deck",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    },
+    {
+      "path": "/decks/zombie/",
+      "originalPrimary": "deck zombie yugioh",
+      "index": true,
+      "searchIntent": "deck zombie yugioh",
+      "coverage": "practice-task",
+      "reason": "Primary task supported by existing static content and interactive tool; publish with stated limitations."
+    }
+  ]
+}
