@@ -54,3 +54,6 @@ GitHub email confirmed 100% of this private account's included monthly Actions m
 
 ### Production policy transition regression
 The isolated release rehearsal now tests a synthetic blocked preview, an approved synthetic production fixture and the actual repository policy separately, without overwriting the real dist directory. This prevents the old preview-only assertion from failing when the reviewed policy eventually changes to production. The existing Pages gate executes this rehearsal for both modes. No authorization, indexing or advertising is enabled by this change.
+
+## Owner-directed nonmonetized index release (2026-11-30)
+Owner explicitly directed immediate indexing. The live policy enables the 28 prepared URLs, canonical and sitemap on https://duelcardtools.com. The remaining 55 pages stay noindex. Commercial reuse is still pending, adsEnabled=false, approvedAutomaticSources remains empty. No permission or license is implied. Branch previews remain noindex; Cloudflare main follows repository policy. The existing static gate and isolated actual-policy rehearsal remain mandatory. Confirm the deployed commit and HTTP robots, sitemap, canonical and headers before claiming live verification.

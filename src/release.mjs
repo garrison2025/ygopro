@@ -1,8 +1,8 @@
 // Cloudflare production main follows the reviewed repository policy. Branch previews never inherit it.
 export function buildReleaseMode(raw,env={}){
  if(env.CF_PAGES==="1"&&env.CF_PAGES_BRANCH&&env.CF_PAGES_BRANCH!=="main")return "preview";
- if(env.RELEASE_MODE)return env.RELEASE_MODE;
  if(env.CF_PAGES==="1"&&env.CF_PAGES_BRANCH==="main")return raw.mode==="production"?"production":"preview";
+ if(env.RELEASE_MODE)return env.RELEASE_MODE;
  return "preview";
 }
 export function releasePolicy(raw,paths,requestedMode="preview"){
@@ -13,7 +13,8 @@ export function releasePolicy(raw,paths,requestedMode="preview"){
  const index=new Set(raw.approvedIndexPaths);if(index.size!==raw.approvedIndexPaths.length||[...index].some(p=>!paths.includes(p)))throw Error("Invalid approved index routes");
  const contact=raw.contactEmail;
  if(typeof contact!=="string"||contact.length>254||!(/^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(contact)))throw Error("Production blocked: valid public contact email required");
- if(raw.sourceReview!=="operator-reviewed"||typeof raw.approvalNote!=="string"||!raw.approvalNote.trim())throw Error("Production blocked: record source reuse review and release decision");
+ const indexOnly=raw.sourceReview==="pending"&&raw.indexDecision==="owner-approved-nonmonetized"&&raw.adsEnabled===false;
+ if((raw.sourceReview!=="operator-reviewed"&&!indexOnly)||typeof raw.approvalNote!=="string"||!raw.approvalNote.trim())throw Error("Production blocked: record source reuse review or explicit nonmonetized index decision");
  return {mode:"production",origin:u.origin,index,contact};
 }
 export function seoHead(policy,path,title,description){
