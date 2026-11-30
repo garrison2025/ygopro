@@ -8,7 +8,7 @@ const names=new Map();for(const c of cards){const k=lookupKey(c.name),ids=names.
 const reports=[];
 for(const route of routes.filter(r=>r.kind==="set")){
  const scope=route.scope,p=productInfo(scope),existing=setSummary(cards,scope),source=productReleases(scope).find(x=>x.region==="TCG English database")?.source;
- const report={scope,source:source??null,publishedSize:p?.setSize??null,recordedCards:existing.cards,recordedPrintings:existing.printings,checkedAt:new Date().toISOString(),published:false};
+ const report={scope,source:source??null,publishedSize:p?.setSize??null,officialDatabaseSize:p?.officialDatabaseSize??null,recordedCards:existing.recordedCards,checklistCards:existing.cards,recordedPrintings:existing.printings,checkedAt:new Date().toISOString(),published:false};
  try{
   if(!source)throw Error("No exact English TCG database reference");
   const url=new URL(source);if(url.hostname!=="www.db.yugioh-card.com")throw Error("Unexpected source host");url.searchParams.set("rp","99999");
@@ -19,9 +19,9 @@ for(const route of routes.filter(r=>r.kind==="set")){
    const name=$(node).text().replace(/\s+/g," ").trim();if(name&&name.length<=160)found.set(lookupKey(name),name);
   }
   if(found.size<10)throw Error("Card-list selector returned too few unique names: "+found.size);
-  const recorded=new Set(existing.rows.map(x=>x.id)),missing=[],unmatched=[],ambiguous=[],matched=new Set();
+  const recorded=new Set(existing.rows.filter(x=>!x.membershipOnly).map(x=>x.id)),missing=[],unmatched=[],ambiguous=[],matched=new Set();
   for(const [key,name] of found){const ids=[...(names.get(key)||[])];if(ids.length!==1){(ids.length?ambiguous:unmatched).push({name,ids});continue;}matched.add(ids[0]);if(!recorded.has(ids[0]))missing.push({name,id:ids[0]});}
-  Object.assign(report,{officialNames:found.size,matchedIdentities:matched.size,missingMembership:missing,unmatched,ambiguous,recordedOutsideOfficial:[...recorded].filter(id=>!matched.has(id)),countMatchesPublished:p?.setSize==null?null:found.size===p.setSize,readyForManualReview:!unmatched.length&&!ambiguous.length&&p?.setSize!=null&&found.size===p.setSize});
+  Object.assign(report,{officialNames:found.size,matchedIdentities:matched.size,missingMembership:missing,unmatched,ambiguous,recordedOutsideOfficial:[...recorded].filter(id=>!matched.has(id)),countMatchesPublished:p?.setSize==null?null:found.size===p.setSize,readyForManualReview:!unmatched.length&&!ambiguous.length&&(p?.officialDatabaseSize??p?.setSize)!=null&&found.size===(p.officialDatabaseSize??p.setSize)});
  }catch(error){report.error=String(error.message||error);}
  reports.push(report);console.log("SET_SOURCE_AUDIT",JSON.stringify({scope,recorded:existing.cards,officialNames:report.officialNames??null,missingMembership:report.missingMembership?.length??null,error:report.error??null}));
 }

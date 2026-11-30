@@ -1,7 +1,7 @@
-import {setKey} from "./catalog.mjs";
+import {setKey,officialSetMembership} from "./catalog.mjs";
 import {printPool,rarityCounts} from "./playtest.mjs";
 export function setSummary(cards,key,owned={}){
- const rows=printPool(cards,key),ids=[...new Set(rows.map(x=>x.id))];return {cards:ids.length,printings:rows.length,owned:ids.filter(id=>owned[id]===true||Number.isSafeInteger(owned[id])&&owned[id]>0).length,rarities:rarityCounts(rows),rows};
+ const prints=printPool(cards,key),recorded=new Set(prints.map(x=>x.id)),membership=cards.filter(c=>officialSetMembership(c,key)&&!recorded.has(c.id)).map(c=>({id:c.id,code:"",rarity:"Unverified — official membership only",membershipOnly:true}));const rows=[...prints,...membership],ids=[...new Set(rows.map(x=>x.id))];return {cards:ids.length,recordedCards:recorded.size,membershipOnly:membership.length,printings:prints.length,owned:ids.filter(id=>owned[id]===true||Number.isSafeInteger(owned[id])&&owned[id]>0).length,rarities:rarityCounts(prints),rows};
 }
 export function checklistCSV(rows,cards,owned={}){
  const cell=v=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
@@ -18,7 +18,7 @@ const products=Object.freeze({
  "chaos-origins":{kind:"booster",setSize:100,source:"https://www.yugioh-card.com/en/products/cori/"},
  "beyond-the-brave":{kind:"booster",setSize:100,source:"https://www.yugioh-card.com/en/products/betb/"},
  "alliance-insight":{kind:"booster",setSize:101,source:"https://www.yugioh-card.com/en/products/alin/"},
- "duelists-advance":{kind:"booster",setSize:100,source:"https://www.yugioh-card.com/en/products/duad/"},
+ "duelists-advance":{kind:"booster",setSize:100,officialDatabaseSize:101,shape:"100 base cards plus one special Starlight-only card",source:"https://www.yugioh-card.com/en/products/duad/"},
  "doom-of-dimensions":{kind:"booster",setSize:100,source:"https://www.yugioh-card.com/en/products/dood/"},
  "blazing-dominion":{kind:"booster",setSize:100,source:"https://www.yugioh-card.com/en/products/blzd/"},
  "justice-hunters":{kind:"booster",size:7,slots:"rare6foil1",setSize:60,shape:"6 Rare cards and 1 foil card",source:"https://www.yugioh-card.com/en/products/jush/"},
