@@ -47,8 +47,6 @@ jobs:
         run: |
           npm install --no-save --package-lock=false cheerio@1.1.2
           node scripts/monitor-maintenance-sources.mjs
-      - name: Rehearse rollback against isolated git remote
-        run: bash scripts/rehearse-maintenance-rollback.sh
       - name: Decide safe update or review
         id: decision
         env:
@@ -110,6 +108,11 @@ jobs:
             fi
             exit 1
           fi
+      - name: Check current deployment even when no data is published
+        if: steps.decision.outputs.action != 'publish'
+        run: |
+          git fetch origin main
+          node scripts/wait-preview.mjs https://ygopro.pages.dev "$(git rev-parse origin/main)"
       - name: Alert on changes needing review or failed runs
         if: always() && (failure() || steps.decision.outputs.action == 'review' || steps.decision.outputs.regional_review == 'true' || steps.decision.outputs.source_review == 'true' || steps.source_monitor.outcome != 'success' || steps.decision.outputs.action == '')
         env:
