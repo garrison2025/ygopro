@@ -2,7 +2,7 @@ import {counts,zones,structuralCheck,constructionGroups} from "./engine.mjs";
 import {digitalCheck,activeDigitalRestrictions} from "./digital-rules.mjs";
 export function preferredTCGSnapshot(rows,today=new Date().toISOString().slice(0,10)){return rows.filter(x=>x.format==="TCG"&&x.region==="AMER"&&x.officialCompared&&x.ready&&x.referenceOnly&&x.rows?.length===x.sourceRows&&x.effective<=today).sort((a,b)=>b.effective.localeCompare(a.effective))[0]||null;}
 export function withTCGSnapshot(pool,row,user=false){return row?{...pool,localRestrictions:Object.fromEntries(row.rows.map(x=>[x.id,x.status])),ruleRegion:row.region,ruleEffective:row.effective,ruleSource:user?"user":"official-reference"}:pool;}
-const pointEligible=c=>Boolean(c&&typeof c.type==="string"&&c.type&&!/Link|Pendulum|Token|Skill Card/i.test(c.type));
+export const pointEligible=c=>Boolean(c&&typeof c.type==="string"&&c.type&&!/Link|Pendulum|Token|Skill Card/i.test(c.type));
 const pointName=(c,id)=>typeof c?.name==="string"&&c.name.trim()?"name:"+c.name.normalize("NFKC").trim().toLowerCase():"id:"+id;
 export function validateGenesysPointRows(rows,pool,cards){
  if(!Array.isArray(rows)||!rows.length||rows.length>30000)throw Error("Expected 1–30,000 Genesys point rows.");

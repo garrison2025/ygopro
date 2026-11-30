@@ -1,4 +1,5 @@
 import {slug} from "./routes.mjs";
+import {numericStat} from "./engine.mjs";
 export const themeNote=scope=>({"buster-blader":"Buster Blader names and the Destruction Sword family.","d-d-d":"D/D and D/D/D archetype labels.","zombie":"Zombie-type monster pool, not a single archetype.","hero":"HERO family: Elemental, Destiny, Vision, Masked, Evil and Xtra HERO labels."})[scope]||"Exact API archetype label.";
 export function matchesTheme(c,scope){
  const a=slug(c.archetype||"");
@@ -26,7 +27,7 @@ export function matchesAdvanced(c,f={}){
  if(text(f.rarity)&&!c.sets.some(s=>text(s.rarity)===text(f.rarity)))return false;
  if(text(f.printing)&&text(f.rarity)&&!c.sets.some(s=>(matches(s.name,f.printing)||(!String(f.printing).startsWith("=")&&matches(s.code,f.printing)))&&text(s.rarity)===text(f.rarity)))return false;
  for(const [field,min,max] of [["level",f.minLevel,f.maxLevel],["atk",f.minAtk,f.maxAtk],["def",f.minDef,f.maxDef]]){
-  for(const [bound,cmp] of [[min,(n,x)=>n>=x],[max,(n,x)=>n<=x]]){if(bound===""||bound==null)continue;const x=Number(bound);if(!Number.isFinite(x)||x<0||!Number.isFinite(c[field])||!cmp(c[field],x))return false;}
+  for(const [bound,cmp] of [[min,(n,x)=>n>=x],[max,(n,x)=>n<=x]]){if(bound===""||bound==null)continue;const x=Number(bound);if(!Number.isFinite(x)||x<0||numericStat(c[field])===null||!cmp(numericStat(c[field]),x))return false;}
  }
  return true;
 }

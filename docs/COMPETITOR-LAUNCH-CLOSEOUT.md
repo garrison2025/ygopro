@@ -19,7 +19,7 @@ Scope: Card Workshop / ygopro; 20 core tools, 55 long-tail tools, 328 mapped ter
 3. If API-specific terms conflict with website restrictions or are unclear, use the official support channel (https://app.ygoprodeck.com/help/) for a narrow clarification. Do not assume a reply or silence authorizes use. If not resolved, exclude or replace that affected distributed source; re-run functional checks before claiming parity.
 4. Owner confirms source-specific decision and index allowlist; first release without ads on verified custom origin. Ads need a separate actual provider and privacy review. Preserve current preview until prerequisites met.
 
-### Ready-to-send inquiry (not sent)
+### Targeted inquiry (sent 2026-11-30; awaiting reply)
 Subject: YGOPRODeck API v7 factual-data use in an independent free deck tool
 
 Hi Alan, we operate an independent Yu-Gi-Oh! fan utility at https://ygopro.pages.dev/. We use the documented v7 API with periodic local caching, rate limits and attribution. We distribute only normalized factual fields (names, IDs, types, stats, set codes/rarities and format labels), not official artwork or full card effect text, and do not scrape your website. The tool will remain free, with possible display advertising on a future custom domain. Does your API policy permit this specific cached factual-data use on a public ad-supported website, and are there additional attribution or redistribution conditions we should follow? Thank you.
