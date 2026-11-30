@@ -2,10 +2,20 @@ import {counts,zones,structuralCheck,constructionGroups} from "./engine.mjs";
 import {digitalCheck,activeDigitalRestrictions} from "./digital-rules.mjs";
 export function preferredTCGSnapshot(rows,today=new Date().toISOString().slice(0,10)){return rows.filter(x=>x.format==="TCG"&&x.region==="AMER"&&x.officialCompared&&x.ready&&x.referenceOnly&&x.rows?.length===x.sourceRows&&x.effective<=today).sort((a,b)=>b.effective.localeCompare(a.effective))[0]||null;}
 export function withTCGSnapshot(pool,row,user=false){return row?{...pool,localRestrictions:Object.fromEntries(row.rows.map(x=>[x.id,x.status])),ruleRegion:row.region,ruleEffective:row.effective,ruleSource:user?"user":"official-reference"}:pool;}
+const pointEligible=c=>Boolean(c&&typeof c.type==="string"&&c.type&&!/Link|Pendulum|Token|Skill Card/i.test(c.type));
+const pointName=(c,id)=>typeof c?.name==="string"&&c.name.trim()?"name:"+c.name.normalize("NFKC").trim().toLowerCase():"id:"+id;
+export function validateGenesysPointRows(rows,pool,cards){
+ if(!Array.isArray(rows)||!rows.length||rows.length>30000)throw Error("Expected 1–30,000 Genesys point rows.");
+ const ids=new Set(pool?.ids||[]),seen=new Set(),names=new Map();
+ for(const x of rows){const id=x?.id,c=cards.get(id);if(!Number.isSafeInteger(id)||id<=0||seen.has(id)||!ids.has(id)||!pointEligible(c)||!Number.isSafeInteger(x.points)||x.points<0)throw Error("Invalid, duplicate or ineligible Genesys card ID: "+id);seen.add(id);const key=pointName(c,id);if(names.has(key)&&names.get(key)!==x.points)throw Error("Conflicting points for same-name card: "+c.name);names.set(key,x.points);}
+ return rows.map(({id,points})=>({id,points}));
+}
 export function genesysPointMap(pool,cards,row=null){
- const ids=new Set(pool?.ids||[]),source=row?Object.fromEntries(row.rows.map(x=>[x.id,x.points])):pool?.points||{},out={};
- for(const [id,p] of Object.entries(source)){const c=cards.get(Number(id));if(ids.has(Number(id))&&c&&!/Link|Pendulum|Token|Skill Card/i.test(c.type)&&Number.isSafeInteger(p)&&p>=0)out[id]=p;}
- if(row?.completeClaim===true&&!row.referenceOnly)for(const id of ids){const c=cards.get(id);if(c&&!/Link|Pendulum|Token|Skill Card/i.test(c.type)&&!Object.hasOwn(out,id))out[id]=0;}
+ const ids=new Set(pool?.ids||[]),source=row?Object.fromEntries(row.rows.map(x=>[x.id,x.points])):pool?.points||{},out={},values=new Map();
+ // Exact card names unify alternative printing IDs, not different cards sharing
+ // an always-treated-as construction name. Conflicting values stay unknown.
+ for(const [raw,p] of Object.entries(source)){const id=Number(raw),c=cards.get(id);if(ids.has(id)&&pointEligible(c)&&Number.isSafeInteger(p)&&p>=0){const key=pointName(c,id),v=values.get(key)||new Set();v.add(p);values.set(key,v);}}
+ for(const id of ids){const c=cards.get(id);if(!pointEligible(c))continue;const v=values.get(pointName(c,id));if(v?.size===1)out[id]=v.values().next().value;else if(!v&&row?.completeClaim===true&&!row.referenceOnly)out[id]=0;}
  return out;
 }
 export const apiFormats={"TCG":"tcg","Genesys":"genesys","GOAT":"goat","Master Duel":"master duel","Duel Links":"duel links"};

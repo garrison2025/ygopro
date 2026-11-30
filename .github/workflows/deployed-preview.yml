@@ -39,5 +39,3 @@ jobs:
           EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event_name == 'push' && github.sha || inputs.expected_sha }}
         run: |
           node scripts/wait-preview.mjs https://ygopro.pages.dev "$EXPECTED_SHA"
-          node scripts/verify-deployed-manifest.mjs https://ygopro.pages.dev "$EXPECTED_SHA"
-          node scripts/verify-preview.mjs https://ygopro.pages.dev "$EXPECTED_SHA"

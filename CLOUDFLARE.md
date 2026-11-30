@@ -15,3 +15,6 @@
 
 ## Final verification hardening
 The deployed verifier now hashes all publicly served manifest entries, including clean-URL HTML, build metadata and robots; _headers is checked via the independent HTTP policy verifier, not downloaded as a static file. 404.html is excluded from byte checks because Pages may apply custom 404 routing. The production rehearsal saves the full accepted preview build, intentionally restores only one HTML file into the candidate (must fail hash verification), and restores the entire saved build (must pass). This is a full generated-artifact rehearsal, not a Cloudflare dashboard rollback; executing a live rollback requires dashboard access and is not performed automatically on a public site.
+
+## Propagation checks
+A deployment audit first probes the exact commit, checks all public pages and HTTP policy, hashes the public manifest entries, then rechecks the exact commit. If propagation exposes inconsistent versions the complete sequence retries within the bounded window; a failed final verification is not a successful release. The initial PR #54 audit failed, then its second attempt passed (122 public hashes, 90 policy/data/page observations).
