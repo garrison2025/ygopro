@@ -14,3 +14,8 @@
 - Cloudflare preview live deployment has not been fetched/verified in this environment.
 
 Do not infer a visual pass from successful unit tests alone.
+
+## Verified baseline (main dfe119c, 2026-11-30)
+- PR #50 exact-head Lighthouse 46348602000 passed all 24 mobile lab samples under existing median and severe regression gates; performance 99–100, accessibility 100, median LCP 0.90–1.37 s.
+- Main 46349045024 static checks passed (119 tests); main 46349045012 browser suite passed; deployment audit 46349044994 confirmed exact main SHA and 124 manifest files at https://ygopro.pages.dev/.
+- This supersedes older pending worker / deployment notes above. Real-device field data and independent live visual comparison are still not certified.
