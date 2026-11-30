@@ -1,4 +1,4 @@
-import {counts} from "./engine.mjs";
+import {counts,constructionGroups} from "./engine.mjs";
 export function mapMasterDuel(vector,rawCards){
  if(!validEffectiveDate(vector?.date)||!vector.regulation||typeof vector.regulation!=="object")throw Error("Invalid vector");
  const lookup=new Map();
@@ -27,7 +27,7 @@ export function digitalCheck(deck,cards,format,pool,today=new Date().toISOString
  if(format==="Duel Links")notices.push("Speed Duel baseline only; account unlocks, Skills and Rush Duel are not evaluated.");
  if(pool?.restrictions&&!restrictions){notices.push("Restriction snapshot is invalid or not yet effective; current restrictions cannot be checked.");return {issues,notices,usage,restrictionsAvailable:false};}
  if(!restrictions){notices.push("No independent restriction list loaded; legality cannot be checked.");return {issues,notices,usage,restrictionsAvailable:false};}
- for(const [id,n] of counts([...deck.main,...deck.extra])){const s=restrictions[id],name=cards.get(id)?.name||"#"+id;if(s==="Forbidden")issues.push(name+": Forbidden.");if(format==="Master Duel"){const cap={Limited:1,"Semi-Limited":2}[s];if(cap&&n>cap)issues.push(name+": "+s+" (max "+cap+").");}else{const cap={"Limited 1":1,"Limited 2":2,"Limited 3":3}[s];if(cap)usage[cap]+=n;}}
+ for(const g of constructionGroups([...deck.main,...deck.extra],cards)){const order=format==="Master Duel"?{Forbidden:0,Limited:1,"Semi-Limited":2}:{Forbidden:0,"Limited 1":1,"Limited 2":2,"Limited 3":3};const found=g.members.map(([id,c])=>({name:c.name,status:restrictions[id]})).filter(x=>Object.hasOwn(order,x.status)).sort((a,b)=>order[a.status]-order[b.status])[0];if(!found)continue;const {name,status:s}=found,n=g.n,cap=order[s];if(s==="Forbidden")issues.push(name+": Forbidden.");else if(format==="Master Duel"){if(n>cap)issues.push(name+": "+s+" (max "+cap+").");}else usage[cap]+=n;}
  if(format==="Duel Links")for(const cap of [1,2,3])if(usage[cap]>cap)issues.push("Shared Limited "+cap+" group: "+usage[cap]+"/"+cap+".");
  notices.push((pool.userProvided?"User-imported":"Bundled community")+" restriction snapshot effective "+pool.effective+". Verify current in-game list; no certification.");
  if(pool.coverage==="partial")notices.push("Partial coverage: "+pool.matched+" / "+pool.sourceRows+" source records matched. "+pool.unmatched.length+" source cards not in the bundled Duel Links pool. Shared counts are lower-bound checks, not a full legality verdict.");else if(pool.unmatched?.length)notices.push(pool.unmatched.length+" unmatched source IDs.");

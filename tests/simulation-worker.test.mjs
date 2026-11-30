@@ -1,0 +1,4 @@
+import test from "node:test";import assert from "node:assert/strict";import {sampleBatch} from "../src/simulation-worker.mjs";import {simulatePrints} from "../src/playtest.mjs";
+const pool=Array.from({length:12},(_,i)=>({id:i+1,code:"T-"+i,rarity:"Rare"})),request={pool,groups:[{label:"Uniform",count:3,rows:pool}],size:3,number:2,seed:42};
+test("worker preserves fixed-seed uniform simulation",()=>{assert.deepEqual(sampleBatch(request),simulatePrints(pool,3,2,42));});
+test("worker mixed batches retain source tags and no-replacement draft consumes physical copies",()=>{const out=sampleBatch({...request,set:"a",mix:{set:"b",pool,size:2,number:1}});assert.deepEqual(out.map(x=>x.length),[3,3,2]);assert.deepEqual(out.map(x=>x[0].set),["a","a","b"]);const draft=sampleBatch({...request,without:true});assert.equal(new Set(draft.flat().map(x=>x.id)).size,6);assert.throws(()=>sampleBatch({...request,without:true,number:5}));});

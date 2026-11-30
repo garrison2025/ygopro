@@ -50,3 +50,27 @@ main#main{max-width:none;margin:0;min-width:0;padding:18px clamp(14px,2.2vw,30px
 
 /* Keep the hero decorative but static; avoid continuous work on low-end devices. */
 .page-home .visual-card.card-front{animation:none}.breadcrumb{font-size:11px;color:var(--muted);margin:0 0 7px}.breadcrumb ol{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:0;margin:0}.breadcrumb li+li:before{content:"/";margin-right:5px;color:var(--muted)}.breadcrumb a{color:var(--accent)}.breadcrumb [aria-current=page]{overflow-wrap:anywhere}
+
+/* A native CSS-only view switch keeps static pages script-free. */
+.theme-switch{display:flex;align-items:center;gap:5px;margin:0;font-size:11px;color:var(--muted);white-space:nowrap;cursor:pointer}.theme-switch input{margin:0;accent-color:var(--accent)}
+:root:has(#light-theme:checked){color-scheme:light;--bg:#f4f7fa;--panel:#ffffff;--line:#c8d4df;--muted:#42566c;--accent:#146b59;--gold:#795323;--text:#17283d}
+:root:has(#light-theme:checked) body{background:var(--bg)}
+:root:has(#light-theme:checked) :is(header,.site-header,.side-rail,.mobile-nav>nav,.quick-stats,.explore-strip,.all-tools,.related-tools,.catalog-details,.task-guide,.static-directory,.workspace-tabs,.move-bar){background:#eef3f7;color:var(--text)}
+:root:has(#light-theme:checked) :is(button,input,select,textarea,.secondary,.format-links a,.tool-link,.feature-tile,.combo-results>div,.starter-block,.deck-chip,.metric,.card,.play-card){background:#f8fafc;color:var(--text);border-color:var(--line)}
+:root:has(#light-theme:checked) :is(.primary,.workspace-tabs button[aria-pressed=true]){background:#146b59;color:#fff}
+:root:has(#light-theme:checked) :is(.status,.rarity-tag){background:#fff3da;color:#66400b}
+:root:has(#light-theme:checked) :is(.card small,.card .card-stat,.metric small,.metric strong,.deck-chip-name b,.starter-list summary,.all-tools summary,.related-tools summary,.catalog-details summary,.library summary,.rarity-summary b){color:var(--muted)}
+:root:has(#light-theme:checked) :is(.hero,.home-intro){background:#eaf4f0;color:var(--text)}
+:root:has(#light-theme:checked) .pack-stage{background:#e4eceb}
+:root:has(#light-theme:checked) .duel-board{background:#d9ebe6}
+:root:has(#light-theme:checked) .play-zone{background:#f0f8f4}
+:root:has(#light-theme:checked) :is(.zone-title,.zone-title span,.zone-empty){color:#254b43;background:transparent}
+:root:has(#light-theme:checked) .rarity-summary span{background:#eef3f7;color:var(--text)}
+:root:has(#light-theme:checked) .tile-icon{color:#a5efcc}
+:root:has(#light-theme:checked) :is(.visual-glyph,.card-front>span){color:#a5efcc}
+:root:has(#light-theme:checked) :is(button:not(:disabled),.feature-tile,.tool-link):hover{background:#e0ebe9;color:#173b32}
+@media(max-width:600px){.theme-switch{gap:3px;font-size:10px}.theme-switch span{display:inline}.site-header{gap:5px}}
+
+@media(max-width:420px){.site-header .header-action{display:none}.site-header .brand{margin-right:auto}.site-header .theme-switch,.site-header .mobile-nav{flex:none}}
+
+.theme-switch{min-height:36px;padding:3px 6px}.theme-switch input{width:24px;height:24px;flex:none;padding:0}.theme-switch:focus-within{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}

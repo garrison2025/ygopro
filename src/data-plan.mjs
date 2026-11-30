@@ -4,7 +4,7 @@ export function dataPlan(kind,scope){
  const directory=["decks","archetypes","formats","sets"].includes(kind);
  const cards=!directory&&kind!=="maker";
  const art=["builder","theme","tester","database","set","pack","draft"].includes(kind);
- const format=kind==="builder"?scope:kind==="theme"?"TCG":kind==="points"?"Genesys":kind==="ban"&&scope==="Master Duel"?"Master Duel":null;
+ const format=kind==="builder"||kind==="tester"?(scope||"TCG"):kind==="theme"?"TCG":kind==="points"?"Genesys":kind==="ban"&&scope==="Master Duel"?"Master Duel":null;
  return {cards,cardPath:cards?(kind==="points"?"/data/point-cards.json":"/data/cards.json"):null,art,ruleArchive:kind==="points"||kind==="ban",format:formatPath(format)?format:null,starters:kind==="decks"||kind==="archetypes",directoryIndex:kind==="archetypes"||kind==="sets"};
 }
 export function dataPaths(kind,scope){const p=dataPlan(kind,scope);return [...(p.cardPath?[p.cardPath]:[]),...(p.format?[formatPath(p.format)]:[]),...(p.starters?["/data/starters.json"]:[]),...(p.ruleArchive?["/data/regional-rules.json"]:[]),...(p.directoryIndex?["/data/directory-index.json"]:[])];}
