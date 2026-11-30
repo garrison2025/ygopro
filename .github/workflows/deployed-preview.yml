@@ -8,6 +8,7 @@ on:
       - 'scripts/verify-deployed-manifest.mjs'
       - 'tests/verify-deployed-manifest.test.mjs'
       - 'scripts/wait-preview.mjs'
+      - 'tests/wait-preview.test.mjs'
       - 'tests/verify-preview.test.mjs'
       - '.github/workflows/deployed-preview.yml'
   workflow_dispatch:
