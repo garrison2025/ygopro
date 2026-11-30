@@ -1,0 +1,11 @@
+# Semi-monthly maintenance
+
+Schedule: day 1 and 16 of every month, 02:31 UTC (10:31 UTC+8). Manual dispatch is available; the first main push touching this workflow also runs the review. GitHub schedules are best-effort, not exact-time guarantees.
+
+The review fetches the factual catalog, five API format pools and dated community restriction vectors. It writes a run summary and downloadable difference artifacts. No change is a no-op. Changes requiring review or failures create one open GitHub issue (later runs append a comment); GitHub email delivery depends on notification settings. No external paid service.
+
+Automatic publication is deliberately limited to validated additive changes from an explicitly approved source. Existing removals, edits, incomplete reports, new Genesys eligibility, points changes, dated rule changes and source conflicts stay for review. To enable additive publication only after source reuse is actually approved, record the source review in release-policy.json and list the exact catalog API URL in maintenance-policy.json approvedAutomaticSources. Pending approval is never bypassed. This does not change preview/production mode or enable indexing/ads.
+
+When a candidate is eligible, the workflow tests the candidate with the existing static, UI and cross-browser checks. It pushes only the two factual data files to main after tests; a non-fast-forward push fails rather than overwrites concurrent work. Cloudflare Pages deploys from main. The workflow verifies the exact deployed preview commit itself (bot pushes may not start other GitHub Actions). If preview verification fails, it attempts a revert only when main still points at the candidate; otherwise reports an exception for manual handling. Actual auto-publication and rollback require the first approved real update and deployment verification; current source review is pending.
+
+Unstructured source gaps: Duel Links skill and independent restriction announcements, AMER official list changes, pack release verification, Master Duel craftability and tournament results still require manual source review. Existing pinned dated data continues to apply on the effective date. No claim of full automatic synchronization of these sources.

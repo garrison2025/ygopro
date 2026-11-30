@@ -1,27 +1,111 @@
-name: Data refresh review
+name: Semi-monthly data maintenance
 on:
   workflow_dispatch:
   schedule:
-    - cron: '31 2 * * 1'
+    - cron: '31 2 1,16 * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/data-refresh-review.yml'
+      - 'scripts/plan-maintenance.mjs'
+      - 'maintenance-policy.json'
 permissions:
-  contents: read
+  contents: write
+  issues: write
+concurrency:
+  group: card-workshop-data-maintenance
+  cancel-in-progress: false
 jobs:
   review:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Review factual catalog
+        id: catalog
+        continue-on-error: true
         run: npm run review:data
       - name: Review format pools and dated rule sources
-        if: always()
+        id: rules
+        continue-on-error: true
         run: npm run review:rules
+      - name: Decide safe update or review
+        id: decision
+        env:
+          CATALOG_OUTCOME: ${{ steps.catalog.outcome }}
+          RULE_OUTCOME: ${{ steps.rules.outcome }}
+        run: |
+          node scripts/plan-maintenance.mjs
+          if [ "$CATALOG_OUTCOME" != success ] || [ "$RULE_OUTCOME" != success ]; then
+            git restore -- data/cards.json data/formats.json
+            node -e 'const fs=require("fs"),p="reports/data-refresh/maintenance.json",r=JSON.parse(fs.readFileSync(p));r.action="review";r.reasons.push("At least one upstream review did not complete successfully");fs.writeFileSync(p,JSON.stringify(r,null,2))'
+          fi
+          action=$(node -p 'require("./reports/data-refresh/maintenance.json").action')
+          echo "action=$action" >> "$GITHUB_OUTPUT"
+          cat reports/data-refresh/maintenance.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Validate candidate before publishing
+        if: steps.decision.outputs.action == 'publish'
+        run: |
+          npm test
+          npm run build
+          node --check src/app.mjs
+          node scripts/check-dist.mjs
+          node scripts/check-catalog.mjs
+          node scripts/check-coverage.mjs
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install chromium firefox webkit --with-deps
+          node scripts/browser-ui.mjs
+          node scripts/browser-compatibility.mjs
+          npm install --no-save --package-lock=false lighthouse@12.8.2 chrome-launcher@1.2.0
+          node scripts/lighthouse-release.mjs
+      - name: Publish validated additive data and verify deployed commit
+        if: steps.decision.outputs.action == 'publish'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_ORIGIN: https://ygopro.pages.dev
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/cards.json data/formats.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: semi-monthly validated card data additions"
+          candidate=$(git rev-parse HEAD)
+          # Ordinary push fails safely if main changed during validation.
+          git push origin HEAD:main
+          if ! node scripts/wait-preview.mjs "$PREVIEW_ORIGIN" "$candidate"; then
+            # Roll back only if no unrelated commits landed after this update.
+            git fetch origin main
+            if [ "$(git rev-parse origin/main)" = "$candidate" ]; then
+              git revert --no-edit "$candidate"
+              git push origin HEAD:main
+              node scripts/wait-preview.mjs "$PREVIEW_ORIGIN" "$(git rev-parse HEAD)" || true
+            fi
+            exit 1
+          fi
+      - name: Alert on changes needing review or failed runs
+        if: always() && (failure() || steps.decision.outputs.action == 'review' || steps.decision.outputs.action == '')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title='Semi-monthly data maintenance: review required'
+          body=$(printf 'Review required. Existing data was not automatically approved.\n\nRun: %s/%s/actions/runs/%s\n\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"; if [ -f reports/data-refresh/maintenance.json ]; then cat reports/data-refresh/maintenance.json; else echo 'Maintenance report unavailable; inspect run logs.'; fi)
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number,title --jq 'map(select(.title == "Semi-monthly data maintenance: review required")) | .[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: factual-catalog-review
+          name: semi-monthly-data-review
           path: reports/data-refresh/
-          if-no-files-found: ignore
+          if-no-files-found: warn
+          retention-days: 30
