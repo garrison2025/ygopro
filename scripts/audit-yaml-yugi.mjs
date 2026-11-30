@@ -8,13 +8,16 @@ import {routes} from "../src/routes.mjs";
 export const sourceCommit="79726100fad83724bdce94fb7688f1a3d4781d57";
 const status=new Set(["Forbidden","Limited","Semi-Limited","Unlimited","Unrestricted"]);
 const str=v=>typeof v==="string"&&v.trim()&&!/[<>]/.test(v)?v.trim():"";
+// Maliss official English names contain literal <P>, <Q> or <C> markers.
+// Keep the marker as text; reject other angle-bracket content and attributes.
+export const cardName=v=>{const plain=str(v);if(plain)return plain;if(typeof v!=="string")return "";const s=v.trim();return /^Maliss <[PQC]> [^<>\r\n]+$/.test(s)?s:"";};
 const stat=v=>Number.isFinite(v)?v:v==="?"?-1:null;
 const key=v=>String(v??"").normalize("NFKC").toLowerCase().replace(/[^a-z0-9]+/g,"");
 const signature=s=>[key(s.code),key(s.rarity)].join(":");
 // Independent factual projection. No existing catalog fields are used as fallback.
 // Multiple series are retained, not collapsed to an invented primary archetype.
 export function projectCard(raw){
- const id=raw?.password,name=str(raw?.name?.en);
+ const id=raw?.password,name=cardName(raw?.name?.en);
  if(!Number.isSafeInteger(id)||id<=0||id>99999999||!name)return null;
  const kind=str(raw.card_type),line=str(raw.monster_type_line).split(/\s*\/\s*/).filter(Boolean);
  if(!["Monster","Spell","Trap","Token"].includes(kind))return null;
@@ -47,7 +50,7 @@ export function compareCatalog(old,rawRows,formats={},rarityGroups={}){
  const prior=normalize(old.cards||old.data||old),map=new Map(),duplicates=new Set(),rejected={missingPassword:0,missingEnglish:0,other:0};
  for(const raw of rawRows){
   if(!Number.isSafeInteger(raw?.password)||raw.password<=0){rejected.missingPassword++;continue;}
-  if(!str(raw?.name?.en)){rejected.missingEnglish++;continue;}
+  if(!cardName(raw?.name?.en)){rejected.missingEnglish++;continue;}
   const row=projectCard(raw);if(!row){rejected.other++;continue;}
   if(map.has(row.id)){duplicates.add(row.id);continue;}map.set(row.id,row);
  }
