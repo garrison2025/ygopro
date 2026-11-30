@@ -87,3 +87,7 @@ main p a,main li a,.task-guide a,.status a{ text-decoration:underline;text-under
 .points-panel #rows{min-block-size:420px}.points-panel #point-add-status{min-block-size:1.5em}.points-panel #rows .deckrow{min-height:36px}@media(max-width:600px){.points-panel #rows{min-block-size:480px}.points-panel #rows .deckrow{min-height:40px}}
 
 .ban-card-link{font-size:12px;min-height:32px;display:inline-flex;align-items:center;text-decoration:underline;white-space:normal}.deckrow:has(.ban-card-link){flex-wrap:wrap;gap:6px 12px}.deckrow .ban-card-link{margin-left:auto}@media(max-width:600px){.deckrow .ban-card-link{min-height:44px}}
+
+#tester-empty[hidden]{display:none!important}
+#tester-empty{margin-block:12px}
+#tester-empty .toolbar{margin-top:8px;align-items:center;flex-wrap:wrap}

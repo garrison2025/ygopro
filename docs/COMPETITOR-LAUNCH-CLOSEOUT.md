@@ -50,3 +50,7 @@ Main ad45111 exact deployment audit 46356810546; static 46356810518; browser 463
 
 ## Outreach status — 2026-11-30
 The project owner and prior project record report that the focused API inquiry was sent to admin@ygoprodeck.com, subject “YGOPRODeck API v7 – cached factual data use on a free ad-supported tool”. Do not send again. No reply or grant has been verified in this change. Public distribution, indexing and advertising remain subject to the existing source-specific release gate.
+
+### Format coverage audit — 2026-11-30
+- Genesys bundled API pool: 14,709 IDs and 14,709 explicit point values (13,936 zero, 773 positive); these raw counts include ineligible card types and are not a certified current legal-pool size. All 750 rows of the pinned 2026-11-28 region-unconfirmed TCG community snapshot agree by ID and value with the API; 23 additional positive API records are not in that reference. The previously captured English official source observation lacked verified effective date, so do not activate it, erase the extra values, or infer missing zero values. The UI exposes actual eligible coverage and unknown entries, including when a local partial list is selected.
+- Duel Links October 8 snapshot: 208 pool-matched records, 61 unique catalog identities outside the format pool, four without local ID (Unsinkable Titanica, Imitation, Synch Realm (Duel Links), Kiteroid). Source names can be linked for review; no invented passcodes or pool membership. The dated list is not a complete current Speed Duel pool.
