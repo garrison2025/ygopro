@@ -1,3 +1,10 @@
+// Cloudflare production main follows the reviewed repository policy. Branch previews never inherit it.
+export function buildReleaseMode(raw,env={}){
+ if(env.CF_PAGES==="1"&&env.CF_PAGES_BRANCH&&env.CF_PAGES_BRANCH!=="main")return "preview";
+ if(env.RELEASE_MODE)return env.RELEASE_MODE;
+ if(env.CF_PAGES==="1"&&env.CF_PAGES_BRANCH==="main")return raw.mode==="production"?"production":"preview";
+ return "preview";
+}
 export function releasePolicy(raw,paths,requestedMode="preview"){
  if(!["preview","production"].includes(requestedMode))throw Error("Unknown release mode");
  if(requestedMode==="preview")return {mode:"preview",origin:null,index:new Set(),contact:null};

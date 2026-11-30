@@ -1,6 +1,6 @@
-import {readFile,stat} from "node:fs/promises";import {routes} from "../src/routes.mjs";import {releasePolicy} from "../src/release.mjs";import assert from "node:assert/strict";import {dataPaths} from "../src/data-plan.mjs";import {workspaceNotice} from "../src/workspace-notice.mjs";
+import {readFile,stat} from "node:fs/promises";import {routes} from "../src/routes.mjs";import {buildReleaseMode,releasePolicy} from "../src/release.mjs";import assert from "node:assert/strict";import {dataPaths} from "../src/data-plan.mjs";import {workspaceNotice} from "../src/workspace-notice.mjs";
 const paths=["/",...routes.map(r=>r.path),"/about/","/privacy/","/sources/","/terms/","/credits/","/contact/","/changelog/"];
-const policy=releasePolicy(JSON.parse(await readFile("release-policy.json","utf8")),paths,process.env.RELEASE_MODE||"preview");
+const rawPolicy=JSON.parse(await readFile("release-policy.json","utf8"));const policy=releasePolicy(rawPolicy,paths,buildReleaseMode(rawPolicy,process.env));
 const titles=new Set(),descriptions=new Set();
 for(const path of paths){const h=await readFile("dist"+path+"index.html","utf8");assert.ok(h.includes('name="robots" content="'+(policy.index.has(path)?"index,follow":"noindex,nofollow")+'"'),path);const title=h.match(/<title>(.*?)<\/title>/)?.[1],description=h.match(/<meta name="description" content="([^"]+)"/)?.[1];assert.ok(title&&description,path);assert.ok(!titles.has(title),"Duplicate title "+path);assert.ok(!descriptions.has(description),"Duplicate description "+path);titles.add(title);descriptions.add(description);assert.equal((h.match(/<h1(?:\s|>)/g)||[]).length,1,path);const r=routes.find(x=>x.path===path);if(r){const guidance=workspaceNotice(r.kind,r.scope);if(guidance){assert.ok(h.includes('id="workspace-guidance"'),path);assert.ok(h.indexOf('id="workspace-guidance"')<h.indexOf('id="app"'),path);}assert.ok(h.includes('id="app"')&&h.includes('data-kind="'+r.kind+'"'),path);assert.ok(h.includes('class="task-answer"')&&h.includes("Example and method")&&h.includes("Limitations and source"),path);}if(policy.origin)assert.ok(h.includes('rel="canonical" href="'+policy.origin+path+'"'),path);else assert.ok(!h.includes('rel="canonical"'),path);
 const preload=[...h.matchAll(/<link rel="preload" as="fetch" crossorigin="anonymous" fetchpriority="low" href="(\/data\/[^"]+)">/g)].map(m=>m[1]);assert.deepEqual(preload,[],"Heavy data must not be preloaded before first paint "+path);for(const p of r?dataPaths(r.kind,r.scope):[])assert.ok((await stat("dist"+p)).isFile(),p);
@@ -47,7 +47,7 @@ console.log("Breadcrumb, executable-script and release schema checks passed for"
 const trustChecks={
  "/terms/":["Terms of Use","Permitted use","Accuracy and availability","No warranty"],
  "/credits/":["Credits &amp; Attributions","YGOPRODeck API documentation","Original work"],
- "/contact/":["Contact &amp; Corrections","GitHub issue tracker",policy.contact?"mailto:"+policy.contact:"Formal production contact is not yet configured"],
+ "/contact/":["Contact &amp; Corrections","use the contact email below",policy.contact?"mailto:"+policy.contact:"Formal production contact is not yet configured"],
  "/changelog/":["Changelog","2026-11-30","Historical formats and release readiness"]
 };
 for(const [path,phrases] of Object.entries(trustChecks)){const h=await readFile("dist"+path+"index.html","utf8");for(const phrase of phrases)assert.ok(h.includes(phrase),path+" missing "+phrase);assert.ok(!h.includes('src="/assets/app.mjs"'),path+" must remain static");}

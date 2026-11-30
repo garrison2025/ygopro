@@ -15,9 +15,11 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
-      - run: npm run build
-      - run: node --check src/app.mjs
-      - run: node scripts/check-dist.mjs
+      - run: |
+          export RELEASE_MODE=$(node -p 'require("./release-policy.json").mode')
+          npm run build
+          node --check src/app.mjs
+          node scripts/check-dist.mjs
       - run: node scripts/check-catalog.mjs && node scripts/check-coverage.mjs
         if: ${{ hashFiles('data/formats.json') != '' }}
       - uses: actions/upload-artifact@v4

@@ -17,3 +17,6 @@ test("production breadcrumbs match visible trail and application facts without r
  assert.equal(structuredData(releasePolicy(raw,paths),app.path,app.title,"A","Card Workshop",app),"");
  const partial=releasePolicy({...raw,approvedIndexPaths:[route.path]},paths,"production");assert.doesNotMatch(structuredData(partial,route.path,route.title,"A","Card Workshop",route),/BreadcrumbList/);
 });
+
+import {buildReleaseMode} from "../src/release.mjs";
+test("Cloudflare main follows reviewed policy without exposing branch previews",()=>{const p={mode:"production"};assert.equal(buildReleaseMode(p,{CF_PAGES:"1",CF_PAGES_BRANCH:"main"}),"production");assert.equal(buildReleaseMode(p,{CF_PAGES:"1",CF_PAGES_BRANCH:"feature",RELEASE_MODE:"production"}),"preview");assert.equal(buildReleaseMode(p,{}),"preview");assert.equal(buildReleaseMode(p,{RELEASE_MODE:"production"}),"production");});
