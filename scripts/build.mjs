@@ -3,6 +3,7 @@ import {routes} from "../src/routes.mjs";
 import {header,rail,home,pageHeading} from "../src/shell.mjs";
 import {generateStarters} from "../src/starters.mjs";
 import {catalogDirectory} from "../src/catalog.mjs";
+import {sourceFacts,seoDescription} from "../src/geo-content.mjs";
 import {pageContent,contentHTML,staticDirectory} from "../src/page-content.mjs";
 import {buildReleaseMode,releasePolicy,seoHead,sitemap,structuredData,breadcrumbHTML} from "../src/release.mjs";
 import {formatPath,dataPaths} from "../src/data-plan.mjs";
@@ -63,7 +64,7 @@ console.log("Practice deck coverage",starters.filter(x=>x.ready).length+"/"+star
 if(snapshot.cards.length&&formatSnapshot.formats?.TCG&&starters.some(x=>!x.ready))throw Error("Practice deck generation incomplete");
 const stats={formats:Object.keys(formatSnapshot.formats||{}).length,cards:snapshot.cards.length,sets:new Set(snapshot.cards.flatMap(c=>c.sets.map(s=>s.name))).size};
 const links=rs=>rs.map(r=>'<a class="tool-link" href="'+e(r.path)+'">'+e(r.title)+'</a>').join("");
-const context={cards:snapshot.cards,byId:new Map(snapshot.cards.map(c=>[c.id,c])),starters,directoryIndex};
+const context={cards:snapshot.cards,byId:new Map(snapshot.cards.map(c=>[c.id,c])),starters,directoryIndex,formats:formatSnapshot.formats,regional:regional.snapshots||[]};
 
 const contactLink=policy.contact?'<!--email_off--><a href="mailto:'+e(policy.contact)+'">'+e(policy.contact)+'</a><!--/email_off-->':"";
 const contactHTML=policy.contact?'<p>Contact: '+contactLink+'</p>':'<p>Public contact details will be provided with the formal release.</p>';
@@ -82,11 +83,13 @@ function body(r){
 }
 for(const r of pages){
  const dir=out+r.path;await mkdir(dir,{recursive:true});
- const title=(meta.get(r.path)?.title||r.title+" | {Brand}").replace("{Brand}",brand);
- const description=pageContent(r,context)?.[0]||({"/":"Duel Card Tools: build, test and explore Yu-Gi-Oh! decks with independent browser-based tools.","/about/":"About the independent Duel Card Tools fan toolkit and its limitations.","/privacy/":"How Duel Card Tools handles local decks, collections and imported files.","/sources/":"Duel Card Tools data sources, historical restriction snapshots and artwork limitations."})[r.path]||r.title;
+ const title=(r.path==="/"? "Yu-Gi-Oh! Deck Builder, Card Database & Free Duel Tools | {Brand}":meta.get(r.path)?.title||r.title+" | {Brand}").replace("{Brand}",brand);
+ const baseDescription=pageContent(r,context)?.[0]||({"/":"Free Yu-Gi-Oh! deck builder, opening hand tester, card database, pack simulator and format tools. Build, test and collect locally in your browser.","/about/":"About the independent Duel Card Tools fan toolkit and its limitations.","/privacy/":"How Duel Card Tools handles local decks, collections and imported files.","/sources/":"Duel Card Tools data sources, historical restriction snapshots and artwork limitations."})[r.path]||r.title;
  // Keep first paint independent of large catalog transfers. Route data fetches start in the workspace after paint.
  const preloads="";
- const head=seoHead(policy,r.path,title,description)+structuredData(policy,r.path,title,description,brand,r)+preloads;
+ const description=seoDescription(r,baseDescription);
+ const citations=routes.includes(r)?sourceFacts(r,context).sources.map(s=>s.url):[];
+ const head=seoHead(policy,r.path,title,description)+structuredData(policy,r.path,title,description,brand,r,citations)+preloads;
  await writeFile(dir+"index.html",'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+'<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/style.css">'+head+(policy.origin?'<meta property="og:image" content="'+e(policy.origin)+'/assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Duel Card Tools original toolkit identity">':"")+'</head><body class="page-'+e(r.kind)+'"><a class="skip" href="#main">Skip to content</a>'+header(r.path)+'<div class="site-shell">'+rail(r.path)+'<main id="main">'+breadcrumbHTML(r)+body(r)+'<footer><span>Independent '+(policy.mode==="preview"?"development preview":"fan toolkit")+' · No affiliation</span><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/credits/">Credits</a><a href="/sources/">Sources</a><a href="/contact/">Contact</a><a href="/changelog/">Changelog</a></footer></main></div>'+ (routes.includes(r)?'<script type="module" src="/assets/app.mjs"></script>':'')+'</body></html>');
 }
 const xml=sitemap(policy);if(xml)await writeFile(out+"/sitemap.xml",xml);

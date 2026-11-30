@@ -40,7 +40,7 @@
     "h1": "Yu-Gi-Oh! Pack Simulator",
     "description": "Open virtual Yu-Gi-Oh! card packs for free. Choose a set, simulate draws and inspect your results with clearly labeled probability assumptions.",
     "canonical": "/pack-simulator/",
-    "internal_links": "/deck-builder/; /card-database/; /formats/",
+    "internal_links": "/card-sets/; /draft-simulator/; /card-database/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P0",
     "seo_priority": "P0"
@@ -63,7 +63,7 @@
     "h1": "Yu-Gi-Oh! Deck Tester & Opening Hand Simulator",
     "description": "Test your Yu-Gi-Oh! deck, draw sample opening hands and calculate the chance of drawing key cards without installing an app.",
     "canonical": "/deck-tester/",
-    "internal_links": "/deck-builder/; /card-database/; /formats/",
+    "internal_links": "/deck-builder/; /decks/; /formats/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P0",
     "seo_priority": "P0"
@@ -86,7 +86,7 @@
     "h1": "Yu-Gi-Oh! Genesys Deck Builder",
     "description": "Build a Genesys deck with point totals, card restrictions and a configurable event point cap. Check your list before exporting it.",
     "canonical": "/genesys-deck-builder/",
-    "internal_links": "/deck-builder/; /card-database/; /formats/",
+    "internal_links": "/genesys-points-list/; /formats/; /deck-tester/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P0",
     "seo_priority": "P0"
@@ -109,7 +109,7 @@
     "h1": "Yu-Gi-Oh! Genesys Points List",
     "description": "Search Yu-Gi-Oh! Genesys card points, check the effective rules version and open cards in the Genesys deck builder.",
     "canonical": "/genesys-points-list/",
-    "internal_links": "/deck-builder/; /card-database/; /formats/",
+    "internal_links": "/genesys-deck-builder/; /formats/; /card-database/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P0",
     "seo_priority": "P0"
@@ -132,7 +132,7 @@
     "h1": "Yu-Gi-Oh! TCG Banlist",
     "description": "Browse the Yu-Gi-Oh! TCG Forbidden and Limited List by effective date and check card restrictions before building a deck.",
     "canonical": "/banlist/",
-    "internal_links": "/deck-builder/; /card-database/; /formats/",
+    "internal_links": "/deck-builder/; /ocg-banlist/; /banlist-maker/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P0",
     "seo_priority": "P0"
@@ -155,7 +155,7 @@
     "h1": "Master Duel Deck Builder",
     "description": "Build and test a deck for Master Duel using a format-specific card pool and clearly labeled legality checks.",
     "canonical": "/master-duel-deck-builder/",
-    "internal_links": "/deck-builder/; /card-database/; /formats/",
+    "internal_links": "/master-duel-banlist/; /deck-tester/; /formats/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P0",
     "seo_priority": "P1"
@@ -178,7 +178,7 @@
     "h1": "Master Duel Banlist",
     "description": "Check Master Duel forbidden, limited and semi-limited cards with versioned lists and links to the relevant deck builder.",
     "canonical": "/master-duel-banlist/",
-    "internal_links": "/deck-builder/; /card-database/; /formats/",
+    "internal_links": "/master-duel-deck-builder/; /formats/; /banlist/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P0",
     "seo_priority": "P0"
@@ -201,7 +201,7 @@
     "h1": "GOAT Format Deck Builder",
     "description": "Build a GOAT Format deck using the documented historical card pool and restrictions. Save or export your list locally.",
     "canonical": "/goat-deck-builder/",
-    "internal_links": "/deck-builder/; /card-database/; /formats/",
+    "internal_links": "/edison-format/; /deck-tester/; /formats/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P1",
     "seo_priority": "P1"
@@ -224,7 +224,7 @@
     "h1": "Edison Format Deck Builder & Banlist",
     "description": "Explore the Edison Format banlist and historical card pool, then build and export a deck using the selected rules version.",
     "canonical": "/edison-format/",
-    "internal_links": "/deck-builder/; /card-database/; /formats/",
+    "internal_links": "/goat-deck-builder/; /deck-tester/; /formats/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P1",
     "seo_priority": "P1"
@@ -247,7 +247,7 @@
     "h1": "Duel Links Deck Builder",
     "description": "Plan a Duel Links deck with format-specific card limits and a local editor. See which rule and skill checks are supported.",
     "canonical": "/duel-links-deck-builder/",
-    "internal_links": "/deck-builder/; /card-database/; /formats/",
+    "internal_links": "/formats/; /deck-tester/; /card-database/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P1",
     "seo_priority": "P1"
@@ -270,7 +270,7 @@
     "h1": "Yu-Gi-Oh! OCG Banlist",
     "description": "Browse the Yu-Gi-Oh! OCG banlist by region and effective date, and compare the available restriction changes.",
     "canonical": "/ocg-banlist/",
-    "internal_links": "/deck-builder/; /card-database/; /formats/",
+    "internal_links": "/banlist/; /formats/; /card-database/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P1",
     "seo_priority": "P1"
@@ -293,7 +293,7 @@
     "h1": "Yu-Gi-Oh! Fan Card Maker",
     "description": "Design an original fan-made card with your own artwork, text and stats. Preview and download a clearly marked custom card locally.",
     "canonical": "/card-maker/",
-    "internal_links": "/deck-builder/; /card-database/; /formats/",
+    "internal_links": "/card-database/; /deck-builder/; /formats/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P0",
     "seo_priority": "P0"
@@ -316,7 +316,7 @@
     "h1": "Yu-Gi-Oh! Banlist Maker",
     "description": "Create a custom Yu-Gi-Oh! banlist, set card copy limits and export your own rules for local deck validation.",
     "canonical": "/banlist-maker/",
-    "internal_links": "/deck-builder/; /card-database/; /formats/",
+    "internal_links": "/banlist/; /deck-builder/; /formats/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P1",
     "seo_priority": "P1"
@@ -339,7 +339,7 @@
     "h1": "Yu-Gi-Oh! Draft Simulator",
     "description": "Practice drafting virtual cards, make picks from a selected pool and transfer the resulting deck to the local editor.",
     "canonical": "/draft-simulator/",
-    "internal_links": "/deck-builder/; /card-database/; /formats/",
+    "internal_links": "/pack-simulator/; /deck-builder/; /card-sets/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P1",
     "seo_priority": "P1"
@@ -362,7 +362,7 @@
     "h1": "Yu-Gi-Oh! Card Database",
     "description": "Search Yu-Gi-Oh! cards by name, type, attribute and stats. Inspect card information and add matching cards to a deck.",
     "canonical": "/card-database/",
-    "internal_links": "/deck-tester/; /banlist/; /decks/",
+    "internal_links": "/archetypes/; /card-sets/; /deck-builder/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P0",
     "seo_priority": "长期"
@@ -385,7 +385,7 @@
     "h1": "Yu-Gi-Oh! Formats",
     "description": "Compare Yu-Gi-Oh! formats, card pools and deck-building restrictions, then choose the right tool for your format.",
     "canonical": "/formats/",
-    "internal_links": "/deck-tester/; /banlist/; /decks/",
+    "internal_links": "/banlist/; /genesys-points-list/; /master-duel-banlist/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P1",
     "seo_priority": "P1"
@@ -408,7 +408,7 @@
     "h1": "Yu-Gi-Oh! Archetypes",
     "description": "Explore Yu-Gi-Oh! archetypes, related cards and reviewed deck templates. Filter cards and open them in the deck builder.",
     "canonical": "/archetypes/",
-    "internal_links": "/deck-builder/; /card-database/; /formats/",
+    "internal_links": "/decks/; /card-database/; /deck-builder/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P1",
     "seo_priority": "P1"
@@ -431,7 +431,7 @@
     "h1": "Yu-Gi-Oh! Deck Lists & Templates",
     "description": "Browse reviewed Yu-Gi-Oh! deck templates by archetype and format. Load a list into the editor and customize it yourself.",
     "canonical": "/decks/",
-    "internal_links": "/deck-builder/; /card-database/; /formats/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P1",
     "seo_priority": "P1"
@@ -454,7 +454,7 @@
     "h1": "Yu-Gi-Oh! Card Sets",
     "description": "Browse Yu-Gi-Oh! card sets, release information and available card pools, with links to the pack simulator.",
     "canonical": "/card-sets/",
-    "internal_links": "/deck-builder/; /card-database/; /formats/",
+    "internal_links": "/pack-simulator/; /card-database/; /draft-simulator/",
     "index_gate": "功能、真实数据、来源及许可、SEO和E2E通过",
     "priority": "P1",
     "seo_priority": "P1"
@@ -822,7 +822,7 @@
     "h1": "Ancient Gear Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Ancient Gear deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/ancient-gear/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -845,7 +845,7 @@
     "h1": "Artmage Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Artmage deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/artmage/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -868,7 +868,7 @@
     "h1": "Blue-Eyes Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Blue-Eyes deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/blue-eyes/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -891,7 +891,7 @@
     "h1": "Branded Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Branded deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/branded/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -914,7 +914,7 @@
     "h1": "Buster Blader Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Buster Blader deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/buster-blader/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -937,7 +937,7 @@
     "h1": "Chaos Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Chaos deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/chaos/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -960,7 +960,7 @@
     "h1": "Crystal Beast Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Crystal Beast deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/crystal-beast/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -983,7 +983,7 @@
     "h1": "Cyber Dragon Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Cyber Dragon deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/cyber-dragon/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1006,7 +1006,7 @@
     "h1": "D/D/D Deck Guide & Editable Deck List",
     "description": "Explore a reviewed D/D/D deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/d-d-d/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1029,7 +1029,7 @@
     "h1": "Dark Magician Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Dark Magician deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/dark-magician/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1052,7 +1052,7 @@
     "h1": "Darklord Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Darklord deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/darklord/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1075,7 +1075,7 @@
     "h1": "DoomZ Deck Guide & Editable Deck List",
     "description": "Explore a reviewed DoomZ deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/doomz/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1098,7 +1098,7 @@
     "h1": "Dracotail Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Dracotail deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/dracotail/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1121,7 +1121,7 @@
     "h1": "Dragonmaid Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Dragonmaid deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/dragonmaid/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1144,7 +1144,7 @@
     "h1": "Enneacraft Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Enneacraft deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/enneacraft/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1167,7 +1167,7 @@
     "h1": "Exodia Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Exodia deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/exodia/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1190,7 +1190,7 @@
     "h1": "Exosister Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Exosister deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/exosister/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1213,7 +1213,7 @@
     "h1": "Gagaga Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Gagaga deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/gagaga/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1236,7 +1236,7 @@
     "h1": "Gladiator Beast Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Gladiator Beast deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/gladiator-beast/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1259,7 +1259,7 @@
     "h1": "Hecahands Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Hecahands deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/hecahands/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1282,7 +1282,7 @@
     "h1": "HERO Deck Guide & Editable Deck List",
     "description": "Explore a reviewed HERO deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/hero/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1305,7 +1305,7 @@
     "h1": "Infernity Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Infernity deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/infernity/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1328,7 +1328,7 @@
     "h1": "Kewl Tune Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Kewl Tune deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/kewl-tune/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1351,7 +1351,7 @@
     "h1": "Lightsworn Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Lightsworn deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/lightsworn/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1374,7 +1374,7 @@
     "h1": "Lunalight Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Lunalight deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/lunalight/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1397,7 +1397,7 @@
     "h1": "Magnet Warrior Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Magnet Warrior deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/magnet-warrior/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1420,7 +1420,7 @@
     "h1": "Mitsurugi Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Mitsurugi deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/mitsurugi/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1443,7 +1443,7 @@
     "h1": "Predaplant Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Predaplant deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/predaplant/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1466,7 +1466,7 @@
     "h1": "Purrely Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Purrely deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/purrely/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1489,7 +1489,7 @@
     "h1": "Radiant Typhoon Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Radiant Typhoon deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/radiant-typhoon/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1512,7 +1512,7 @@
     "h1": "Raidraptor Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Raidraptor deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/raidraptor/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1535,7 +1535,7 @@
     "h1": "Shining Sarcophagus Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Shining Sarcophagus deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/shining-sarcophagus/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1558,7 +1558,7 @@
     "h1": "Six Samurai Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Six Samurai deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/six-samurai/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1581,7 +1581,7 @@
     "h1": "Sky Striker Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Sky Striker deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/sky-striker/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1604,7 +1604,7 @@
     "h1": "Toon Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Toon deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/toon/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1627,7 +1627,7 @@
     "h1": "Traptrix Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Traptrix deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/traptrix/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1650,7 +1650,7 @@
     "h1": "Witchcrafter Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Witchcrafter deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/witchcrafter/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1673,7 +1673,7 @@
     "h1": "Yubel Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Yubel deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/yubel/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1696,7 +1696,7 @@
     "h1": "Yummy Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Yummy deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/yummy/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"
@@ -1719,7 +1719,7 @@
     "h1": "Zombie Deck Guide & Editable Deck List",
     "description": "Explore a reviewed Zombie deck list, check the selected format and load the template into the deck builder.",
     "canonical": "/decks/zombie/",
-    "internal_links": "/deck-builder/; /deck-tester/; /archetypes/; /decks/",
+    "internal_links": "/decks/; /deck-builder/; /deck-tester/; /banlist/",
     "index_gate": "真实版本、来源许可、完整可操作内容与自动测试通过；否则预览noindex且不进sitemap",
     "priority": "P1",
     "seo_priority": "P1"

@@ -34,9 +34,11 @@ export function breadcrumbHTML(route){
  return '<nav class="breadcrumb" aria-label="Breadcrumb"><ol>'+trail.map((x,i)=>'<li>'+(i===trail.length-1?'<span aria-current="page">'+e(x.name)+'</span>':'<a href="'+e(x.path)+'">'+e(x.name)+'</a>')+'</li>').join("")+'</ol></nav>';
 }
 // Only describe visible pages. No fabricated author, ratings, or review claims.
-export function structuredData(policy,path,title,description,brand="Duel Card Tools",route=null){
+export function structuredData(policy,path,title,description,brand="Duel Card Tools",route=null,citations=[]){
  if(!policy.origin||!policy.index.has(path))return "";
  const url=policy.origin+path,graph=[{"@type":"WebPage","@id":url+"#page",url,name:title,description,inLanguage:"en",isPartOf:{"@id":policy.origin+"/#website"}}];
+ if(citations.length)graph[0].citation=[...new Set(citations.filter(x=>typeof x==="string"&&x.startsWith("https://")))];
+ graph[0].isAccessibleForFree=true;
  graph.push({"@type":"WebSite","@id":policy.origin+"/#website",url:policy.origin+"/",name:brand,inLanguage:"en"});
  const trail=breadcrumbTrail(route);if(trail.length&&route.path===path&&trail.every(x=>policy.index.has(x.path))){const id=url+"#breadcrumb";graph[0].breadcrumb={"@id":id};graph.push({"@type":"BreadcrumbList","@id":id,itemListElement:trail.map((x,i)=>({"@type":"ListItem",position:i+1,name:x.name,item:policy.origin+x.path}))});}
  if(route?.path===path&&["builder","tester","pack","draft","maker","banmaker","database","points","ban"].includes(route.kind)){const id=url+"#app";graph[0].mainEntity={"@id":id};graph.push({"@type":"WebApplication","@id":id,name:route.title,url,description,applicationCategory:"GameApplication",operatingSystem:"Any",browserRequirements:"Requires JavaScript",isAccessibleForFree:true,offers:{"@type":"Offer",price:0,priceCurrency:"USD"},inLanguage:"en"});}
