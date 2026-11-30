@@ -1,8 +1,12 @@
-name: Semi-monthly data maintenance
+name: Monthly data maintenance
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/data-refresh-review.yml'
   schedule:
-    - cron: '31 2 1,16 * *'
+    - cron: '31 2 1 * *'
 permissions:
   contents: write
   issues: write
@@ -87,7 +91,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/cards.json data/formats.json data/regional-rules.json data/master-duel.json data/master-duel-rarity.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "chore: semi-monthly validated card data additions"
+          git commit -m "chore: monthly validated card data additions"
           candidate=$(git rev-parse HEAD)
           # Ordinary push fails safely if main changed during validation.
           git push origin HEAD:main
@@ -120,6 +124,9 @@ jobs:
           fi
       - name: Save dated maintenance heartbeat and fingerprints
         if: always()
+        env:
+          MAINTENANCE_JOB_STATUS: ${{ job.status }}
+          MAINTENANCE_DECISION: ${{ steps.decision.outputs.action }}
         run: |
           set -euo pipefail
           tmp=$(mktemp -d)
@@ -140,15 +147,15 @@ jobs:
           fi
           if [ -f reports/data-refresh/source-baseline.json ]; then cp reports/data-refresh/source-baseline.json "$tmp/status/"; fi
           if [ -f reports/data-refresh/maintenance.json ]; then cp reports/data-refresh/maintenance.json "$tmp/status/"; fi
-          printf '{"runId":"%s","checkedAt":"%s","main":"%s"}\n' "$GITHUB_RUN_ID" "$(date -u +%FT%TZ)" "$(git rev-parse HEAD)" > "$tmp/status/heartbeat.json"
+          printf '{"runId":"%s","checkedAt":"%s","main":"%s","status":"%s","decision":"%s"}\n' "$GITHUB_RUN_ID" "$(date -u +%FT%TZ)" "$(git rev-parse HEAD)" "$MAINTENANCE_JOB_STATUS" "${MAINTENANCE_DECISION:-unavailable}" > "$tmp/status/heartbeat.json"
           git -C "$tmp/status" add heartbeat.json
           for file in source-baseline.json maintenance.json; do if [ -f "$tmp/status/$file" ]; then git -C "$tmp/status" add "$file"; fi; done
-          git -C "$tmp/status" commit -qm "Record semi-monthly maintenance heartbeat $GITHUB_RUN_ID"
+          git -C "$tmp/status" commit -qm "Record monthly maintenance heartbeat $GITHUB_RUN_ID"
           git -C "$tmp/status" push origin HEAD:maintenance-status
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: semi-monthly-data-review
+          name: monthly-data-review
           path: reports/data-refresh/
           if-no-files-found: warn
           retention-days: 30
