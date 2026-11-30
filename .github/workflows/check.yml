@@ -20,3 +20,8 @@ jobs:
       - run: node scripts/check-dist.mjs
       - run: node scripts/check-catalog.mjs && node scripts/check-coverage.mjs
         if: ${{ hashFiles('data/formats.json') != '' }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && hashFiles('reports/catalog-coverage.json') != '' }}
+        with:
+          name: catalog-coverage
+          path: reports/catalog-coverage.json

@@ -74,3 +74,8 @@ main#main{max-width:none;margin:0;min-width:0;padding:18px clamp(14px,2.2vw,30px
 @media(max-width:420px){.site-header .header-action{display:none}.site-header .brand{margin-right:auto}.site-header .theme-switch,.site-header .mobile-nav{flex:none}}
 
 .theme-switch{min-height:36px;padding:3px 6px}.theme-switch input{width:24px;height:24px;flex:none;padding:0}.theme-switch:focus-within{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* Inline links must be identifiable without relying on color alone. */
+main p a,main li a,.task-guide a,.status a{ text-decoration:underline;text-underline-offset:.18em; }
+#point-affordable,#point-changed{ width:24px;height:24px;min-width:24px;min-height:24px;vertical-align:middle;margin:4px 6px 4px 0; }
+.points-panel label:has(#point-affordable),.points-panel label:has(#point-changed){min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;}

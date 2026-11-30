@@ -41,7 +41,7 @@ Do not enable production indexing until the real custom domain, public contact e
 
 ## Data snapshot notes
 
-The dated 2026-11-29 snapshot previously imported 14,709 card records, 1,035 set labels and 675 archetype labels. Those are API-derived counts, not a claim of complete official coverage or commercial redistribution rights. The Edison, Master Duel, Duel Links and Genesys data sources, effective dates and gaps are recorded in `research/release-evidence.md`.
+The dated 2026-11-29 snapshot recorded 14,727 card records, 1,036 set labels and 675 archetype labels in the latest verified main build. Run `node scripts/check-coverage.mjs` for current exact counts and product-size discrepancies; CI publishes the generated report. Those are API-derived counts, not a claim of complete official coverage or commercial redistribution rights. The Edison, Master Duel, Duel Links and Genesys data sources, effective dates and gaps are recorded in `research/release-evidence.md`.
 
 ## Release evidence
 
