@@ -18,7 +18,7 @@
     "hash": "dc314e1a128ca572434f1f2c2872a5a2048339be319b13bdf511e98caca9c890"
   },
   "skill:precious-dark": {
-    "hash": "e4f626f99858356bf85c11378a77e639c6a268c7d40b07a54e55396a29472752"
+    "hash": "f13f8e0abe95ac97c0bdefff3cb9c6d8c258359d919a197d2348ebb4ce58ea4e"
   },
   "skill:precious-light": {
     "hash": "3fd4dddaa466ce7b36744c2a8f15eb6d0b86bdfbb37d5b3d2fe4960ec403dd0d"
@@ -30,7 +30,7 @@
     "hash": "1d66dde4203f51652bd25f90878bdc22af71fe41af0417dad68a4e0c295a700a"
   },
   "skill:starlight-drive": {
-    "hash": "85e35ad6300e238dfb7f1d203e492ad4b43506b2a2791ffb3b3d01e36fa2cf54"
+    "hash": "489dbaa43202ee8ec99f6e4dda9046da19464ec4eb8e319087f163bb05ddfca8"
   },
   "skill:stardust-acceleration": {
     "hash": "989df38dd94c636f6cc3fc2fbd415c1369543ff598a039e36bc687b6451cef7f"
@@ -62,5 +62,14 @@
   "api-sets": {
     "hash": "e09c5069c6ad263c3fc3f7ddff040edb1f0c49c4ce07253ee3def32661693cf7",
     "count": 1039
+  },
+  "konami-tcg-terms": {
+    "hash": "91701ba060de2a046b654148b2766b2886f31becf3f5a781f17e5abf805e79bd"
+  },
+  "dl-terms": {
+    "hash": "5a6073f98ffae94daee84ac0785fc30fc78a69fd8a7e6f957beaf7d713dfa087"
+  },
+  "md-terms": {
+    "hash": "5a6073f98ffae94daee84ac0785fc30fc78a69fd8a7e6f957beaf7d713dfa087"
   }
 }
