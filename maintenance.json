@@ -1,7 +1,8 @@
 {
   "action": "review",
   "reasons": [
-    "Dated rule changes need source and region review"
+    "Dated rule changes need source and region review",
+    "Source rights page changed, failed or is unavailable"
   ],
   "changes": {
     "catalog": {
@@ -12,41 +13,6 @@
     "pools": [],
     "regional": [
       {
-        "format": "TCG",
-        "region": "EMEA+OC",
-        "effective": "2026-10-19",
-        "state": "effective",
-        "changes": 0
-      },
-      {
-        "format": "OCG",
-        "region": "JP",
-        "effective": "2026-10-01",
-        "state": "effective",
-        "changes": 0
-      },
-      {
-        "format": "OCG",
-        "region": "AE",
-        "effective": "2026-10-01",
-        "state": "effective",
-        "changes": 0
-      },
-      {
-        "format": "OCG",
-        "region": "CN",
-        "effective": "2026-07-01",
-        "state": "effective",
-        "changes": 0
-      },
-      {
-        "format": "Master Duel",
-        "region": "GLOBAL",
-        "effective": "2026-11-24",
-        "state": "effective",
-        "changes": 0
-      },
-      {
         "format": "Master Duel",
         "region": "GLOBAL",
         "effective": "2026-12-04",
@@ -56,14 +22,7 @@
       {
         "format": "Genesys",
         "region": "TCG source (region unconfirmed)",
-        "effective": "2026-11-29",
-        "state": "effective",
-        "changes": 0
-      },
-      {
-        "format": "Genesys",
-        "region": "JP",
-        "effective": "2026-10-01",
+        "effective": "2026-11-30",
         "state": "effective",
         "changes": 0
       },
