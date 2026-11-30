@@ -258,3 +258,11 @@ export function resolveProductRecipe(record,cards){
  if(record.expected[0]+record.expected[1]+record.token!==55)errors.push("Base product count mismatch");
  return {...record,ready:!errors.length,deck,errors};
 }
+
+// Published package formats, not a release-specific printing inventory. The catalog lacks edition tags.
+export const retroPackEditions=Object.freeze([
+ {id:"2025",label:"2025 re-release",date:"2025-08-29",packs:4,size:9,baseCards:101,source:"https://www.yugioh-card.com/en/products/rp02_2025/",note:"Foil frequency is twice the original release; absolute odds and edition-tagged inventory are not available."},
+ {id:"2009",label:"2009 original",date:"2009-08-04",packs:3,baseCards:100,source:"https://www.yugioh-card.com/en/products/past_products/rp02/",note:"Box included a separate regional variant: Green Baboon in North America; Gorz in Europe, Latin America and Oceania. Reference only; the catalog does not identify each original printing."}
+]);
+export function printingLanguage(code){const m=String(code||"").match(/-([A-Z]{2})\d{2,4}$/i);return m?m[1].toUpperCase():"";}
+export function filterPrintLanguage(rows,language=""){return language?rows.filter(x=>printingLanguage(x.code)===language):rows;}
