@@ -5,7 +5,7 @@ import {routes} from "../src/routes.mjs";
 import {header,rail,home,pageHeading} from "../src/shell.mjs";
 import {generateStarters} from "../src/starters.mjs";
 import {catalogDirectory} from "../src/catalog.mjs";
-import {sourceFacts,seoDescription} from "../src/geo-content.mjs";
+import {sourceFacts,seoDescription,seoTitle} from "../src/geo-content.mjs";
 import {pageContent,contentHTML,staticDirectory} from "../src/page-content.mjs";
 import {buildReleaseMode,releasePolicy,seoHead,sitemap,structuredData,breadcrumbHTML} from "../src/release.mjs";
 import {formatPath,dataPaths} from "../src/data-plan.mjs";
@@ -98,11 +98,12 @@ function body(r){
 }
 for(const r of pages){
  const dir=out+r.path;await mkdir(dir,{recursive:true});
- const title=(r.path==="/"? "Yu-Gi-Oh! Deck Builder, Card Database & Free Duel Tools | {Brand}":meta.get(r.path)?.title||r.title+" | {Brand}").replace("{Brand}",brand);
+ const baseTitle=(r.path==="/"? "Yu-Gi-Oh! Deck Builder, Card Database & Free Duel Tools | {Brand}":meta.get(r.path)?.title||r.title+" | {Brand}").replace("{Brand}",brand);
+ const title=seoTitle(r,baseTitle,context,meta.get(r.path)?.primary);
  const baseDescription=pageContent(r,context)?.[0]||({"/":"Free Yu-Gi-Oh! deck builder, opening hand tester, card database, pack simulator and format tools. Build, test and collect locally in your browser.","/about/":"About the independent Duel Card Tools fan toolkit and its limitations.","/privacy/":"How Duel Card Tools handles local decks, collections and imported files.","/sources/":"Duel Card Tools data sources, historical restriction snapshots and artwork limitations."})[r.path]||r.title;
  // Keep first paint independent of large catalog transfers. Route data fetches start in the workspace after paint.
  const preloads="";
- const description=seoDescription(r,baseDescription);
+ const description=seoDescription(r,baseDescription,context);
  const citations=routes.includes(r)?sourceFacts(r,context).sources.map(s=>s.url):[];
  const head=seoHead(policy,r.path,title,description)+structuredData(policy,r.path,title,description,brand,r,citations)+preloads;
  await writeFile(dir+"index.html",'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+'<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="'+stylesheetPath+'">'+head+(policy.origin?'<meta property="og:image" content="'+e(policy.origin)+'/assets/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Duel Card Tools original toolkit identity">':"")+'</head><body class="page-'+e(r.kind)+'"><a class="skip" href="#main">Skip to content</a>'+header(r.path)+'<div class="site-shell">'+rail(r.path)+'<main id="main">'+breadcrumbHTML(r)+body(r)+'<footer><span>Independent '+(policy.mode==="preview"?"development preview":"fan toolkit")+' · No affiliation</span><a href="/about/">About</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/credits/">Credits</a><a href="/sources/">Sources</a><a href="/contact/">Contact</a><a href="/changelog/">Changelog</a></footer></main></div>'+ (routes.includes(r)?'<script type="module" src="/assets/app.mjs"></script>':'')+'</body></html>');
