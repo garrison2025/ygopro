@@ -5,6 +5,8 @@ on:
     paths:
       - 'scripts/audit-yaml-yugi.mjs'
       - 'tests/audit-yaml-yugi.test.mjs'
+      - 'scripts/reconcile-yaml-yugi.mjs'
+      - 'tests/reconcile-yaml-yugi.test.mjs'
       - '.github/workflows/yaml-yugi-source-audit.yml'
 permissions:
   contents: read
@@ -19,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/audit-yaml-yugi.test.mjs
+      - run: node --test tests/audit-yaml-yugi.test.mjs tests/reconcile-yaml-yugi.test.mjs
       - uses: actions/checkout@v4
         with:
           repository: DawnbrandBots/yaml-yugi
@@ -32,8 +34,11 @@ jobs:
       - run: |
           test "$(git -C upstream-yaml-yugi rev-parse HEAD)" = "79726100fad83724bdce94fb7688f1a3d4781d57"
           node scripts/audit-yaml-yugi.mjs upstream-yaml-yugi
+          node scripts/reconcile-yaml-yugi.mjs upstream-yaml-yugi
       - uses: actions/upload-artifact@v4
         with:
           name: yaml-yugi-coverage
-          path: reports/yaml-yugi-coverage.json
+          path: |
+            reports/yaml-yugi-coverage.json
+            reports/yaml-yugi-reconciliation.json
           retention-days: 14
