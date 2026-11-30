@@ -42,6 +42,6 @@ export function inspectDeck(deck,cards,format,data,cap=100){
  }
  return {...result,issues:[...new Set(issues)],notices,points,digital,complete:false};
 }
-export function poolCards(catalog,data,format,today=new Date().toISOString().slice(0,10)){const p=data?.formats?.[format];if(!p)return [];const ids=new Set(p.ids);const restrictions=format==="Edison"?p.restrictions:["Master Duel","Duel Links"].includes(format)?activeDigitalRestrictions(p,today):null;const names=format==="Duel Links"&&restrictions?duelLinksNameRules(p):new Map();return catalog.filter(c=>ids.has(c.id)&&restrictions?.[c.id]!=="Forbidden"&&names.get(dlName(c.name))!=="Forbidden"&&p.localRestrictions?.[c.id]!=="Forbidden");}
+export function poolCards(catalog,data,format,today=new Date().toISOString().slice(0,10)){const p=data?.formats?.[format];if(!p)return [];const ids=new Set(p.ids);const restrictions=format==="Edison"?p.restrictions:["Master Duel","Duel Links"].includes(format)?activeDigitalRestrictions(p,today):null;const names=format==="Duel Links"&&restrictions?duelLinksNameRules(p):new Map();return catalog.filter(c=>ids.has(c.id)&&restrictions?.[c.id]!=="Forbidden"&&(format!=="Duel Links"||names.get(dlName(c.name))!=="Forbidden")&&p.localRestrictions?.[c.id]!=="Forbidden");}
 
 export function genesysCoverage(pool,cards,values){const eligible=[...new Set(pool?.ids||[])].filter(id=>pointEligible(cards.get(id)));const known=eligible.filter(id=>values.has(id));return {eligible,known:known.length,zero:known.filter(id=>values.get(id)===0).length,unknown:eligible.length-known.length};}
