@@ -27,6 +27,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Restore last source fingerprints
+        run: |
+          if git fetch origin refs/heads/maintenance-status:refs/remotes/origin/maintenance-status; then
+            mkdir -p reports/data-refresh
+            git show origin/maintenance-status:source-baseline.json > reports/data-refresh/source-baseline.json || rm -f reports/data-refresh/source-baseline.json
+          fi
       - name: Review factual catalog
         id: catalog
         continue-on-error: true
@@ -35,6 +41,14 @@ jobs:
         id: rules
         continue-on-error: true
         run: npm run review:rules
+      - name: Monitor skill, restriction, product and source terms pages
+        id: source_monitor
+        continue-on-error: true
+        run: |
+          npm install --no-save --package-lock=false cheerio@1.1.2
+          node scripts/monitor-maintenance-sources.mjs
+      - name: Rehearse rollback against isolated git remote
+        run: bash scripts/rehearse-maintenance-rollback.sh
       - name: Decide safe update or review
         id: decision
         env:
@@ -49,6 +63,7 @@ jobs:
           action=$(node -p 'require("./reports/data-refresh/maintenance.json").action')
           echo "action=$action" >> "$GITHUB_OUTPUT"
           echo "regional_review=$(node -p 'Boolean(require("./reports/data-refresh/maintenance.json").regionalReview)')" >> "$GITHUB_OUTPUT"
+          echo "source_review=$(node -e 'try{console.log(Boolean(require("./reports/data-refresh/source-monitor.json").requiresReview))}catch{console.log(true)}')" >> "$GITHUB_OUTPUT"
           cat reports/data-refresh/maintenance.json >> "$GITHUB_STEP_SUMMARY"
       - name: Validate candidate before publishing
         if: steps.decision.outputs.action == 'publish'
@@ -84,25 +99,49 @@ jobs:
             # Roll back only if no unrelated commits landed after this update.
             git fetch origin main
             if [ "$(git rev-parse origin/main)" = "$candidate" ]; then
-              git revert --no-edit "$candidate"
-              git push origin HEAD:main
+              bash scripts/revert-maintenance.sh "$candidate" main
               node scripts/wait-preview.mjs "$PREVIEW_ORIGIN" "$(git rev-parse HEAD)" || true
             fi
             exit 1
           fi
       - name: Alert on changes needing review or failed runs
-        if: always() && (failure() || steps.decision.outputs.action == 'review' || steps.decision.outputs.regional_review == 'true' || steps.decision.outputs.action == '')
+        if: always() && (failure() || steps.decision.outputs.action == 'review' || steps.decision.outputs.regional_review == 'true' || steps.decision.outputs.source_review == 'true' || steps.source_monitor.outcome != 'success' || steps.decision.outputs.action == '')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           title='Semi-monthly data maintenance: review required'
-          body=$(printf 'Review required. Existing data was not automatically approved.\n\nRun: %s/%s/actions/runs/%s\n\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"; if [ -f reports/data-refresh/maintenance.json ]; then cat reports/data-refresh/maintenance.json; else echo 'Maintenance report unavailable; inspect run logs.'; fi)
+          body=$(printf 'Review required. Existing data was not automatically approved.\n\nRun: %s/%s/actions/runs/%s\n\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"; if [ -f reports/data-refresh/maintenance.json ]; then cat reports/data-refresh/maintenance.json; else echo 'Maintenance report unavailable; inspect run logs.'; fi; if [ -f reports/data-refresh/source-monitor.json ]; then node -e 'const r=require("./reports/data-refresh/source-monitor.json");console.log(JSON.stringify(r.rows.filter(x=>["changed","unavailable"].includes(x.status)).map(({id,status,error})=>({id,status,error}))))'; fi)
           number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number,title --jq 'map(select(.title == "Semi-monthly data maintenance: review required")) | .[0].number // empty')
           if [ -n "$number" ]; then
             gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "$body"
           else
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
           fi
+      - name: Save dated maintenance heartbeat and fingerprints
+        if: always()
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          git clone -q --no-checkout "$(git remote get-url origin)" "$tmp/status"
+          # Use checkout credentials already configured by actions/checkout.
+          auth=$(git config --local --get http.https://github.com/.extraheader || true)
+          if [ -n "$auth" ]; then git -C "$tmp/status" config http.https://github.com/.extraheader "$auth"; fi
+          git -C "$tmp/status" config user.name 'github-actions[bot]'
+          git -C "$tmp/status" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git -C "$tmp/status" show-ref --verify --quiet refs/remotes/origin/maintenance-status; then
+            git -C "$tmp/status" checkout -q -b maintenance-status origin/maintenance-status
+          else
+            git -C "$tmp/status" checkout -q --orphan maintenance-status
+            git -C "$tmp/status" rm -rf --ignore-unmatch .
+          fi
+          if [ -f reports/data-refresh/source-baseline.json ]; then cp reports/data-refresh/source-baseline.json "$tmp/status/"; fi
+          if [ -f reports/data-refresh/maintenance.json ]; then cp reports/data-refresh/maintenance.json "$tmp/status/"; fi
+          printf '{"runId":"%s","checkedAt":"%s","main":"%s"}\n' "$GITHUB_RUN_ID" "$(date -u +%FT%TZ)" "$(git rev-parse HEAD)" > "$tmp/status/heartbeat.json"
+          git -C "$tmp/status" add heartbeat.json
+          for file in source-baseline.json maintenance.json; do if [ -f "$tmp/status/$file" ]; then git -C "$tmp/status" add "$file"; fi; done
+          git -C "$tmp/status" commit -qm "Record semi-monthly maintenance heartbeat $GITHUB_RUN_ID"
+          git -C "$tmp/status" push origin HEAD:maintenance-status
       - uses: actions/upload-artifact@v4
         if: always()
         with:
