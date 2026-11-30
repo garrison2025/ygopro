@@ -2,12 +2,13 @@ import {slug} from "./routes.mjs";
 import {cardStatNumber} from "./engine.mjs";
 export const themeNote=scope=>({"buster-blader":"Buster Blader names and the Destruction Sword family.","d-d-d":"D/D and D/D/D archetype labels.","zombie":"Zombie-type monster pool, not a single archetype.","hero":"HERO family: Elemental, Destiny, Vision, Masked, Evil and Xtra HERO labels."})[scope]||"Exact API archetype label.";
 export function matchesTheme(c,scope){
- const a=slug(c.archetype||"");
- if(scope==="buster-blader")return a==="buster-blader"||a==="destruction-sword"||/\bbuster blader\b/i.test(c.name||"");
- if(scope==="d-d-d")return a==="d-d"||a==="d-d-d";
- if(scope==="hero")return ["hero","elemental-hero","destiny-hero","vision-hero","masked-hero","evil-hero","xtra-hero","contrast-hero"].includes(a);
+ const labels=[...new Set([c.archetype,...(Array.isArray(c.series)?c.series:[])].filter(x=>typeof x==="string"&&x))];
+ const as=labels.map(slug),has=x=>as.includes(x);
+ if(scope==="buster-blader")return has("buster-blader")||has("destruction-sword")||/\bbuster blader\b/i.test(c.name||"");
+ if(scope==="d-d-d")return has("d-d")||has("d-d-d");
+ if(scope==="hero")return ["hero","elemental-hero","destiny-hero","vision-hero","masked-hero","evil-hero","xtra-hero","contrast-hero"].some(has);
  if(scope==="zombie")return String(c.race).toLowerCase()==="zombie"&&/monster/i.test(c.type||"");
- return a===scope;
+ return has(scope);
 }
 export const setKey=name=>slug(String(name).replace(/['’]/g,""));
 // Exact catalog IDs reconciled against official English TCG database in run 46334869130 (2026-11-30).
@@ -22,7 +23,7 @@ export function moveCopy(deck,from,to,id){if(from===to||!["main","extra","side"]
 // Numeric filters are inclusive; unknown stats are not treated as zero.
 export function matchesAdvanced(c,f={}){
  const text=s=>String(s??"").trim().toLowerCase(),matches=(value,query)=>!text(query)||(String(query).startsWith("=")?String(value??"")===String(query).slice(1):text(value).includes(text(query)));
- if(!matches(c.race,f.race)||!matches(c.archetype,f.archetype))return false;
+ if(!matches(c.race,f.race)||![c.archetype,...(Array.isArray(c.series)?c.series:[])].some(a=>matches(a,f.archetype)))return false;
  if(text(f.printing)&&!c.sets.some(s=>matches(s.name,f.printing)||(!String(f.printing).startsWith("=")&&matches(s.code,f.printing))))return false;
  if(text(f.rarity)&&!c.sets.some(s=>text(s.rarity)===text(f.rarity)))return false;
  if(text(f.printing)&&text(f.rarity)&&!c.sets.some(s=>(matches(s.name,f.printing)||(!String(f.printing).startsWith("=")&&matches(s.code,f.printing)))&&text(s.rarity)===text(f.rarity)))return false;
@@ -36,7 +37,7 @@ export function matchesAdvanced(c,f={}){
 export function catalogDirectory(cards){
  const themes=new Map(),sets=new Map();
  const add=(map,name,id)=>{if(typeof name!=="string"||!name.trim())return;const ids=map.get(name)||new Set();ids.add(id);map.set(name,ids);};
- for(const c of cards){add(themes,c.archetype,c.id);for(const p of c.sets||[])add(sets,p.name,c.id);}
+ for(const c of cards){for(const a of new Set([c.archetype,...(Array.isArray(c.series)?c.series:[])]))add(themes,a,c.id);for(const p of c.sets||[])add(sets,p.name,c.id);}
  const rows=m=>[...m].map(([name,ids])=>({name,count:ids.size})).sort((a,b)=>a.name.localeCompare(b.name,"en"));
  return {schema:1,archetypes:rows(themes),sets:rows(sets)};
 }
