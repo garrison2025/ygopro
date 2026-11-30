@@ -19,3 +19,6 @@ Do not infer a visual pass from successful unit tests alone.
 - PR #50 exact-head Lighthouse 46348602000 passed all 24 mobile lab samples under existing median and severe regression gates; performance 99–100, accessibility 100, median LCP 0.90–1.37 s.
 - Main 46349045024 static checks passed (119 tests); main 46349045012 browser suite passed; deployment audit 46349044994 confirmed exact main SHA and 124 manifest files at https://ygopro.pages.dev/.
 - This supersedes older pending worker / deployment notes above. Real-device field data and independent live visual comparison are still not certified.
+
+## 2026-11-30 supplementary visual inspection
+Reviewed six actual screenshots from main f58782a (workflow 46352443971 artifact 15346439777): desktop home/builder/pack/tester and mobile home/builder (390 px). No obvious overlapping content or inaccessible primary workspace entry in these captured states. Mobile catalog information tiles are compact; absent official artwork is deliberate. PR #53 compatibility test 46352664790 passed 242/242 automated scenarios (Chromium 360/390/768/1024/1440, Firefox/WebKit 360/768/1440). This is not an independent real-device or live competitor screenshot comparison.
