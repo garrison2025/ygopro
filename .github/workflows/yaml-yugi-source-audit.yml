@@ -8,6 +8,8 @@ on:
       - 'scripts/reconcile-yaml-yugi.mjs'
       - 'tests/reconcile-yaml-yugi.test.mjs'
       - 'scripts/community-candidate*.mjs'
+      - 'scripts/reconcile-community-regulations.mjs'
+      - 'tests/reconcile-community-regulations.test.mjs'
       - 'tests/community-candidate.test.mjs'
       - 'src/catalog.mjs'
       - '.github/workflows/yaml-yugi-source-audit.yml'
@@ -25,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/audit-yaml-yugi.test.mjs tests/reconcile-yaml-yugi.test.mjs tests/community-candidate.test.mjs
+      - run: node --test tests/audit-yaml-yugi.test.mjs tests/reconcile-yaml-yugi.test.mjs tests/community-candidate.test.mjs tests/reconcile-community-regulations.test.mjs
       - uses: actions/checkout@v4
         with:
           repository: DawnbrandBots/yaml-yugi
@@ -55,6 +57,23 @@ jobs:
           test "$(git -C upstream-yugipedia rev-parse HEAD)" = "8b403c0a196b2155af08a0986d6dbc04dfec0070"
           npm run build
           node scripts/community-candidate.mjs upstream-yaml-yugi upstream-yugipedia "$RUNNER_TEMP/community-candidate"
+      - uses: actions/checkout@v4
+        with:
+          repository: DawnbrandBots/yaml-yugi-limit-regulation
+          ref: 8b1a4adc64e18cc956881830dd530d6c2ac52863
+          path: upstream-regulations
+          persist-credentials: false
+          sparse-checkout: |
+            data/tcg/2026-10-19.vector.json
+            data/tcg/2005-03-01.vector.json
+            data/tcg/2010-03-01.vector.json
+            data/ocg/2026-10-01.vector.json
+            data/master-duel/2026-11-24.vector.json
+            data/genesys/2026-11-30.vector.json
+          sparse-checkout-cone-mode: false
+      - run: |
+          test "$(git -C upstream-regulations rev-parse HEAD)" = "8b1a4adc64e18cc956881830dd530d6c2ac52863"
+          node scripts/reconcile-community-regulations.mjs upstream-yaml-yugi upstream-regulations
       - run: npm install --no-save --package-lock=false playwright@1.56.1
       - run: npx playwright install chromium --with-deps
       - run: node scripts/community-candidate-browser.mjs "$RUNNER_TEMP/community-candidate"
@@ -67,4 +86,5 @@ jobs:
             reports/yaml-yugi-reconciliation.json
             reports/community-candidate.json
             reports/community-candidate-browser.json
+            reports/community-regulations.json
           retention-days: 14
