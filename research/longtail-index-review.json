@@ -263,10 +263,11 @@
     {
       "path": "/decks/gagaga/",
       "originalPrimary": "gagaga deck 2026",
-      "index": false,
-      "searchIntent": null,
-      "coverage": "conditional",
-      "reason": "Specific year or pure competitive composition not verified"
+      "index": true,
+      "searchIntent": "gagaga deck 2026",
+      "coverage": "dated-reference",
+      "reason": "Year-qualified practice task supported by the existing editable list and a dated AMER TCG reference; build must verify dated evidence. No competitive ranking claim.",
+      "requiresDatedPractice": true
     },
     {
       "path": "/decks/gladiator-beast/",
@@ -295,10 +296,11 @@
     {
       "path": "/decks/infernity/",
       "originalPrimary": "infernity deck 2026",
-      "index": false,
-      "searchIntent": null,
-      "coverage": "conditional",
-      "reason": "Specific year or pure competitive composition not verified"
+      "index": true,
+      "searchIntent": "infernity deck 2026",
+      "coverage": "dated-reference",
+      "reason": "Year-qualified practice task supported by the existing editable list and a dated AMER TCG reference; build must verify dated evidence. No competitive ranking claim.",
+      "requiresDatedPractice": true
     },
     {
       "path": "/decks/kewl-tune/",
