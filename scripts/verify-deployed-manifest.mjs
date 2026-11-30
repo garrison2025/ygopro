@@ -10,7 +10,9 @@ export async function auditDeployedManifest(origin,commit,request=fetch,policy=n
  const seen=new Set();
  for(const e of m.entries){if(typeof e.path!=="string"||!/^\/[a-zA-Z0-9_./-]+$/.test(e.path)||e.path.split("/").some(p=>p===".."||p===".")||e.path.includes("//")||seen.has(e.path)||!Number.isSafeInteger(e.bytes)||e.bytes<0||e.bytes>20*1024*1024||!/^[a-f0-9]{64}$/.test(e.sha256))throw Error("Invalid manifest entry");seen.add(e.path);}
  if(m.rawBytes!==m.entries.reduce((n,e)=>n+e.bytes,0))throw Error("Manifest total byte mismatch");
- for(const p of ["/assets/app.mjs","/assets/workspace.mjs","/assets/style.css","/data/cards.json","/data/format-master-duel.json","/data/format-duel-links.json","/data/regional-rules.json"])if(!seen.has(p))throw Error("Missing required manifest entry "+p);
+ for(const p of ["/assets/app.mjs","/assets/workspace.mjs","/data/cards.json","/data/format-master-duel.json","/data/format-duel-links.json","/data/regional-rules.json"])if(!seen.has(p))throw Error("Missing required manifest entry "+p);
+ const styles=m.entries.filter(e=>/^\/assets\/style-[a-f0-9]{64}\.css$/.test(e.path));
+ if(styles.length!==1||styles[0].path!=="/assets/style-"+styles[0].sha256+".css")throw Error("Missing or inconsistent content-addressed stylesheet");
  // Pages serves directory index documents at their clean URL. _headers is a
  // deployment configuration file, not a public asset; the HTTP policy is
  // validated separately by verify-preview. Custom 404 status is also separate.
