@@ -3,7 +3,7 @@
 ## Current code-level evidence
 - Original dark-first design tokens and responsive three-panel workspace are in `src/style.css`.
 - Desktop and mobile browser checks are implemented in `scripts/browser-ui.mjs` and `scripts/browser-compatibility.mjs`.
-- The browser suite covers all 75 tool routes on desktop and 20 core tools on mobile in its current run configuration.
+- The browser suite now requests all 75 tool routes on both desktop and mobile. Verify actual results on the current exact head.
 - Local user artwork is browser-only; no publisher card images are bundled.
 - Homepage decorative motion is disabled to reduce unnecessary main-thread work.
 

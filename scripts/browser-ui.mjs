@@ -123,7 +123,7 @@ try{
  const {routes}=await import("../src/routes.mjs");const {dataPaths}=await import("../src/data-plan.mjs");const routeResults=[];let requestedData=[];page.on("request",r=>{const p=new URL(r.url()).pathname;if(p.startsWith("/data/"))requestedData.push(p);});
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   await page.setViewportSize(viewport);
-  const checks=viewport.width===1440?routes:routes.slice(0,20);
+  const checks=routes;
   for(const r of checks){requestedData=[];const response=await page.goto(base+r.path);assert.equal(response.status(),200,r.path);await page.waitForFunction(()=>{const root=document.querySelector("#app");return root&&!root.querySelector(".loading")&&!root.textContent.startsWith("Unable to initialize:")&&root.children.length>0;});await page.waitForFunction(()=>performance.getEntriesByName("cw-workspace-ready").length===1);const readyMs=await page.evaluate(()=>Math.round(performance.getEntriesByName("cw-workspace-ready")[0].startTime));const d=await noOverflow(r.path+" "+viewport.width);assert.equal(await page.locator("main h1").count(),1,r.path);const actual=[...new Set(requestedData)].sort();assert.deepEqual(actual,dataPaths(r.kind,r.scope).sort(),r.path+" unnecessary/missing data fetch");routeResults.push({path:r.path,width:viewport.width,height:d.height,readyMs,requestedData:actual});}
  }
  await mkdir("reports/ui",{recursive:true});await import("node:fs/promises").then(fs=>fs.writeFile("reports/ui/route-coverage.json",JSON.stringify(routeResults,null,2)));
