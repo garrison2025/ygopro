@@ -40,7 +40,7 @@ export function digitalCheck(deck,cards,format,pool,today=new Date().toISOString
  for(const g of constructionGroups([...deck.main,...deck.extra],cards)){const order=format==="Master Duel"?{Forbidden:0,Limited:1,"Semi-Limited":2}:{Forbidden:0,"Limited 1":1,"Limited 2":2,"Limited 3":3};const found=g.members.map(([id,c])=>({name:c.name,status:restrictions[id]??outside.get(id)})).filter(x=>Object.hasOwn(order,x.status)).sort((a,b)=>order[a.status]-order[b.status])[0];if(!found)continue;const {name,status:s}=found,n=g.n,cap=order[s];if(s==="Forbidden")issues.push(name+": Forbidden.");else if(format==="Master Duel"){if(n>cap)issues.push(name+": "+s+" (max "+cap+").");}else usage[cap]+=n;}
  if(format==="Duel Links")for(const cap of [1,2,3])if(usage[cap]>cap)issues.push("Shared Limited "+cap+" group: "+usage[cap]+"/"+cap+".");
  notices.push((pool.userProvided?"User-imported":"Bundled community")+" restriction snapshot effective "+pool.effective+". Verify current in-game list; no certification.");
- if(pool.coverage==="partial")notices.push("Partial coverage: "+pool.matched+" / "+pool.sourceRows+" source records matched. "+pool.unmatched.length+" source cards not in the bundled Duel Links pool. "+outside.size+" exact outside-pool identities are reference-only. Shared counts are lower-bound checks, not a full legality verdict.");else if(pool.unmatched?.length)notices.push(pool.unmatched.length+" unmatched source IDs.");
+ if(pool.coverage==="partial")notices.push("Partial coverage: "+pool.matched+" / "+pool.sourceRows+" source records matched. "+pool.unmatched.length+" source cards not matched to the bundled Duel Links pool. "+outside.size+" exact outside-pool identities are reference-only; "+(pool.unmatched.length-outside.size)+" unresolved local identities. Shared counts are lower-bound checks, not a full legality verdict.");else if(pool.unmatched?.length)notices.push(pool.unmatched.length+" unmatched source IDs.");
  return {issues,notices,usage,restrictionsAvailable:true};
 }
 
@@ -82,4 +82,10 @@ export function skillCheck(deck,cards,key){
  }
  if(key==="favorite-duel"){const names=new Set(main.filter(c=>/Normal Monster/i.test(c?.type||"")&&named(c,/\bElemental HERO\b/)).map(c=>c.name));min("Different Elemental HERO Normal Monsters",names.size,4,unknownMain);}
  return {status:issues.length?"not-met":uncertain.length||unknownMain||(["starter-hand","hero-alliance"].includes(key)&&unknownExtra)?"unknown":"met",issues,uncertain,unknown:unknownMain+unknownExtra,profile};
+}
+
+export function duelLinksReferenceRows(pool,cards){
+ const outside=duelLinksOutsideReferences(pool,cards);
+ const links={"Unsinkable Titanica":"https://www.duellinksmeta.com/cards/Unsinkable%20Titanica","Imitation":"https://www.duellinksmeta.com/cards/Imitation","Synch Realm (Duel Links)":"https://ftp.yugipedia.com/wiki/October_8%2C_2026_Lists","Kiteroid":"https://www.duellinksmeta.com/cards/Kiteroid"};
+ return [...(pool?.rows||[]).map(r=>({name:r.sourceName,status:r.status,identity:"matched",id:r.id})),...(pool?.unmatched||[]).map(r=>{const id=r.outsidePool?.length===1?r.outsidePool[0].id:null;return {name:r.name,status:r.status,identity:outside.has(id)?"outside-pool":"unresolved",id:outside.has(id)?id:null,source:links[r.name]||null};})];
 }

@@ -19,7 +19,7 @@ Scope: Card Workshop / ygopro; 20 core tools, 55 long-tail tools, 328 mapped ter
 3. If API-specific terms conflict with website restrictions or are unclear, use the official support channel (https://app.ygoprodeck.com/help/) for a narrow clarification. Do not assume a reply or silence authorizes use. If not resolved, exclude or replace that affected distributed source; re-run functional checks before claiming parity.
 4. Owner confirms source-specific decision and index allowlist; first release without ads on verified custom origin. Ads need a separate actual provider and privacy review. Preserve current preview until prerequisites met.
 
-### Ready-to-send inquiry (not sent)
+### Original draft retained for context (superseded by sent inquiry)
 Subject: YGOPRODeck API v7 factual-data use in an independent free deck tool
 
 Hi Alan, we operate an independent Yu-Gi-Oh! fan utility at https://ygopro.pages.dev/. We use the documented v7 API with periodic local caching, rate limits and attribution. We distribute only normalized factual fields (names, IDs, types, stats, set codes/rarities and format labels), not official artwork or full card effect text, and do not scrape your website. The tool will remain free, with possible display advertising on a future custom domain. Does your API policy permit this specific cached factual-data use on a public ad-supported website, and are there additional attribution or redistribution conditions we should follow? Thank you.
@@ -47,3 +47,10 @@ For physical-device feedback, report only reproducible issues; ordinary improvem
 
 ## Current evidence
 Main ad45111 exact deployment audit 46356810546; static 46356810518; browser 46356810513. PR #55 exact head d9f7d17 static 127/127, compatibility 242/242, Lighthouse and browser all passed. Final domain, approved contact, source decision and initial index allowlist are still pending. No change to release-policy.json; no ads, tracking or paid dependency.
+
+## Outreach status — 2026-11-30
+The project owner and prior project record report that the focused API inquiry was sent to admin@ygoprodeck.com, subject “YGOPRODeck API v7 – cached factual data use on a free ad-supported tool”. Do not send again. No reply or grant has been verified in this change. Public distribution, indexing and advertising remain subject to the existing source-specific release gate.
+
+### Format coverage audit — 2026-11-30
+- Genesys bundled API pool: 14,709 IDs and 14,709 explicit point values (13,936 zero, 773 positive); these raw counts include ineligible card types and are not a certified current legal-pool size. All 750 rows of the pinned 2026-11-28 region-unconfirmed TCG community snapshot agree by ID and value with the API; 23 additional positive API records are not in that reference. The previously captured English official source observation lacked verified effective date, so do not activate it, erase the extra values, or infer missing zero values. The UI exposes actual eligible coverage and unknown entries, including when a local partial list is selected.
+- Duel Links October 8 snapshot: 208 pool-matched records, 61 unique catalog identities outside the format pool, four without local ID (Unsinkable Titanica, Imitation, Synch Realm (Duel Links), Kiteroid). Source names can be linked for review; no invented passcodes or pool membership. The dated list is not a complete current Speed Duel pool.
