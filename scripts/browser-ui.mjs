@@ -116,6 +116,8 @@ try{
 
  await go("/deck-tester/?format=GOAT");const beforeTest=await page.evaluate(()=>localStorage.getItem("cw:deck:GOAT"));await page.locator("#tester-ydk").setInputFiles({name:"session.ydk",mimeType:"text/plain",buffer:Buffer.from("#main\n"+mainCards.slice(0,5).map(c=>c.id).join("\n")+"\n#extra\n!side\n")});await page.waitForFunction(()=>document.querySelector("#tester-rules").textContent.includes("5 main / 0 extra / 0 side"));assert.equal(await page.evaluate(()=>localStorage.getItem("cw:deck:GOAT")),beforeTest);await page.locator("#start").click();assert.equal(await page.locator("[data-zone-count=hand]").textContent(),"5");assert.equal(await page.locator("#combo-group-a option").count(),5);
  await go("/master-duel-deck-builder/");await page.locator("#owned-only").check();assert.ok(await page.locator('[data-add="'+mdid+'"]').count()>0,"digital-owned pool must include owned card");await page.locator("#owned-only").uncheck();
+
+ await go("/");await page.setViewportSize({width:360,height:800});await page.locator("#light-theme").check();assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),"light");await noOverflow("360px light-theme home");await page.locator("#light-theme").uncheck();assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),"dark");await page.setViewportSize({width:1440,height:900});
  const {routes}=await import("../src/routes.mjs");const {dataPaths}=await import("../src/data-plan.mjs");const routeResults=[];let requestedData=[];page.on("request",r=>{const p=new URL(r.url()).pathname;if(p.startsWith("/data/"))requestedData.push(p);});
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   await page.setViewportSize(viewport);
