@@ -22,7 +22,7 @@
       {
         "format": "Genesys",
         "region": "TCG source (region unconfirmed)",
-        "effective": "2026-11-30",
+        "effective": "2026-12-01",
         "state": "effective",
         "changes": 0
       },
@@ -30,7 +30,7 @@
         "format": "Genesys",
         "region": "JP",
         "effective": "2026-12-01",
-        "state": "future",
+        "state": "effective",
         "changes": 531
       }
     ]
