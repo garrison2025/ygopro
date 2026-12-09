@@ -1,4 +1,4 @@
-import {adMarkup,cspDirectives} from "../src/advertising.mjs";
+import {adMarkup,adsenseMarkup,adsTxt,cspDirectives} from "../src/advertising.mjs";
 import {routes} from "../src/routes.mjs";
 import {pathToFileURL} from "node:url";
 export async function auditPreview(origin,expected,request=fetch,policy=null){
@@ -12,6 +12,12 @@ export async function auditPreview(origin,expected,request=fetch,policy=null){
  await check("/robots.txt",(r,s)=>{require(r.status===200,"HTTP "+r.status);require(production?(!/^Disallow:\s*\/\s*$/mi.test(s)&&s.includes("Sitemap: "+origin+"/sitemap.xml")):/^Disallow:\s*\/\s*$/mi.test(s),"wrong robots policy");});
  await check("/sitemap.xml",(r,s)=>{if(production){require(r.status===200&&/<urlset\b/.test(s),"production sitemap missing");const loc=[...s.matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]).sort();require(JSON.stringify(loc)===JSON.stringify([...index].sort().map(p=>origin+p)),"sitemap allowlist mismatch");}else require(r.status===404||r.status===410||(r.status===200&&!/<(?:urlset|sitemapindex)\b/i.test(s)),"preview exposes XML sitemap");});
  const escape=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+ const adsense=adsenseMarkup(policy),sellerRecords=adsTxt(policy);
+ if(sellerRecords)await check("/ads.txt",(r,s)=>{
+  require(r.status===200,"HTTP "+r.status);
+  require(/^text\/plain\b/i.test(r.headers.get("content-type")||""),"not plain text");
+  require(s===sellerRecords,"ads.txt seller record mismatch");
+ });
  const pages=[{path:"/",heading:"All your card tools.<br><em>One workspace.</em>"},...routes.map(r=>({path:r.path,heading:escape(r.title)})),{path:"/about/",heading:"About Duel Card Tools"},{path:"/privacy/",heading:"Privacy"},{path:"/sources/",heading:"Data sources &amp; rights"},{path:"/terms/",heading:"Terms of Use"},{path:"/credits/",heading:"Credits &amp; Attributions"},{path:"/contact/",heading:"Contact &amp; Corrections"},{path:"/changelog/",heading:"Changelog"}];
  for(let i=0;i<pages.length;i+=6)await Promise.all(pages.slice(i,i+6).map(({path,heading})=>check(path,(r,s)=>{
  require(r.status===200,"HTTP "+r.status);require(/text\/html/i.test(r.headers.get("content-type")||""),"not HTML");
@@ -20,7 +26,7 @@ export async function auditPreview(origin,expected,request=fetch,policy=null){
  const csp=Object.fromEntries((r.headers.get("content-security-policy")||"").split(";").map(v=>v.trim()).filter(Boolean).map(v=>{const [k,...values]=v.split(/\s+/);return [k,values.join(" ")];}));
  for(const [k,v] of Object.entries(cspDirectives(policy)).filter(([k])=>k!=="img-src"||production))require(csp[k]===v,"unsafe or missing CSP "+k);
  require((r.headers.get("x-content-type-options")||"").toLowerCase()==="nosniff","missing nosniff");require(r.headers.get("referrer-policy")==="strict-origin-when-cross-origin","unexpected referrer policy");
- const allScripts=[...s.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)].map(x=>x[0]);const ld=allScripts.filter(x=>x.startsWith('<script type="application/ld+json">'));require(ld.length===(production&&isIndexable?1:0),"structured data mismatch");if(ld.length){const graph=JSON.parse(ld[0].slice('<script type="application/ld+json">'.length,-9));require(graph["@graph"][0].url===origin+path,"structured URL mismatch");}const scripts=allScripts.filter(x=>!ld.includes(x));const workspace=routes.some(x=>x.path===path);const ad=adMarkup(policy),expectedScripts=[...(workspace?['<script type="module" src="/assets/app.mjs"></script>']:[]),...(ad?[ad]:[])];require(JSON.stringify(scripts)===JSON.stringify(expectedScripts),"unexpected executable script in preview");if(ad)require(s.endsWith(ad+"</body></html>"),"Social Bar placement mismatch");
+ const allScripts=[...s.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)].map(x=>x[0]);const ld=allScripts.filter(x=>x.startsWith('<script type="application/ld+json">'));require(ld.length===(production&&isIndexable?1:0),"structured data mismatch");if(ld.length){const graph=JSON.parse(ld[0].slice('<script type="application/ld+json">'.length,-9));require(graph["@graph"][0].url===origin+path,"structured URL mismatch");}const scripts=allScripts.filter(x=>!ld.includes(x));const workspace=routes.some(x=>x.path===path);const ad=adMarkup(policy),expectedScripts=[...(adsense?[adsense]:[]),...(workspace?['<script type="module" src="/assets/app.mjs"></script>']:[]),...(ad?[ad]:[])];require(JSON.stringify(scripts)===JSON.stringify(expectedScripts),"unexpected executable script in preview");if(adsense)require(s.slice(0,s.indexOf("</head>")).includes(adsense),"AdSense head placement mismatch");if(ad)require(s.endsWith(ad+"</body></html>"),"Social Bar placement mismatch");
  })));
  // A valid HTML shell is insufficient if its backing data was lost or served by a fallback.
  const json=(r,s)=>{require(r.status===200,"HTTP "+r.status);require(/application\/json/i.test(r.headers.get("content-type")||""),"not JSON data");return JSON.parse(s);};
