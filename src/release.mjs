@@ -18,7 +18,9 @@ export function releasePolicy(raw,paths,requestedMode="preview"){
  const ownerAd=ads&&raw.sourceReview==="pending"&&raw.indexDecision==="owner-approved-nonmonetized"&&raw.adDecision==="owner-approved-adsterra-social-bar";
  const indexOnly=raw.sourceReview==="pending"&&raw.indexDecision==="owner-approved-nonmonetized"&&raw.adsEnabled===false;
  if((raw.sourceReview!=="operator-reviewed"&&!indexOnly&&!ownerAd)||typeof raw.approvalNote!=="string"||!raw.approvalNote.trim())throw Error("Production blocked: record source reuse review or explicit nonmonetized index decision");
- return {mode:"production",origin:u.origin,index,contact,adsEnabled:ads};
+ const adsensePublisherId=raw.adsensePublisherId;
+ if(adsensePublisherId!==undefined&&(typeof adsensePublisherId!=="string"||!/^pub-\d{16}$/.test(adsensePublisherId)))throw Error("Invalid AdSense publisher ID");
+ return {mode:"production",origin:u.origin,index,contact,adsEnabled:ads,adsensePublisherId};
 }
 export function seoHead(policy,path,title,description){
  const e=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");

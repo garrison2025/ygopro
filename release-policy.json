@@ -86,10 +86,11 @@
     "/decks/gagaga/",
     "/decks/infernity/"
   ],
-  "approvalNote": "2026-11-30: owner approved nonmonetized indexing and continued completion. Publish all 83 existing URLs, including two dated practice pages after build verification. No claim of actual search-engine inclusion or commercial redistribution license. Automatic source publication remains restricted pending review. 2026-12-08: operator explicitly supplied Adsterra Social Bar placement for production. This operating decision is not a grant of third-party commercial redistribution rights.",
+  "approvalNote": "2026-11-30: owner approved nonmonetized indexing and continued completion. Publish all 83 existing URLs, including two dated practice pages after build verification. No claim of actual search-engine inclusion or commercial redistribution license. Automatic source publication remains restricted pending review. 2026-12-08: operator explicitly supplied Adsterra Social Bar placement for production. This operating decision is not a grant of third-party commercial redistribution rights. 2026-12-10: operator supplied Google AdSense publisher details and requested the script and ads.txt for production ownership verification.",
   "contactEmail": "contact@duelcardtools.com",
   "sourceReview": "pending",
   "indexDecision": "owner-approved-nonmonetized",
   "adsEnabled": true,
-  "adDecision": "owner-approved-adsterra-social-bar"
+  "adDecision": "owner-approved-adsterra-social-bar",
+  "adsensePublisherId": "pub-1528586776567779"
 }
